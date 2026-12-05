@@ -50,7 +50,7 @@ button[disabled]{opacity:.6;cursor:progress}
   <div class="sub">GODA RETAIL · AKSES TIM</div>
   <form id="f" autocomplete="on">
     <label>Nama pengguna<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-    <label>Kode akses<input id="c" name="password" type="password" autocomplete="current-password" required></label>
+    <label>Password <small style="color:#4c6886">(login pertama: kode akses)</small><input id="c" name="password" type="password" autocomplete="current-password" required></label>
     <p class="msg" id="m" role="status"></p>
     <button id="b" type="submit">Masuk</button>
   </form>
@@ -61,7 +61,7 @@ const q=new URLSearchParams(location.search),m=document.getElementById('m');
 if(q.has('keluar')){m.textContent='Kamu sudah keluar.';m.className='msg ok';if('caches' in window)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('b');b.disabled=true;b.textContent='Memeriksa…';m.textContent='';m.className='msg';
   try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:document.getElementById('u').value,code:document.getElementById('c').value})});
-    const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){m.textContent='Akses diterima.';m.className='msg ok';location.replace('/');return;}m.textContent=j.error||'Gagal masuk, coba lagi.';}
+    const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){m.textContent='Akses diterima.';m.className='msg ok';location.replace(j.next||'/');return;}m.textContent=j.error||'Gagal masuk, coba lagi.';}
   catch(_){m.textContent='Tidak ada koneksi. Coba lagi.';}
   b.disabled=false;b.textContent='Masuk';});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}

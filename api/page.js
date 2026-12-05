@@ -22,9 +22,12 @@ function send(res, html) {
   res.end(html);
 }
 
-module.exports = (req, res) => {
-  const user = currentUser(req);
-  if (!user) { res.statusCode = 302; res.setHeader('Location', '/login'); res.setHeader('Cache-Control', 'no-store'); return res.end(); }
+const go = (res, to) => { res.statusCode = 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'no-store'); res.end(); };
+
+module.exports = async (req, res) => {
+  const user = await currentUser(req);
+  if (!user) return go(res, '/login');
+  if (user.mustSet) return go(res, '/password?baru=1');
 
   const dash = read('dashboard.html');
   const greet = esc(user.greet || user.name);
@@ -32,7 +35,7 @@ module.exports = (req, res) => {
   if (isAdmin(user)) {
     let html = dash;
     if (user.role !== 'superadmin') html = html.split('Capt.').join(greet).split('>C<').join('>' + esc((user.name || 'A')[0]) + '<');
-    html = html.replace('<!--USERBAR-->', `<a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
+    html = html.replace('<!--USERBAR-->', `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
     return send(res, html);
   }
 

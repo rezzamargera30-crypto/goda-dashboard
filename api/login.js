@@ -1,20 +1,20 @@
-const { findUser, checkCode, makeToken, sessionCookie } = require('../lib/auth');
+const { findUser, withCred, matches, makeToken, sessionCookie, readBody, json } = require('../lib/auth');
+const store = require('../lib/store');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 module.exports = async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') { res.statusCode = 405; return res.end('Method not allowed'); }
-  let body = req.body;
-  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
-  const { u, code } = body || {};
+  if (req.method !== 'POST') return json(res, 405, { ok: false });
+  const { u, code } = readBody(req);
+  const key = String(u || '').trim().toLowerCase();
   await wait(350); // slows down guessing
-  const user = findUser(u);
-  if (!user || !code || !checkCode(user, code)) {
-    res.statusCode = 401;
-    res.setHeader('Content-Type', 'application/json');
-    return res.end(JSON.stringify({ ok: false, error: 'Nama pengguna atau kode akses salah.' }));
+  if (key && (await store.failures(key)) >= store.FAIL_MAX)
+    return json(res, 429, { ok: false, error: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.' });
+  const user = await withCred(findUser(key));
+  if (!user || !code || !matches(user.cred, code)) {
+    if (key) await store.addFailure(key);
+    return json(res, 401, { ok: false, error: 'Nama pengguna atau password salah.' });
   }
+  await store.clearFailures(key);
   res.setHeader('Set-Cookie', sessionCookie(makeToken(user)));
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify({ ok: true }));
+  json(res, 200, { ok: true, next: user.mustSet ? '/password?baru=1' : '/' });
 };
