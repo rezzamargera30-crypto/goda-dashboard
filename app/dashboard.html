@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02060d">
+<meta name="description" content="Dashboard SPV Retail GODA: sidak, sell out, stok, komisi dan task tim.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S">
+<title>J.A.R.V.I.S | GODA Retail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, but luxurious: a private command room for the SPV Retail
+   IDEA a jewel-dark control console, glass cards lit from inside by teal and lime light
+   PICTURE a fan of glass shards (GODA insight), concentric glowing sidak rings and a neon sell-out wave
+   COLOUR ink #0d0d12, card #15151c, teal #38d6ff, lime #9d8cff, neon green #3df07a, warm amber #f5c451 for alerts
+   TYPE Manrope 300-600 throughout, light weights for big figures
+   LAYOUT sidebar + 3x2 card console on laptop; below it full-width bands: areas, units, projects, follow-ups; phone: one column */
+:root{color-scheme:dark;--bg:#02060d;--frame:#040b16cc;--card:#06101f;--card2:#0a1a31;--line:#38d6ff1c;--line2:#38d6ff30;--ink:#e8f6ff;--mute:#7d9ab8;--dim:#4c6886;--teal:#38d6ff;--teal2:#1a7fd0;--lime:#9d8cff;--neon:#3df07a;--amber:#f5c451;--red:#ff6b6b;--hud:Orbitron,Rajdhani,Manrope,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.frame{max-width:1440px;margin:clamp(0px,2vw,28px) auto;background:var(--frame);border-radius:clamp(0px,1.6vw,22px);border:1px solid var(--line);display:grid;grid-template-columns:236px minmax(0,1fr);gap:18px;padding:18px;box-shadow:0 40px 120px -40px #000}
+/* sidebar */
+.side{background:linear-gradient(180deg,#121218,#0f0f14);border:1px solid var(--line);border-radius:18px;padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 72px);max-height:900px}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 6px 16px;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.logo svg{flex:none}
+.logo small{margin-left:auto;color:var(--dim);font-size:16px}
+.grp{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:12.5px;padding:12px 6px 6px;font-weight:500}
+.nav{list-style:none;margin:0 0 4px 12px;padding:0 0 0 12px;border-left:1px solid var(--line2)}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:#c9cbd2;font-size:14px;position:relative}
+.nav a::before{content:"";position:absolute;left:-12px;top:50%;width:10px;border-top:1px solid var(--line2)}
+.nav a:hover{background:#ffffff08;color:#fff}
+.nav a.on{background:linear-gradient(90deg,#123a58,#123a5800);color:#fff;box-shadow:inset 1px 0 0 #38d6ff55}
+.nav svg{width:16px;height:16px;flex:none;opacity:.85}
+.sep{border-top:1px solid var(--line);margin:8px 4px}
+.promo{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:radial-gradient(120% 90% at 0% 0%,#10324f 0%,#15151c 60%)}
+.promo b{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.promo p{margin:6px 0 10px;color:var(--mute);font-size:12.5px;line-height:1.45}
+.pbar{height:6px;border-radius:9px;background:#ffffff10;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--lime));border-radius:9px}
+.promo .row2{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.promo .row2 b{color:var(--ink);font-size:12.5px}
+/* top bar */
+.main{display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:4px 2px 16px;border-bottom:1px solid var(--line)}
+.top h1{font-weight:500;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;margin:0 auto 0 4px;line-height:1.15}
+.top h1 span{display:block;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#14141b;color:#d9dbe0;font-size:13.5px;white-space:nowrap;text-decoration:none}
+.chip svg{width:17px;height:17px}
+.srch{position:relative;width:min(300px,100%)}
+.srch input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:#14141b;color:var(--ink);padding:0 14px 0 38px;font:16px Manrope,sans-serif}
+.srch svg{position:absolute;left:12px;top:12px;width:17px;height:17px;color:var(--mute)}
+.ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:conic-gradient(from 200deg,var(--teal),var(--lime),var(--teal));color:#0b0b0f;flex:none}
+/* console grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0a}
+.card h2{font-size:14.5px;font-weight:500;margin:0;display:flex;align-items:center;gap:8px;color:#e6e7ea}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.dots{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:16px;line-height:0}
+.big{font-weight:300;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big em{font-style:normal;color:var(--teal)}
+.lab{color:var(--mute);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;border:1px solid var(--line2);font-size:12px;color:#d6d8dd;white-space:nowrap}
+.pill.t{border-color:#38d6ff66;color:var(--teal);background:#38d6ff12}
+.pill.l{border-color:#9d8cff66;color:var(--lime);background:#9d8cff10}
+.pill.a{border-color:#f5c45166;color:var(--amber);background:#f5c45112}
+.pill.r{border-color:#ff6b6b66;color:var(--red);background:#ff6b6b12}
+/* hero card */
+.hero .tops{display:flex;justify-content:space-between;gap:10px}
+.hero .cmp{text-align:right;font-size:12.5px;color:var(--mute);line-height:1.5}
+.hero .cmp b{display:block;color:var(--ink);font-weight:500}
+.hero .sub{display:flex;justify-content:space-between;gap:8px;margin:8px 0 14px;font-size:12.5px;color:var(--mute)}
+.art{position:relative;height:200px;border-radius:14px;overflow:hidden;background:radial-gradient(90% 80% at 50% 10%,#0f3552 0%,#0a2038 45%,#06101e 100%);border:1px solid #38d6ff22}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .cap{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:1}
+.art .cap b{display:block;color:var(--teal);font-weight:500;font-size:15px}
+.art .cap span{font-size:12.5px;color:#a9cbe6}
+.shards{transform-origin:50% 100%;animation:sway 9s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+/* metrics card */
+.mrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.note{font-size:11.5px;color:var(--dim);margin-top:6px;max-width:22ch;line-height:1.4}
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:16px -18px -18px;}
+.split>div{padding:16px 18px}
+.split>div+div{border-left:1px solid var(--line)}
+.avs{display:flex;margin-top:12px}
+.avs span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;border:2px solid var(--card);margin-left:-8px;color:#0b0b0f}
+.avs span:first-child{margin-left:0}
+.mini{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px}
+.mini .lnk{font-size:12px;color:var(--mute);line-height:1.4;margin-top:8px}
+/* rings card */
+.fig{position:relative;height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,sans-serif}
+.sel{height:32px;border-radius:10px;border:1px solid var(--line);background:#101016;color:#d9dbe0;font:13px Manrope,sans-serif;padding:0 10px}
+/* tracking */
+.seg{display:flex;gap:6px;margin:12px 0 10px;height:12px}
+.seg i{display:block;border-radius:4px}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;color:#cfd1d6}
+.leg span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.leg i{width:11px;height:11px;border-radius:3px;flex:none}
+.ins{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:14px;padding:8px 10px;margin-top:10px;font-size:13px}
+.ins.hl{background:linear-gradient(90deg,#0f3150,#14141b);border-color:#38d6ff33}
+.ins .pill{height:24px}
+.ins p{margin:0;flex:1;line-height:1.35}
+.ins svg{width:16px;height:16px;color:var(--mute);flex:none}
+/* table card */
+.tsrch{display:flex;gap:8px;align-items:center}
+.tsrch .srch{width:100%}
+.tabs{display:flex;gap:8px;margin:12px 0;overflow-x:auto;padding-bottom:2px}
+.tabs button{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);background:none;color:#cfd1d6;font-size:13px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:linear-gradient(90deg,#123a58,#0e2238);border-color:#38d6ff55;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;color:var(--mute);font-weight:400;font-size:12.5px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td small{display:block;color:var(--dim);font-size:11.5px}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbox{background:#101016;border:1px solid var(--line);border-radius:14px;padding:2px 10px;max-height:330px;overflow:auto}
+/* assistant */
+.asst{display:flex;flex-direction:column}
+.chat{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:flex-end;min-height:250px;padding:6px 0}
+.q{align-self:flex-end;max-width:85%;border:1px solid var(--line2);border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:13px;background:#1a1a22}
+.ans{display:flex;gap:10px;font-size:13px;line-height:1.5;color:#dfe1e5}
+.ans .orb{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#c8f4ff,#38d6ff 45%,#0b4a7a);box-shadow:0 0 18px #38d6ff66}
+.ans ul{margin:4px 0 0;padding-left:16px}
+.ans li{margin:2px 0}
+.ans b{color:#fff;font-weight:600}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.qs button{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:none;color:#cfd1d6;font-size:12.5px;cursor:pointer}
+.qs button.on,.qs button:hover{border-color:#38d6ff66;color:#fff}
+.ask{display:flex;gap:8px;align-items:center}
+.spark{width:44px;height:44px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none;box-shadow:0 0 24px #9d8cff55;color:#0b0b0f}
+.ask input{flex:1;height:44px;border-radius:99px;border:1px solid var(--line);background:#101016;color:var(--ink);padding:0 16px;font:16px Manrope,sans-serif}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:#1878c8;display:grid;place-items:center;cursor:pointer;flex:none;color:#eaf8ff}
+/* lower bands */
+.band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.band3{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px 108px;gap:12px;align-items:center;font-size:13px}
+.bar .tr{height:10px;border-radius:9px;background:#ffffff0a;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1a7fd0,var(--teal),var(--lime))}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .k{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:13px}
+.u .tr{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#ffffff0a}
+.u .tr i{display:block;height:100%}
+.plist{display:grid;gap:0}
+.pi{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pi:last-child{border:0}
+.pi .no{color:var(--dim);font-variant-numeric:tabular-nums}
+.pi small{display:block;color:var(--mute);font-size:12px}
+.pi .st{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fu{display:grid;gap:10px}
+.fu div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#101016}
+.fu b{font-weight:600;font-size:13.5px;display:block}
+.fu p{margin:3px 0 6px;color:var(--mute);font-size:12.5px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.cal div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#101016}
+.cal .d{font-size:22px;font-weight:300;color:var(--teal);line-height:1.1;white-space:nowrap}
+.cal b{display:block;font-weight:500;font-size:13.5px;margin-top:4px}
+.cal p{margin:2px 0 0;color:var(--mute);font-size:12px}
+.foot{color:var(--dim);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:6px 4px 2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+/* lightbox + follow-up */
+.lbx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpis div{border:1px solid var(--line);border-radius:14px;padding:12px;background:#101016}
+.kpis b{display:block;font-weight:300;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:150px;margin-top:6px}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%}
+.amrow{display:grid;grid-template-columns:168px minmax(0,1fr) 92px 112px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.amrow:last-child{border:0}
+.amrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amrow .tr{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#ffffff0a}
+.amrow .tr i{display:block;height:100%}
+.amrow .pc{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp{height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:#101016;color:#d6d8dd;font:12.5px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.cp:hover{border-color:#38d6ff66;color:#fff}
+.cp.ok{border-color:#3df07a;color:#3df07a}
+.amhead{display:grid;grid-template-columns:168px minmax(0,1fr) 92px 112px;gap:12px;color:var(--mute);font-size:12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.ctl label{font-size:12.5px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.ctl input[type=date]{height:34px;border-radius:9px;border:1px solid var(--line2);background:#101016;color:var(--ink);font:14px Manrope,sans-serif;padding:0 8px;color-scheme:dark}
+.rep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rep figure{margin:0;border:1px solid var(--line);border-radius:16px;background:#101016;padding:12px;display:flex;flex-direction:column;gap:12px}
+.rep .pv{border-radius:10px;overflow:hidden;background:#fff;min-height:120px}
+.rep .pv img{width:100%;height:auto;display:block}
+.rep figcaption{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.rep figcaption b{font-weight:600;font-size:14px;display:block}
+.dl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--lime);color:#0b0b0f;font:600 14px Manrope,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 0 20px #9d8cff33}
+.dl.alt{background:#101016;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.dl[disabled]{opacity:.6;cursor:progress}
+@media(max-width:900px){.rep{grid-template-columns:1fr}}
+@media(max-width:640px){.rep figcaption .dl{width:100%;justify-content:center}}
+.fus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fus article{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#101016;display:flex;flex-direction:column;gap:8px}
+.fus h3{margin:0;font-weight:600;font-size:14.5px;line-height:1.35}
+.fus .why{margin:0;color:var(--mute);font-size:12.5px}
+.fus ul{margin:0;padding-left:18px;font-size:13px;color:#d6d8dd}
+.fus li{margin:2px 0}
+.fus .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto}
+.fus .meta .cp{margin-left:auto}
+@media(max-width:1100px){.lbx{grid-template-columns:1fr}}
+@media(max-width:820px){.fus{grid-template-columns:1fr}}
+@media(max-width:640px){.amrow,.amhead{grid-template-columns:96px minmax(0,1fr) 46px 44px;gap:8px}.amrow .pc small{display:none}.amrow .cp{padding:0;width:44px;height:36px}.amrow .cp .full{display:none}}
+@media(min-width:641px){.amrow .cp .short{display:none}}
+
+.inst{display:none;height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--lime);color:#0b0b0f;font:600 13.5px Manrope,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 0 22px #9d8cff44}
+.inst.show{display:inline-flex;align-items:center;gap:8px}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.sheet.show{display:flex}
+.sheet>div{width:min(440px,100%);background:linear-gradient(180deg,#1b1b24,#14141b);border:1px solid var(--line2);border-radius:20px;padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px;font-weight:600;font-size:17px}
+.sheet ol{margin:10px 0 16px;padding-left:20px;color:#d6d8dd;font-size:14px;line-height:1.6}
+.sheet button{height:44px;width:100%;border-radius:12px;border:1px solid var(--line2);background:#101016;color:var(--ink);font:500 14px Manrope,sans-serif;cursor:pointer}
+@media(max-width:1240px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:120px minmax(0,1fr) 44px 96px}}
+@media(max-width:980px){.frame{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.side .grp,.side .nav,.side .sep,.side .logo small{display:none}.logo{padding:0 6px}.promo{margin:0 0 0 auto;width:min(320px,100%)}.band,.band3{grid-template-columns:1fr}}
+@media(max-width:640px){.top{gap:8px}.top .srch{order:9;width:100%}.top .clk{display:none}.top .inst.show~.bell,.top .bell:has(~.inst.show){display:none}.top .inst{margin-left:auto}.top .inst+.ava{margin-left:0}.top .ava{margin-left:auto}.frame{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:12px;border-radius:0;margin:0;border:0}.grid{grid-template-columns:1fr;gap:12px}.top h1{width:100%}.srch{width:100%}.bar{grid-template-columns:96px minmax(0,1fr) 40px}.bar .k{display:none}.u{grid-template-columns:96px minmax(0,1fr) 56px}.tbl .hide{display:none}.promo{width:100%}}
+@media(prefers-reduced-motion:reduce){.shards{animation:none}}
+/* ===== J.A.R.V.I.S HUD layer =====
+   arc-reactor cyan on deep navy, violet secondary glow, HUD corner brackets, Orbitron for figures */
+html{background:#02060d}
+body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),radial-gradient(40% 35% at 100% 100%,#2a1f6a40,transparent 70%),linear-gradient(#38d6ff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#38d6ff08 1px,transparent 1px) 0 0/48px 48px,#02060d;background-attachment:fixed}
+.frame{background:var(--frame);backdrop-filter:blur(6px);border-color:#38d6ff26;box-shadow:0 0 0 1px #38d6ff0d,0 40px 140px -40px #000,inset 0 0 80px #38d6ff08}
+.side{background:linear-gradient(180deg,#071426e6,#050d1ae6);border-color:#38d6ff22}
+.card{background:linear-gradient(180deg,#0a1a31d9,#06101fe6);border-color:#38d6ff24;box-shadow:inset 0 1px 0 #38d6ff14,0 0 30px -18px #38d6ff55}
+.card::after{content:"";position:absolute;inset:6px;pointer-events:none;border-radius:13px;
+ background:linear-gradient(var(--teal),var(--teal)) 0 0/14px 1.5px,linear-gradient(var(--teal),var(--teal)) 0 0/1.5px 14px,
+ linear-gradient(var(--teal),var(--teal)) 100% 0/14px 1.5px,linear-gradient(var(--teal),var(--teal)) 100% 0/1.5px 14px,
+ linear-gradient(var(--teal),var(--teal)) 0 100%/14px 1.5px,linear-gradient(var(--teal),var(--teal)) 0 100%/1.5px 14px,
+ linear-gradient(var(--teal),var(--teal)) 100% 100%/14px 1.5px,linear-gradient(var(--teal),var(--teal)) 100% 100%/1.5px 14px;background-repeat:no-repeat;opacity:.55}
+.card h2,.grp,.lab,.tbl th,.amhead{letter-spacing:.06em}
+.card h2{text-transform:uppercase;font-size:12.5px;font-weight:600;color:#9fdcff;font-family:Rajdhani,Manrope,sans-serif;letter-spacing:.14em}
+.big,.kpis b,.cal .d{font-family:var(--hud);font-weight:500;letter-spacing:.01em}
+.big{font-size:clamp(24px,2.2vw,31px);text-shadow:0 0 18px #38d6ff55}
+.big em{color:var(--teal)}
+.chip,.srch input,.sel,.tbox,.fu div,.cal div,.kpis div,.rep figure,.fus article,.cp,.ctl input[type=date],.ask input{background:#06101fcc;border-color:#38d6ff24}
+.nav a.on{background:linear-gradient(90deg,#123a58,#123a5800);box-shadow:inset 2px 0 0 var(--teal);color:#fff}
+.nav a{color:#bcd3e8}
+.top{border-color:#38d6ff1f}
+.top h1{font-family:var(--hud);font-weight:500;letter-spacing:.04em;font-size:clamp(20px,2vw,26px);text-shadow:0 0 22px #38d6ff66}
+.top h1 b{color:var(--teal);font-weight:600}
+.top h1 span{font-family:Manrope,sans-serif;letter-spacing:.02em}
+.ava{background:radial-gradient(circle at 50% 45%,#c8f4ff 0 8%,#38d6ff 9% 30%,#0a2a48 31% 60%,#38d6ff 61% 66%,#071426 67%);color:transparent;box-shadow:0 0 18px #38d6ff88;font-size:0}
+.dl,.inst{background:linear-gradient(135deg,#5fe3ff,#38a8ff);color:#021020;box-shadow:0 0 22px #38d6ff55}
+.spark{background:radial-gradient(circle,#c8f4ff,#38d6ff 55%,#1a7fd0);box-shadow:0 0 24px #38d6ff77}
+.send{background:linear-gradient(135deg,#7b6cff,#38a8ff)}
+.promo{background:radial-gradient(120% 90% at 0% 0%,#123a58 0%,#06101f 60%);border-color:#38d6ff26}
+.pbar i,.bar .tr i{background:linear-gradient(90deg,#1a7fd0,var(--teal),#9d8cff)}
+.logo{gap:11px;font-family:var(--hud);font-size:15px;letter-spacing:.18em;font-weight:600;color:#dff6ff;text-shadow:0 0 14px #38d6ff88}
+.logo .lt{display:flex;flex-direction:column;line-height:1.15}
+.logo .lt small{margin:0;font-family:Manrope,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--mute);text-shadow:none;font-weight:500}
+.emb{animation:spin 14s linear infinite;transform-origin:50% 50%}
+.emb2{animation:spin 9s linear infinite reverse;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* core panel */
+.core{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,400px) minmax(0,1fr);gap:16px;align-items:center;padding:22px}
+.core .greet small{display:block;font-family:Rajdhani,Manrope,sans-serif;letter-spacing:.3em;color:var(--teal);font-size:12px;font-weight:600}
+.core .greet h2{all:unset;display:block;font-family:var(--hud);font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:.05em;color:#eaf8ff;text-shadow:0 0 26px #38d6ff88;margin:6px 0 8px;line-height:1.1}
+.core .greet p{margin:0;color:#b5cce2;font-size:14px;line-height:1.55;min-height:3.1em}
+.core .greet p .cur{display:inline-block;width:8px;height:1.05em;background:var(--teal);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wave{display:flex;gap:3px;align-items:center;height:30px;margin-top:14px}
+.wave i{width:3px;border-radius:2px;background:linear-gradient(var(--teal),#9d8cff);animation:wv 1.2s ease-in-out infinite;height:30%}
+@keyframes wv{50%{height:100%}}
+.sys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sys span{font-family:Rajdhani,Manrope,sans-serif;letter-spacing:.12em;font-size:11.5px;font-weight:600;color:#9fdcff;border:1px solid #38d6ff33;border-radius:6px;padding:3px 8px;background:#38d6ff0d}
+.sys span i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);margin-right:6px;vertical-align:1px}
+.reactor{position:relative;aspect-ratio:1;width:100%;max-width:400px;margin:auto}
+.reactor video,.reactor .poster{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%;mix-blend-mode:screen;
+ -webkit-mask:radial-gradient(circle closest-side,#000 70%,transparent 99%);mask:radial-gradient(circle closest-side,#000 70%,transparent 99%);filter:saturate(1.15) brightness(1.08)}
+.reactor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reactor .r1{animation:spin 30s linear infinite;transform-origin:200px 200px}
+.reactor .r2{animation:spin 18s linear infinite reverse;transform-origin:200px 200px}
+.reactor .r3{animation:spin 50s linear infinite;transform-origin:200px 200px}
+.reactor .glow{position:absolute;inset:18%;border-radius:50%;box-shadow:0 0 90px 10px #38d6ff40;pointer-events:none}
+.reactor .tag{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-family:var(--hud);font-size:11px;letter-spacing:.32em;color:#9fdcff;white-space:nowrap;text-shadow:0 0 10px #38d6ff}
+.stat{display:grid;gap:10px}
+.stat a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;border:1px solid #38d6ff24;border-radius:12px;padding:10px 12px;background:#06101fb3;position:relative}
+.stat a:hover{border-color:#38d6ff66;background:#0a1a31}
+.stat svg{width:44px;height:44px}
+.stat b{font-family:var(--hud);font-weight:500;font-size:18px;color:#eaf8ff;white-space:nowrap}
+.stat small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.stat em{font-style:normal;font-family:Rajdhani,Manrope,sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--teal)}
+.stat em.w{color:var(--amber)}
+@media(max-width:1180px){.core{grid-template-columns:minmax(0,1fr) minmax(240px,340px)}.core .stat{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.core{grid-template-columns:1fr;padding:18px 16px;text-align:center}.core .greet{order:2}.reactor{order:1;max-width:280px}.core .stat{order:3;grid-template-columns:1fr}.wave,.sys{justify-content:center}.stat a{text-align:left}}
+
+/* phone dock */
+.dock{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .dock{display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:66px;border-radius:24px;align-items:center;justify-content:space-around;
+  background:linear-gradient(180deg,#0a1a31f2,#06101ff2);border:1px solid #38d6ff33;box-shadow:0 0 30px -6px #38d6ff55,0 20px 40px #000c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .dock a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#8fb2d2;font-size:10.5px;letter-spacing:.04em;min-width:52px}
+ .dock a svg{width:21px;height:21px}
+ .dock a.on{color:var(--teal);text-shadow:0 0 10px #38d6ff}
+ .dock .ai{width:62px;height:62px;margin-top:-30px;border-radius:50%;justify-content:center;background:radial-gradient(circle,#0a2a48 50%,#06101f 70%);border:1.5px solid var(--teal);box-shadow:0 0 22px #38d6ffaa,inset 0 0 16px #38d6ff66;color:#eaf8ff;font-family:var(--hud);font-size:15px;letter-spacing:.06em}
+}
+@media(max-width:760px){.side .promo{display:none}.side{justify-content:center}}
+.chip.out{color:#ffb4b4;border-color:#ff6b6b44}.chip.out:hover{border-color:#ff6b6b99}
+@media(prefers-reduced-motion:reduce){.emb,.emb2,.reactor .r1,.reactor .r2,.reactor .r3,.wave i,.core .greet p .cur{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="frame">
+  <aside class="side">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lgc"><stop offset="0" stop-color="#eaf8ff"/><stop offset=".45" stop-color="#38d6ff"/><stop offset="1" stop-color="#1a7fd0" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="#38d6ff" stroke-opacity=".35"/>
+        <g class="emb"><circle cx="20" cy="20" r="15" fill="none" stroke="#38d6ff" stroke-width="2" stroke-dasharray="14 4.6"/></g>
+        <g class="emb2"><circle cx="20" cy="20" r="10.5" fill="none" stroke="#9d8cff" stroke-width="1.4" stroke-dasharray="3 3"/></g>
+        <circle cx="20" cy="20" r="7" fill="url(#lgc)"/><path d="M20 15.5 24 22.5h-8z" fill="none" stroke="#eaf8ff" stroke-width="1.2"/></svg>
+      <span class="lt">J.A.R.V.I.S<small>GODA RETAIL</small></span>
+    </div>
+    <div class="grp">MAIN <span>⌄</span></div>
+    <ul class="nav">
+      <li><a class="on" href="#overview"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg>Overview</a></li>
+      <li><a href="#area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Sell Out &amp; Area</a></li>
+      <li><a href="#unit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Stok Unit</a></li>
+      <li><a href="#tabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Top Store</a></li>
+      <li><a href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Report Harian</a></li>
+      <li><a href="#lightbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M9 21h6M12 15v6"/></svg>Lightbox</a></li>
+      <li><a href="#project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>Project Retail</a></li>
+    </ul>
+    <div class="sep"></div>
+    <div class="grp">FEATURES <span>⌄</span></div>
+    <ul class="nav">
+      <li><a href="#asisten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></svg>GODA Insights</a></li>
+      <li><a href="#saran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>Saran Follow Up</a></li>
+      <li><a href="#followup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Follow Up Handover</a></li>
+    </ul>
+    <div class="sep"></div>
+    <div class="grp">TOOLS <span>⌄</span></div>
+    <ul class="nav">
+      <li><a href="https://godabranding.app/sidak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Goda Branding</a></li>
+      <li><a href="https://terminal-workdesk-goda.vercel.app/tasks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>GOKS Tasks</a></li>
+    </ul>
+    <div class="promo" id="sidak-side">
+      <b><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#38d6ff"/><path d="m7 12 3 3 7-7" stroke="#0b0b0f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Sidak Desember</b>
+      <p>Jawa 1× sebulan, Luar Jawa 1× per 2 bulan. Batas 31 Des.</p>
+      <div class="pbar"><i style="width:27%"></i></div>
+      <div class="row2"><span><b>227</b> / 839 titik</span><span>27%</span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <div class="top">
+      <h1>Hallo, <b>Capt.</b><span>J.A.R.V.I.S online · SPV Retail GODA · periode 1–4 Desember 2026</span></h1>
+      <a class="chip" href="https://system.goda-resource.cloud/admin/management-dashboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Reports</a>
+      <span class="chip clk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><span id="clock">--:--</span></span>
+      <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gsearch" type="search" placeholder="Cari store, area, unit…" aria-label="Cari store, area, unit" autocomplete="off"></label>
+      <span class="chip bell" aria-label="423 alert operasional"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>423</span>
+      <button class="inst" id="inst" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Pasang di HP</button>
+      <!--USERBAR-->
+      <span class="ava" title="Capt" aria-label="Capt">C</span>
+    </div>
+
+    <section class="card core" id="jarvis" aria-label="J.A.R.V.I.S">
+      <div class="greet">
+        <small>J.A.R.V.I.S · ONLINE</small>
+        <h2 id="jgreet">Hallo, Capt.</h2>
+        <p><span id="jtype"></span><span class="cur" aria-hidden="true"></span></p>
+        <div class="wave" aria-hidden="true" id="jwave"></div>
+        <div class="sys"><span><i></i>GOKS</span><span><i></i>BRANDING</span><span><i></i>PRODUCTION</span><span><i></i>SHEETS</span></div>
+      </div>
+      <div class="reactor">
+        <div class="glow"></div>
+        <video id="jvid" autoplay muted loop playsinline preload="auto" poster="/media/jarvis-poster.jpg" aria-hidden="true">
+          <source src="/media/jarvis-core.webm" type="video/webm">
+          <source src="/media/jarvis-core.mp4" type="video/mp4">
+        </video>
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <g class="r3"><circle cx="200" cy="200" r="196" fill="none" stroke="#38d6ff" stroke-opacity=".25" stroke-dasharray="2 6"/></g>
+          <g class="r1"><circle cx="200" cy="200" r="186" fill="none" stroke="#38d6ff" stroke-width="2" stroke-dasharray="90 30 20 30" stroke-opacity=".75"/></g>
+          <g class="r2"><circle cx="200" cy="200" r="176" fill="none" stroke="#9d8cff" stroke-width="1.2" stroke-dasharray="40 14" stroke-opacity=".7"/>
+            <path d="M200 18v14M200 368v14M18 200h14M368 200h14" stroke="#38d6ff" stroke-width="2"/></g>
+        </svg>
+        <span class="tag">SYSTEM CORE</span>
+      </div>
+      <div class="stat">
+        <a href="#lightbox"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="34 100" transform="rotate(-90 22 22)"/></svg><span><b id="jlb">112/334</b><small>Lightbox terpasang</small></span><em class="w">34%</em></a>
+        <a href="#sidak-side"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="27 100" transform="rotate(-90 22 22)"/></svg><span><b>227/839</b><small>Titik sidak Desember</small></span><em>27%</em></a>
+        <a href="#saran"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#f5c45133" stroke-width="4"/><path d="M22 12v12M22 30v.5" stroke="#f5c451" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>42</b><small>Deadline alert task</small></span><em class="w">FU</em></a>
+        <a href="#report"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff33" stroke-width="2"/><path d="M22 13v13m0 0-5-5m5 5 5-5M14 31h16" stroke="#38d6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>PNG</b><small>Report harian atasan</small></span><em>READY</em></a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- 1 hero -->
+      <article class="card hero">
+        <div class="tops">
+          <div><div class="big"><em>Rp</em> 14.050.000</div><div class="lab" style="margin-top:6px">Komisi valid · 1–4 Des</div></div>
+          <div class="cmp">Komisi dibayar<b>Rp 0</b>353 pending</div>
+        </div>
+        <div class="sub"><span>Store aktif: <b style="color:var(--ink);font-weight:500">392</b></span><span>Komisi invalid: 8</span></div>
+        <div class="art">
+          <div class="cap"><b>GODA Insights</b><span>sedang membaca 392 store &amp; 839 titik branding…</span></div>
+          <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe9ff"/><stop offset=".55" stop-color="#2aa8e8"/><stop offset="1" stop-color="#0b3f6e"/></linearGradient>
+              <linearGradient id="sh2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f6ff" stop-opacity=".9"/><stop offset="1" stop-color="#1c86c8" stop-opacity=".6"/></linearGradient>
+            </defs>
+            <g class="shards" id="shards"></g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 2 metrics -->
+      <article class="card">
+        <div class="ch"><h2>Sell Out &amp; Stok Nasional</h2><span class="dots">···</span></div>
+        <div class="mrow"><div><div class="big">442 <span style="font-size:.5em;color:var(--mute)">unit</span></div><div class="lab">Sell out 1–4 Des</div></div><span class="pill t">72% sell-through</span></div>
+        <div class="note">Sell in 614 unit · GPS valid 1.051 scan, rata-rata 36 m</div>
+        <div class="split">
+          <div><div class="big" style="font-size:26px">10.604</div><div class="lab">Unit di store</div>
+            <div class="avs" id="team"></div></div>
+          <div><div class="mini"><div><div class="big" style="font-size:26px">129</div><div class="lab">Alert stok &amp; scan</div></div><span class="pill a">124 deleted</span></div>
+            <div class="mini"><div class="lnk">5 GPS invalid<br>0 waiting receive</div></div></div>
+        </div>
+      </article>
+
+      <!-- 3 rings -->
+      <article class="card">
+        <div class="ch"><h2>Sidak Branding</h2><select class="sel" id="ringSel" aria-label="Tampilan sidak"><option value="kat">Kategori</option><option value="wil">Wilayah</option></select></div>
+        <div class="fig" id="ringFig"><svg id="ring"></svg></div>
+      </article>
+
+      <!-- 4 tracking -->
+      <article class="card">
+        <div class="ch"><h2>Tracking Task Tim Retail</h2><span class="dots">···</span></div>
+        <div class="lab">Task selesai (semua bulan)</div>
+        <div class="mrow" style="align-items:center;margin-top:4px"><div class="big">169 <span style="font-size:.5em;color:var(--mute)">/ 347</span></div><span class="pill r">42 deadline</span></div>
+        <div class="lab" style="margin-top:14px">Status task GOKS</div>
+        <div class="seg" id="seg"></div>
+        <div class="leg" id="segleg"></div>
+        <div class="ins hl"><span class="pill t">Insight</span><p>16 reimburse renovasi Ifan jatuh tempo hari ini</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 19 14-14M13 5h6v6"/></svg></div>
+        <div class="ins"><span class="pill">Cek</span><p>Task kamu 76/101 selesai · poin 75, peringkat #14</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
+        <div class="ins"><span class="pill">Cek</span><p>2 SPK tarik branding (Mauk, Cikupa) due 7 Des</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
+      </article>
+
+      <!-- 5 table -->
+      <article class="card" id="tabel">
+        <div class="tsrch"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="tsearch" type="search" placeholder="Cari store atau dealer…" aria-label="Cari store atau dealer" autocomplete="off"></label><span class="dots" aria-hidden="true">⌕</span></div>
+        <div class="tabs" id="ttabs"><button class="on" data-f="all" type="button">Semua store</button><button data-f="jawa" type="button">Jawa</button><button data-f="luar" type="button">Luar Jawa</button></div>
+        <div class="tbox"><table class="tbl"><thead><tr><th>Store</th><th class="num">Sell out</th><th class="num hide">Stok</th><th class="num">Komisi</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      </article>
+
+      <!-- 6 assistant -->
+      <article class="card asst" id="asisten">
+        <div class="ch"><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="#9d8cff"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>GODA Insights</h2><span class="dots">↗</span></div>
+        <div class="chat" id="chat"></div>
+        <div class="qs" id="qs"><button class="on" data-k="prioritas" type="button">Prioritas</button><button data-k="sidak" type="button">Sidak</button><button data-k="komisi" type="button">Komisi</button><button data-k="lightbox" type="button">Lightbox</button><button data-k="handover" type="button">Handover</button></div>
+        <form class="ask" id="ask"><span class="spark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span><input id="askin" placeholder="Tanya: sidak, komisi, stok, vendor…" aria-label="Tanya GODA Insights" autocomplete="off"><button class="send" type="submit" aria-label="Kirim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
+      </article>
+    </section>
+
+
+    <section class="card" id="report">
+      <div class="ch"><h2>Report harian untuk atasan</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="lab" id="repDate" style="align-self:center"></span><button class="dl" type="button" id="dlAll"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Unduh semua</button></div></div>
+      <div class="rep">
+        <figure><div class="pv"><img id="pvLb" alt="Preview report pemasangan lightbox"></div><figcaption><span><b>Dashboard pemasangan lightbox</b><span class="lab">PNG · 20 AM · urut capaian</span></span><button class="dl alt" type="button" data-rep="lb">Unduh PNG</button></figcaption></figure>
+        <figure><div class="pv"><img id="pvSd" alt="Preview report rekap sidak branding"></div><figcaption><span><b>Rekap sidak branding</b><span class="lab">PNG · 20 AM · 770 toko aktif</span></span><button class="dl alt" type="button" data-rep="sd">Unduh PNG</button></figcaption></figure>
+      </div>
+      <p class="note" style="max-width:none;margin-top:12px">Di HP, tombol membuka menu bagikan: pilih <b>Simpan Gambar</b> atau langsung kirim ke WhatsApp. Di laptop, file PNG tersimpan ke folder Unduhan.</p>
+    </section>
+
+    <section class="card" id="lightbox">
+      <div class="ch"><h2>Pemasangan kulit lightbox</h2><span class="pill r" id="lbLate"></span></div>
+      <div class="lbx">
+        <div>
+          <div class="lab">Capaian pemasangan · tenggat 30 Nov</div>
+          <div class="gauge"><svg id="lbGauge"></svg></div>
+          <div class="kpis">
+            <div><b>112</b><span class="lab">Sudah pasang</span></div>
+            <div><b style="color:var(--amber)">222</b><span class="lab">Belum pasang</span></div>
+            <div><b style="color:var(--teal)">178</b><span class="lab">Material diterima, belum dipasang</span></div>
+            <div><b>45</b><span class="lab">Masih dalam pengiriman</span></div>
+          </div>
+          <p class="note" style="max-width:none;margin-top:12px">Total 1.369 kulit lightbox (DX1–DX8) di 329 toko. Pendataan 318/329 toko; belum lengkap: Jatim 5, Sulsel 2, Kalteng 1, Sulteng 1, Sultra 1, Sulut 1.</p>
+        </div>
+        <div>
+          <div class="ctl">
+            <div class="tabs" id="lbtabs" style="margin:0"><button class="on" data-f="all" type="button">Semua AM</button><button data-f="nol" type="button">0% terpasang</button><button data-f="kirim" type="button">Masih dikirim</button></div>
+            <label for="lbDate">Target selesai <input type="date" id="lbDate"></label>
+          </div>
+          <div class="leg" style="grid-template-columns:repeat(3,auto);justify-content:start;margin-bottom:8px"><span><i style="background:var(--neon)"></i>Terpasang</span><span><i style="background:var(--teal2)"></i>Diterima, belum pasang</span><span><i style="background:var(--amber)"></i>Dikirim</span></div>
+          <div class="amhead"><span>AM</span><span>Progres toko</span><span style="text-align:right">Pasang</span><span class="h4"></span></div>
+          <div id="amlist"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="saran">
+      <div class="ch"><h2>Saran follow up retail</h2><span class="lab">disusun dari data 4 Des · urut prioritas</span></div>
+      <div class="fus" id="fus"></div>
+    </section>
+    <section class="band" id="area">
+      <article class="card">
+        <div class="ch"><h2>Sell out per area</h2><span class="lab">Top 14 dari 44 area · komisi valid</span></div>
+        <div class="bars" id="bars"></div>
+      </article>
+      <article class="card" id="unit">
+        <div class="ch"><h2>Stok per tipe unit</h2><span class="lab">Total unit tercatat</span></div>
+        <div class="leg" style="grid-template-columns:repeat(3,auto);justify-content:start;margin-bottom:12px"><span><i style="background:var(--teal)"></i>In stock</span><span><i style="background:#3a3a46"></i>Sold out</span><span><i style="background:var(--amber)"></i>Deleted</span></div>
+        <div class="bars" id="units"></div>
+      </article>
+    </section>
+
+    <section class="band3">
+      <article class="card" id="project">
+        <div class="ch"><h2>Project Retail November</h2><span class="lab" id="pcount"></span></div>
+        <div class="tabs" id="ptabs" style="margin-top:0"><button class="on" data-f="all" type="button">Semua</button><button data-f="Berjalan" type="button">Berjalan</button><button data-f="Belum Mulai" type="button">Belum mulai</button><button data-f="Kritikal" type="button">Kritikal</button></div>
+        <div class="plist" id="plist"></div>
+      </article>
+      <div style="display:grid;gap:16px;align-content:start">
+        <article class="card" id="followup">
+          <div class="ch"><h2>Follow up handover</h2><span class="pill a">6 terbuka</span></div>
+          <div class="fu" id="fu"></div>
+        </article>
+        <article class="card">
+          <div class="ch"><h2>Ritme kerja SPV</h2><span class="lab">dari List Pekerjaan</span></div>
+          <div class="cal" id="cal"></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="foot"><span>Data snapshot 4 Des 2026 dari GODA-PRODUCTION, Goda Branding, GOKS WorkDesk &amp; sheet Handover SPV Retail.</span><span>GODA Indonesia · Retail Department · internal</span></div>
+  </main>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div><h3 id="sheetT">Pasang J.A.R.V.I.S | GODA Retail di iPhone</h3><p class="lab" style="margin:0">Buka halaman ini di Safari, lalu:</p><ol><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bawah layar.</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>. Ikon GODA Retail muncul di layar HP.</li></ol><button type="button" id="sheetX">Mengerti</button></div></div>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('id-ID');
+const rp = n => 'Rp ' + fmt(n);
+
+/* clock */
+const days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const tick=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+', '+days[d.getDay()];};
+tick();setInterval(tick,15000);
+
+/* shards */
+{const g=document.getElementById('shards');let s=7,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<15;i++){const a=(-160+i*10.5)*Math.PI/180,len=120+r()*70,w=16+r()*16,cx=210,cy=215;
+const tx=cx+Math.cos(a)*len,ty=cy+Math.sin(a)*len,nx=-Math.sin(a)*w,ny=Math.cos(a)*w;
+const mx=cx+Math.cos(a)*len*.55,my=cy+Math.sin(a)*len*.55;
+out+=`<polygon points="${cx},${cy} ${mx+nx},${my+ny} ${tx},${ty} ${mx-nx*.4},${my-ny*.4}" fill="url(#${i%3?'sh':'sh2'})" opacity="${.55+r()*.4}" stroke="#bfffee" stroke-opacity=".35" stroke-width=".8"/>`;}
+g.innerHTML=out;}
+
+/* team avatars */
+const TEAM=[['IF','Ifan','#38d6ff'],['HI','Hafid','#9d8cff'],['MH','Mufid','#9fe9ff'],['DS','Dedy','#a6e3ff'],['OP','Putra','#f5c451'],['RE','Raka','#9df29d'],['ID','Intan','#ffd0e6']];
+document.getElementById('team').innerHTML=TEAM.map(t=>`<span style="background:${t[2]}" title="${esc(t[1])}">${esc(t[0])}</span>`).join('');
+
+/* rings */
+const RING={kat:{title:'839 titik',items:[['Goda Store',416,'#3df07a'],['Papan Nama',346,'#9d8cff'],['Goda Area',67,'#38d6ff'],['Service Center',10,'#f5c451']]},
+            wil:{title:'839 titik',items:[['Jawa · s.d. 31 Des',428,'#3df07a'],['Luar Jawa · s.d. 31 Des',411,'#9d8cff']]}};
+const ringSvg=document.getElementById('ring'),ringSel=document.getElementById('ringSel');
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`;};
+const drawRing=()=>{const W=ringSvg.clientWidth,H=ringSvg.clientHeight;if(!W)return;
+  const set=RING[ringSel.value],tot=839,done=227,narrow=W<290;
+  const cx=narrow?W/2:(W<420?W*.32:W*.36),cy=H*.42,R=Math.min(H*.36,W<420?W*.27:W*.25);
+  let o=`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="core"><stop offset="0" stop-color="#1c1c24"/><stop offset="1" stop-color="#121218"/></radialGradient></defs>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${R*.62}" fill="url(#core)" stroke="#ffffff10"/>`;
+  for(let k=0;k<36;k++){const a=k/36*Math.PI*2;o+=`<line x1="${cx+R*.45*Math.cos(a)}" y1="${cy+R*.45*Math.sin(a)}" x2="${cx+R*.6*Math.cos(a)}" y2="${cy+R*.6*Math.sin(a)}" stroke="#ffffff14"/>`;}
+  let a0=-Math.PI/2;
+  set.items.forEach((it,i)=>{const frac=it[1]/tot,a1=a0+frac*Math.PI*2-0.03;const rr=R*(.98-i*.1);
+    o+=`<path d="${arc(cx,cy,R*.82,-Math.PI/2+0.001,-Math.PI/2+Math.PI*2-.001)}" fill="none" stroke="#ffffff08" stroke-width="2"/>`;
+    o+=`<path d="${arc(cx,cy,rr,a0,Math.max(a0+.02,a1))}" fill="none" stroke="${it[2]}" stroke-width="${R*.13}" stroke-linecap="butt" filter="url(#glow)" opacity=".95"/>`;
+    a0=a1+0.03;});
+  const pd=done/tot;o+=`<path d="${arc(cx,cy,R*.66,-Math.PI/2,-Math.PI/2+pd*Math.PI*2)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`;
+  o+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#f1f2f4" font-size="${Math.max(18,R*.3)}" font-weight="300">27%</text><text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#8d909b" font-size="11">227 sudah</text>`;
+  if(!narrow){const lx=W<420?W*.66:W*.72;set.items.forEach((it,i)=>{const y=12+i*(H*.62/Math.max(set.items.length,3));
+    o+=`<line x1="${lx-12}" y1="${y}" x2="${lx-12}" y2="${y+34}" stroke="${it[2]}" stroke-width="2" filter="url(#glow)"/><text x="${lx}" y="${y+14}" fill="#f1f2f4" font-size="${W<420?15:17}" font-weight="400">${(it[1]/tot*100).toFixed(it[1]/tot<.02?1:0)}%</text><text x="${lx}" y="${y+31}" fill="#8d909b" font-size="${W<420?10.5:11.5}">${esc(it[0].split(' · ')[0].replace('Service Center','Serv. Center'))} · ${fmt(it[1])}</text>`;});}
+  /* wave: sidak pace */
+  const by=H*.93,need=612/27;const pts=[];for(let x=0;x<=W;x+=W/40){const t=x/W;pts.push([x,by-Math.exp(-((t-.62)**2)/.025)*H*.2-Math.sin(t*9)*3]);}
+  const pts2=pts.map(([x,y],i)=>[x,by-(by-y)*.65-Math.cos(i/3)*2]);
+  const path=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+  o+=`<path d="${path(pts2)}" fill="none" stroke="#38d6ff" stroke-width="2" opacity=".8" filter="url(#glow)"/><path d="${path(pts)}" fill="none" stroke="#9d8cff" stroke-width="2.2" filter="url(#glow)"/>`;
+  const pk=pts.reduce((m,p)=>p[1]<m[1]?p:m,pts[0]);
+  o+=`<circle cx="${pk[0]}" cy="${pk[1]}" r="4" fill="#fff"/><text x="${W-4}" y="${H-2}" text-anchor="end" fill="#d9dbe0" font-size="11.5">butuh ${Math.ceil(need)} titik / hari</text>`;
+  ringSvg.innerHTML=o;};
+const ringRO=new ResizeObserver(drawRing);ringRO.observe(ringSvg);ringSel.addEventListener('change',drawRing);
+
+/* segmented tracking */
+const SEG=[['To do',115,'#3df07a'],['Sedang berjalan',21,'#9d8cff'],['Selesai',169,'#38d6ff'],['Deadline alert',42,'#f1f2f4']];
+const segT=SEG.reduce((a,b)=>a+b[1],0);
+document.getElementById('seg').innerHTML=SEG.map(s=>`<i style="flex:${s[1]};background:${s[2]};box-shadow:0 0 12px ${s[2]}55"></i>`).join('');
+document.getElementById('segleg').innerHTML=SEG.map(s=>`<span><i style="background:${s[2]}"></i>${esc(s[0])} (${s[1]})</span>`).join('');
+
+/* stores */
+const JAWA=['Jawa Barat','Jawa Tengah','Jawa Timur','DKI Jakarta','Banten','Daerah Istimewa Yogyakarta'];
+const STORES=[['PATROL','GD03-240001','Billy Jaya','Jawa Barat',18,102,2950000],['GARUDA E BIKE DEMAK','GD05-250097','Garuda E-Bike','Jawa Tengah',12,47,1750000],['PEKANBARU','GD12-240007','PT Bangun Elektrik Sejahtera','Riau',11,50,1800000],['MENTAWA BARU 2','GD11-240011','Fells Collection','Kalimantan Tengah',10,50,1250000],['SEI RAMPAH - MEDAN','GD12-240008','PT Goda Sumatera Jaya','Sumatera Utara',9,77,950000],['KENDARI 3 - MANADO CELL','GD10-240015','CV Langkah Baru Sukses','Sulawesi Tenggara',8,70,900000],['MEGA ELEKTRONIK','GD06-260104','Anton Wijaya','-',8,97,300000],['POLEWALI MANDAR','GD10-240006','CV Visi Maju Teknologi','Sulawesi Barat',8,100,1250000],['BINJAI - MEDAN','GD12-240012','PT Goda Sumatera Jaya','Aceh',7,60,950000],['MINDAKA TEGAL','GD05-250058','CV Goda Gemilang','Jawa Tengah',7,20,600000]];
+let tf='all';const tsearch=document.getElementById('tsearch'),gsearch=document.getElementById('gsearch');
+const drawTable=()=>{const q=(tsearch.value||gsearch.value).trim().toLowerCase();
+  const rows=STORES.filter(s=>(tf==='all'||(tf==='jawa')===JAWA.includes(s[3]))&&(!q||s.join(' ').toLowerCase().includes(q)));
+  document.getElementById('tbody').innerHTML=rows.length?rows.map(s=>`<tr><td>${esc(s[0])}<small>${esc(s[1])} · ${esc(s[3]==='-'?'tanpa area':s[3])}</small></td><td class="num"><span class="pill ${s[4]>=10?'l':'t'}">${s[4]}</span></td><td class="num hide">${s[5]}</td><td class="num">${rp(s[6])}</td></tr>`).join(''):'<tr><td colspan="4" class="lab" style="padding:18px 6px">Tidak ada store yang cocok.</td></tr>';};
+document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.f;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));drawTable();});
+tsearch.addEventListener('input',drawTable);
+
+/* areas */
+const AREAS=[['Jawa Tengah',51,64,8700000],['Jawa Timur',38,51,5850000],['Sumatera Utara',20,47,5750000],['Lampung',33,37,4150000],['Jawa Barat',22,33,5150000],['Tanpa area',45,29,2850000],['Aceh',13,26,3550000],['Kalimantan Tengah',11,21,2150000],['DKI Jakarta',10,21,3000000],['Sumatera Selatan',17,19,2800000],['Riau',4,12,1800000],['Sulawesi Selatan',8,9,1050000],['Sulawesi Barat',3,9,1400000],['Bangka Belitung',5,8,1300000]];
+const amax=Math.max(...AREAS.map(a=>a[2]));
+const drawAreas=()=>{const q=gsearch.value.trim().toLowerCase();const list=AREAS.filter(a=>!q||a[0].toLowerCase().includes(q));
+  document.getElementById('bars').innerHTML=list.length?list.map(a=>`<div class="bar"><span class="nm" title="${esc(a[0])} · ${a[1]} store">${esc(a[0])}</span><span class="tr"><i style="width:${a[2]/amax*100}%"></i></span><span class="n">${a[2]}</span><span class="k">${rp(a[3])}</span></div>`).join(''):'<p class="lab">Tidak ada area yang cocok.</p>';};
+
+/* units */
+const UNITS=[['Goda Sky',7502,1961,5508,29],['Goda Try Lite',6111,1841,4244,17],['Goda Aura',5516,1693,3808,12],['Goda Lemon',5424,1363,3994,47],['Try Lite NEW',2855,1201,1653,0],['Apollo Lite',1223,462,761,0],['G16 Sunray',1011,360,649,0],['Goda Cyber',597,226,359,7],['GD002X',593,234,354,0],['G11 Obelisk',452,256,196,0]];
+const umax=UNITS[0][1];
+const drawUnits=()=>{const q=gsearch.value.trim().toLowerCase();const list=UNITS.filter(u=>!q||u[0].toLowerCase().includes(q));
+  document.getElementById('units').innerHTML=list.length?list.map(u=>`<div class="u"><span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u[0])}</span><span class="tr" style="width:${Math.max(u[1]/umax*100,8)}%" title="In stock ${fmt(u[2])} · sold out ${fmt(u[3])} · deleted ${u[4]}"><i style="flex:${u[2]};background:var(--teal)"></i><i style="flex:${u[3]};background:#3a3a46"></i><i style="flex:${u[4]};background:var(--amber)"></i></span><span class="n" style="text-align:right;font-variant-numeric:tabular-nums">${fmt(u[1])}</span></div>`).join(''):'<p class="lab">Tidak ada unit yang cocok.</p>';};
+gsearch.addEventListener('input',()=>{drawTable();drawAreas();drawUnits();});
+
+/* projects */
+const PROJ=[['Ekspansi Service Center & Goda Store','Berjalan','Kritikal','Ifan, Hafid, Mufid · target 20 store akhir 2026'],['Distribusi & pemasangan kulit lightbox','Berjalan','Kritikal','Tenggat keras 30 Nov · per wilayah'],['Leasing & program leasing','Berjalan','Kritikal','Putra'],['Aktivasi asuransi Qoala','Berjalan','Kritikal','Raka'],['Standarisasi GODA Branding & pengerjaan','Belum Mulai','Tinggi','Dedy'],['App Branding (termasuk SLA vendor)','Berjalan','Tinggi','Mufid'],['Rekap data vendor & stok vendor','Belum Mulai','Tinggi','Intan'],['EDC Mandiri di toko','Belum Mulai','Tinggi','Putra'],['Training on site di toko','Belum Mulai','Tinggi','Putra, Raka'],['Toko aktif Goda Retail App','Berjalan','Tinggi','Hafid'],['Rollout aplikasi promotor Shelter','Belum Mulai','Tinggi','Raka'],['Desain 3D store, SC & produk','Belum Mulai','Tinggi','Dedy'],['Sidak store per area','Belum Mulai','Tinggi','Hafid'],['Training promotor online','Belum Mulai','Tinggi','Putra, Raka'],['Grading toko & intervensi toko bermasalah','Berjalan','Normal','Mufid'],['Rekap komisi dealer & store','Berjalan','Normal','Intan'],['Monitoring sell-out & stok nasional','Berjalan','Tinggi','Ifan'],['Standarisasi renovasi & auto-reject','Belum Mulai','Tinggi','Mufid, Dedy'],['Stock opname material promo','Belum Mulai','Tinggi','Intan · paling lambat 9 Nov']];
+let pf='all';
+const drawProj=()=>{const list=PROJ.map((p,i)=>[i+1,...p]).filter(p=>pf==='all'||p[2]===pf||p[3]===pf);
+  const run=PROJ.filter(p=>p[1]==='Berjalan').length;
+  document.getElementById('pcount').textContent=`${run} berjalan · ${PROJ.length-run} belum mulai`;
+  document.getElementById('plist').innerHTML=list.map(p=>`<div class="pi"><span class="no">${String(p[0]).padStart(2,'0')}</span><div>${esc(p[1])}<small>${esc(p[4])}</small></div><div class="st"><span class="pill ${p[2]==='Berjalan'?'t':''}">${esc(p[2])}</span><span class="pill ${p[3]==='Kritikal'?'r':p[3]==='Tinggi'?'l':''}">${esc(p[3])}</span></div></div>`).join('');};
+document.getElementById('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pf=b.dataset.f;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));drawProj();});
+
+/* follow ups */
+const FU=[['Susun blok KPI SPV Retail','Sisa November & Desember, disahkan Head of Terminal','Reza','Minggu ini','r'],['Nego kenaikan harga vendor','Arsy Angkasa Jaya, Bismillah Sukses Selalu, Akzen','Ifan / Hafid + SPV','Segera','a'],['Settlement pinjaman dana service center','Atas nama Joko (resign), ditransfer ke Intan','Intan + Finance','Segera','a'],['Samakan target service center','Ringkasan "50 store" vs project & KPI "20 store"','Dewangga','Minggu ini','r'],['Vendor backup Sumatra Utara','TOP Advertising kualitas lemah','Mufid','—',''],['Wilayah tambahan Mufid & trainer Kalimantan/Sulawesi','Perlu konfirmasi cakupan','Dewangga','Minggu ini','']];
+document.getElementById('fu').innerHTML=FU.map(f=>`<div><b>${esc(f[0])}</b><p>${esc(f[1])}</p><span class="pill">${esc(f[2])}</span> <span class="pill ${f[4]}">${esc(f[3])}</span></div>`).join('');
+
+/* rhythm */
+const CAL=[['Harian','Monitoring SLA & OA approval','Kejar titik mepet deadline'],['Senin','Bahan report mingguan','Progress + foto ke Head of Terminal'],['Jumat/Sabtu','Weekly meeting Retail','Review project & KPI per orang'],['Tgl 3–4','Meeting pembagian kerja','Retail Mission Board'],['Tgl 5–6','Breakdown KPI team','Min. 8 item, kedisiplinan 0,10'],['Tgl 7','Rekap material branding','Stock opname → Mr Bing'],['Tgl 25–28','Ide pekerjaan bulan depan','Draft list project']];
+document.getElementById('cal').innerHTML=CAL.map(c=>`<div><span class="d">${esc(c[0])}</span><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div>`).join('');
+
+/* insights assistant (answers from the snapshot) */
+const ANS={
+ prioritas:['Apa yang harus aku prioritaskan minggu ini?',`Fokus minggu ini:<ul><li><b>Lightbox lewat tenggat</b>: 112/334 terpasang, 178 toko materialnya sudah diterima.</li><li><b>2 hasil sidak</b> Goda Area (AM Bram) menunggu persetujuanmu.</li><li><b>612 titik</b> belum disidak, butuh ±23 titik per hari sampai 31 Des.</li><li><b>16 reimburse renovasi</b> tim Ifan jatuh tempo hari ini.</li><li>Susun <b>blok KPI SPV</b> dan samakan target service center (20 vs 50).</li></ul>`],
+ sidak:['Bagaimana progres sidak Desember?',`Sidak <b>227 dari 839 titik (27%)</b>. Jawa 428 titik (1–31 Des), Luar Jawa 411 titik (1 Nov–31 Des). Komposisi: Goda Store 416, Papan Nama 346, Goda Area 67, Service Center 10. Tugas sidak: 140 aktif, 0 telat, 3 selesai.`],
+ komisi:['Status komisi periode ini?',`Komisi valid <b>Rp 14.050.000</b>, belum ada yang dibayar (Rp 0). Ada <b>353 komisi pending</b> dan 8 invalid. Area tertinggi: Jawa Tengah Rp 8.700.000, Jawa Timur Rp 5.850.000, Sumatera Utara Rp 5.750.000.`],
+ handover:['Apa yang masih terbuka dari handover?',`Handover 20/20 poin OK (18 Nov). Yang masih terbuka: KPI SPV, nego 3 vendor, settlement pinjaman dana SC, target SC 20 vs 50, vendor backup Sumut, dan wilayah tambahan Mufid.`],
+ lightbox:['Bagaimana progres pemasangan lightbox?',`Baru <b>112 dari 334 store (33,5%)</b>, tenggat 30 Nov sudah lewat. <b>178 toko</b> materialnya sudah diterima tapi belum dipasang, 45 masih dikirim. AM 0%: Boyske, Syaifudin, Fajar, Leonard, Bram. Tertinggi: Doreza & Raden 87,5%.`],
+ stok:['Bagaimana posisi stok?',`<b>10.604 unit</b> ada di store, sell in 614 dan sell out 442 unit sepanjang 1–4 Des. Stok terbesar: Goda Sky 1.961, Goda Try Lite 1.841, Goda Aura 1.693. Ada 129 alert, mayoritas 124 unit deleted.`],
+ vendor:['Bagaimana aturan SLA vendor?',`SLA: Service Center 2 bulan, Goda Store 1 bulan, Papan Nama 2 minggu, Goda Area 10 hari. Telat vendor didenda <b>2%/hari</b>; AM telat feedback didenda <b>Rp50.000/toko/hari</b>.`]};
+const chat=document.getElementById('chat');
+const show=k=>{const a=ANS[k];chat.innerHTML=`<div class="q">${esc(a[0])}</div><div class="ans"><span class="orb"></span><div>${a[1]}</div></div>`;
+  document.querySelectorAll('#qs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));};
+document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k);});
+document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('askin').value.toLowerCase();
+  const k=/lightbox|kulit|pasang/.test(v)?'lightbox':/sidak|titik|branding/.test(v)?'sidak':/komisi|bayar|finance/.test(v)?'komisi':/stok|unit|sell/.test(v)?'stok':/vendor|sla|denda/.test(v)?'vendor':/handover|follow|kpi/.test(v)?'handover':'prioritas';
+  show(k);document.getElementById('askin').value='';});
+
+drawTable();drawAreas();drawUnits();drawProj();show('prioritas');
+
+/* lightbox */
+const AM=[['DOREZA YUNATA',16,2,14,14],['RADEN ABDUR RAHMAN',16,1,15,14],['NANDA AJI DESTIAWAN',25,7,18,19],['JOKO PRIMADI',35,0,35,25],['MUHAMMAD RIZKI M',6,0,6,4],['YAHYA MARLIADI',9,0,9,6],['RAMLAN SUKMA GUNADI',9,2,7,3],['PRENDI SAPUTRA',46,19,27,14],['MUFADHAL BARSELI',15,5,10,2],['ELVAN WIJAYA',24,0,24,3],['BATARA',17,0,17,2],['EDY KURNIAWAN',9,0,9,1],['ARIF BUDIMAN',20,0,20,2],["M. MA'SUM FARID",21,0,21,2],['AGUSTINUS RICHI',15,1,14,1],['BOYSKE BIMA PUTRA',16,3,13,0],['BRAM RATYA SETIADI',2,0,2,0],['FAJAR MAULANA SIDIQ',13,1,12,0],['LEONARD MARTIN SALOMBA',6,1,5,0],['SYAIFUDIN NUR AZIZ',14,3,11,0]];
+const title=n=>n.toLowerCase().replace(/(^|[\s.'])\S/g,m=>m.toUpperCase());
+const today=new Date();today.setHours(0,0,0,0);
+const lateDays=Math.round((today-new Date(2026,10,30))/864e5);
+document.getElementById('lbLate').textContent=lateDays>0?`Lewat ${lateDays} hari`:'Tenggat 30 Nov';
+const lbDate=document.getElementById('lbDate');
+const addWork=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);if(x.getDay()!==0)n--;}return x;};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+lbDate.value=iso(addWork(today,3));
+const bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const tgl=()=>{const [y,m,d]=lbDate.value.split('-').map(Number);if(!y)return 'secepatnya';const x=new Date(y,m-1,d);return hari[x.getDay()]+', '+d+' '+bln[m-1];};
+const amMsg=a=>{const [n,tot,kirim,terima,pasang]=a,sisa=tot-pasang,siap=Math.max(terima-pasang,0);
+  return `Halo Pak ${title(n)}, update pemasangan kulit lightbox (tenggat 30 Nov sudah lewat).\n\nArea Bapak: ${tot} Goda Store, baru ${pasang} terpasang, sisa ${sisa} toko.`+
+  (siap?`\n- ${siap} toko materialnya sudah diterima, tinggal dipasang.`:'')+(kirim?`\n- ${kirim} toko masih dalam pengiriman, mohon dibantu cek resi/penerimaan.`:'')+
+  `\n\nMohon pemasangan diselesaikan paling lambat ${tgl()}, dengan foto sebelum–sesudah per toko diupload. Kalau ada kendala (toko tutup, ukuran tidak cocok, butuh tukang), kabari hari ini supaya bisa kami bantu. Terima kasih.`;};
+let lbf='all';
+const drawAM=()=>{const list=AM.filter(a=>lbf==='all'||(lbf==='nol'&&a[4]===0)||(lbf==='kirim'&&a[2]>0)).sort((x,y)=>x[4]/x[1]-y[4]/y[1]);
+  document.getElementById('amlist').innerHTML=list.map((a,i)=>{const [n,tot,kirim,terima,pasang]=a,siap=Math.max(terima-pasang,0),pct=Math.round(pasang/tot*100);
+   return `<div class="amrow"><span class="nm" title="${esc(n)}">${esc(title(n))}</span><span class="tr" title="${pasang} terpasang · ${siap} siap pasang · ${kirim} dikirim"><i style="flex:${pasang};background:var(--neon)"></i><i style="flex:${siap};background:var(--teal2)"></i><i style="flex:${kirim};background:var(--amber)"></i><i style="flex:${Math.max(tot-pasang-siap-kirim,0)}"></i></span><span class="pc">${pasang}/${tot} <small style="color:${pct<20?'var(--red)':pct<60?'var(--amber)':'var(--neon)'}">${pct}%</small></span><button class="cp" type="button" data-am="${esc(n)}" aria-label="Salin pesan WA untuk ${esc(title(n))}"><span class="full">Salin pesan WA</span><span class="short">WA</span></button></div>`;}).join('');};
+document.getElementById('lbtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbf=b.dataset.f;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));drawAM();});
+lbDate.addEventListener('change',()=>{drawAM();drawFU();});
+const copyText=async(btn,text)=>{const old=btn.innerHTML,sm=matchMedia('(max-width:640px)').matches&&btn.dataset.am;try{await navigator.clipboard.writeText(text);btn.textContent=sm?'✓':'Tersalin ✓';}catch(e){btn.textContent=sm?'!':'Gagal menyalin';}btn.classList.add('ok');setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1800);};
+document.getElementById('amlist').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;copyText(b,amMsg(AM.find(a=>a[0]===b.dataset.am)));});
+const lbG=document.getElementById('lbGauge');
+const drawGauge=()=>{const W=lbG.clientWidth,H=lbG.clientHeight;if(!W)return;const cx=W/2,cy=H-8,R=Math.min(W/2-12,H-20),p=112/334;
+  const a=t=>Math.PI+t*Math.PI,pt=t=>[cx+R*Math.cos(a(t)),cy+R*Math.sin(a(t))];
+  const [x0,y0]=pt(0),[x1,y1]=pt(1),[xp,yp]=pt(p);
+  lbG.innerHTML=`<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#38d6ff"/><stop offset="1" stop-color="#9d8cff"/></linearGradient><filter id="g2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="#ffffff10" stroke-width="16" stroke-linecap="round"/>
+  <path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${xp} ${yp}" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" filter="url(#g2)"/>
+  <text x="${cx}" y="${cy-18}" text-anchor="middle" fill="#f1f2f4" font-size="34" font-weight="300">33,5%</text><text x="${cx}" y="${cy}" text-anchor="middle" fill="#8d909b" font-size="12">112 dari 334 store</text>`;};
+const gRO=new ResizeObserver(drawGauge);gRO.observe(lbG);
+drawAM();
+
+/* follow-up suggestions */
+const FUS=[
+ {p:'r',pl:'Hari ini',t:'Kejar pemasangan lightbox yang materialnya sudah di toko',why:'Tenggat 30 Nov lewat; 178 toko materialnya sudah diterima tapi belum dipasang. Ini masalah eksekusi, bukan logistik.',
+  todo:['Kirim pesan WA ke tiap AM dari daftar Lightbox di atas (tombol "Salin pesan WA").','Prioritas 5 AM yang masih 0%: Boyske, Syaifudin, Fajar, Leonard, Bram (51 toko).','Backlog terbesar: Elvan 21, M. Ma\'sum 19, Arif 18, Batara 15, Agustinus 14 (13 siap pasang).','Minta laporan harian jam 17.00: jumlah terpasang + foto sebelum–sesudah.'],pic:'Reza → AM, cc RM',msg:()=>`Selamat pagi rekan-rekan AM,\n\nPemasangan kulit lightbox (tenggat 30 Nov) baru 112 dari 334 Goda Store (33,5%). 178 toko materialnya SUDAH diterima tapi belum dipasang.\n\nMohon:\n1. Selesaikan pemasangan paling lambat ${tgl()}.\n2. Upload foto sebelum–sesudah per toko.\n3. Laporan progres tiap hari jam 17.00 di grup ini.\n4. Kendala (toko tutup, ukuran tidak cocok, tukang) kabari hari ini.\n\nTerima kasih.`},
+ {p:'a',pl:'Hari ini',t:'Cek 45 kiriman lightbox yang belum sampai',why:'Prendi 19, Nanda 7, Mufadhal 5, Boyske 3, Syaifudin 3, Doreza 2, Ramlan 2, Raden 1, Agustinus 1, Fajar 1, Leonard 1 masih berstatus "Dikirim".',
+  todo:['Minta Intan cek resi/ekspedisi per toko dan tanggal estimasi tiba.','Untuk Prendi (19 toko, jalur vendor): konfirmasi langsung ke vendor pengirim.'],pic:'Intan + vendor',msg:()=>`Halo Intan, tolong bantu cek status 45 kiriman kulit lightbox yang masih "Dikirim": Prendi 19, Nanda 7, Mufadhal 5, Boyske 3, Syaifudin 3, Doreza 2, Ramlan 2, Raden 1, Agustinus 1, Fajar 1, Leonard 1. Butuh nomor resi dan estimasi tiba per toko hari ini, terutama 19 toko Prendi lewat vendor. Terima kasih.`},
+ {p:'a',pl:'Hari ini',t:'Approve 2 sidak Goda Area & jaga ritme 23 titik/hari',why:'Sidak baru 227/839 (27%) dengan sisa 27 hari; 2 hasil sidak AM Bram menunggu approval SPV.',
+  todo:['Approve/revisi GDA08-260003 dan GDA08-260002 di Goda Branding.','Bagi kuota sidak mingguan per RM/AM (±160 titik/minggu).','Mulai dari Jawa (batas 31 Des, 428 titik).','Rekap per AM: 225/770 toko (29%). AM 0%: M. Ma\'sum, Edy, Syaifudin (120 toko); Syaifudin juga 0% lightbox.'],pic:'Reza, RM',msg:()=>`Rekan RM & AM, progres sidak branding Desember baru 227 dari 839 titik (27%), sisa 27 hari. Supaya selesai 31 Des kita butuh ±23 titik per hari (±160 per minggu). Mohon tiap AM kirim jadwal sidak minggu ini hari ini, prioritas titik Jawa (batas 31 Des). Terima kasih.`},
+ {p:'a',pl:'Minggu ini',t:'Komisi: 353 pending, belum ada yang dibayar',why:'Komisi valid Rp 14.050.000 periode 1–4 Des, paid Rp 0; 8 komisi invalid.',
+  todo:['Minta Intan & Finance jadwal verifikasi dan pencairan.','Kirim daftar 8 komisi invalid ke AM terkait untuk diperbaiki.'],pic:'Intan, Finance',msg:()=>`Halo Intan, di GODA-PRODUCTION ada 353 komisi pending dan 8 invalid (valid Rp 14.050.000, belum ada yang dibayar). Bisa dibantu jadwal verifikasi & pencairannya minggu ini, dan daftar 8 komisi invalid untuk diteruskan ke AM? Terima kasih.`},
+ {p:'r',pl:'Hari ini',t:'16 reimburse renovasi Ifan jatuh tempo hari ini',why:'Task GOKS: reimburse Hallo Permai, EV Megu, Juragan 88, Laris Imam Jaya, dll. masih To Do.',
+  todo:['Cek ke Ifan mana yang tertahan di OA/approval SPV.','Approve OA yang sudah lengkap hari ini.'],pic:'Ifan, Reza',msg:()=>`Fan, ada 16 task reimburse renovasi toko jatuh tempo hari ini di GOKS (Hallo Permai, EV Megu, Juragan 88, dll.). Mana yang sudah masuk OA dan tinggal approval saya? Kirim daftarnya ya, saya bantu proses hari ini.`},
+ {p:'',pl:'Minggu ini',t:'Rapikan data: jumlah toko berbeda antar file',why:'Dashboard lightbox 334 store, pendataan 329 toko, rekap AM 289 toko; Batara & Elvan belum ada di Rekap AM; 11 toko belum didata DX.',
+  todo:['Tetapkan satu master list toko (Official Store) dan sinkronkan.','Lengkapi DX untuk Jatim 5, Sulsel 2, dan 4 provinsi lain.'],pic:'Intan, Retail Specialist',msg:()=>`Intan, jumlah toko di file Data Lightbox belum sinkron: dashboard 334, pendataan 329, rekap AM 289 (Batara & Elvan belum masuk Rekap AM). Tolong samakan ke master Official Store dan lengkapi data DX 11 toko yang belum terisi (Jatim 5, Sulsel 2, Kalteng, Sulteng, Sultra, Sulut). Terima kasih.`},
+ {p:'',pl:'Minggu ini',t:'Grade toko: 385 dari 392 store masih Grade C',why:'Avg progress grade 0%; 62 dokumentasi store masih pending.',
+  todo:['Tagih 62 dokumentasi pending ke AM.','Prioritaskan training on-site (project 9) ke toko grade waspada/kritis.'],pic:'Mufid, Putra, Raka',msg:()=>`Rekan tim, dari GODA-PRODUCTION: 385 dari 392 store masih Grade C dan 62 dokumentasi store pending. Mufid tolong siapkan daftar toko kritis minggu ini, Putra & Raka susun jadwal training on-site untuk toko-toko itu. Terima kasih.`},
+ {p:'',pl:'Minggu ini',t:'Tutup follow up handover',why:'KPI SPV belum disusun, target service center beda (20 vs 50), nego 3 vendor, pinjaman dana SC, vendor backup Sumut.',
+  todo:['Susun blok KPI SPV dan sahkan ke Pak Dewangga.','Konfirmasi angka target SC (20 atau 50) sebelum dipakai di KPI.'],pic:'Reza, Dewangga',msg:()=>`Pak Dewangga, mohon waktu 15 menit minggu ini untuk: (1) mengesahkan blok KPI SPV Retail sisa Nov–Des, (2) konfirmasi target ekspansi service center: 20 store akhir 2026 atau 50 store, (3) wilayah tambahan Mufid & trainer Kalimantan/Sulawesi. Terima kasih.`}
+];
+const PL={r:'Kritis',a:'Penting','':'Rutin'};
+const drawFU=()=>{document.getElementById('fus').innerHTML=FUS.map((f,i)=>`<article><div class="meta" style="margin:0"><span class="pill ${f.p}">${PL[f.p]}</span><span class="pill">${esc(f.pl)}</span></div><h3>${esc(f.t)}</h3><p class="why">${esc(f.why)}</p><ul>${f.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="meta"><span class="pill t">${esc(f.pic)}</span><button class="cp" type="button" data-fu="${i}">Salin pesan WA</button></div></article>`).join('');};
+document.getElementById('fus').addEventListener('click',e=>{const b=e.target.closest('[data-fu]');if(!b)return;copyText(b,FUS[+b.dataset.fu].msg());});
+drawFU();
+
+/* ===== daily PNG reports ===== */
+const DATA_DAY=4,DATA_MON=12,DATA_YEAR=2026;
+const dataDateLong=DATA_DAY+' '+bln[DATA_MON-1]+' '+DATA_YEAR;
+const p2=n=>String(n).padStart(2,'0');
+const dataDateNum=p2(DATA_DAY)+'/'+p2(DATA_MON)+'/'+DATA_YEAR;
+const dataDateCN=String(DATA_YEAR).slice(2)+'年'+p2(DATA_MON)+'月'+p2(DATA_DAY)+'日更新';
+const fileDate=DATA_YEAR+'-'+p2(DATA_MON)+'-'+p2(DATA_DAY);
+document.getElementById('repDate').textContent='Data '+dataDateLong;
+/* name, aktif, sudah[OS,PN,GA,SC], belum[OS,PN,GA,SC] */
+const SIDAK_AM=[['Bram Ratya Setiadi',6,[2,4,0,0],[0,0,0,0]],['Boyske Bima Putra',39,[13,14,7,0],[4,0,1,0]],['Joko Primadi',42,[25,2,0,0],[10,5,0,0]],['Elvan Wijaya',61,[21,18,0,0],[5,17,0,0]],['Mufadhal Barseli',33,[8,9,2,0],[5,6,3,0]],['Leonard Martin Salomba',20,[3,8,0,0],[3,5,0,1]],['Prendi Saputra',82,[25,5,1,1],[22,27,1,0]],['Doreza Yunata',39,[5,5,3,1],[9,11,5,0]],['Arif Budiman',59,[8,8,2,0],[12,26,3,0]],['Batara',38,[3,2,1,2],[12,17,1,0]],['Muhammad Rizki M',31,[2,2,0,0],[10,12,4,1]],['Nanda Aji Destiawan',41,[5,0,0,0],[19,14,3,0]],['Ramlan Sukma Gunadi',43,[1,2,1,0],[6,23,10,0]],['Yahya Marliadi',21,[1,0,0,0],[14,6,0,0]],['Raden Abdur Rahman',25,[1,0,0,0],[15,3,6,0]],['Agustinus Richi',35,[1,0,0,0],[14,15,4,1]],['Fajar Maulana Sidiq',35,[0,0,0,1],[14,19,1,0]],["M. Ma'sum Farid",35,[0,0,0,0],[21,12,2,0]],['Edy Kurniawan',40,[0,0,0,0],[12,25,2,1]],['Syaifudin Nur Aziz',45,[0,0,0,0],[21,20,3,1]]];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+/* Excel-like 3-colour scale: red -> yellow -> green */
+const scale=t=>{t=Math.max(0,Math.min(1,t));const c1=[248,105,107],c2=[255,235,132],c3=[99,190,123];const [a,b,u]=t<.5?[c1,c2,t*2]:[c2,c3,(t-.5)*2];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')})`;};
+const pctID=(v,d)=>(v*100).toFixed(d).replace('.',',')+'%';
+const FONT='Manrope, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
+const mkCanvas=(W,H)=>{const c=document.createElement('canvas'),k=2;c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.textBaseline='middle';return [c,g];};
+const cell=(g,x,y,w,h,{bg,txt,color='#1f1f1f',bold=false,size=11,align='center',line='#d0d4da'}={})=>{
+  if(bg){g.fillStyle=bg;g.fillRect(x,y,w,h);} if(line){g.strokeStyle=line;g.lineWidth=.8;g.strokeRect(x+.4,y+.4,w-.8,h-.8);}
+  if(txt===undefined||txt==='')return; const lines=String(txt).split('\n');g.fillStyle=color;g.font=`${bold?700:500} ${size}px ${FONT}`;g.textAlign=align;
+  const tx=align==='left'?x+10:align==='right'?x+w-10:x+w/2; const lh=size*1.25; lines.forEach((l,i)=>g.fillText(l,tx,y+h/2+(i-(lines.length-1)/2)*lh));};
+
+const drawLightboxReport=()=>{
+  const cols=[['No.',46],['Nama AM',250],['Jumlah Goda Store',140],['Dikirim',120],['Diterima',120],['Sudah Pasang',120],['Belum Pasang',120],['Persentase',104]];
+  const W=sum(cols.map(c=>c[1]))+20,rowH=24,rows=[...AM].sort((a,b)=>b[4]/b[1]-a[4]/a[1]||b[1]-a[1]);
+  const H=10+44+26+30+rows.length*rowH+28+30;const [c,g]=mkCanvas(W,H);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);let y=10,x0=10;
+  cell(g,x0,y,W-20,44,{bg:'#1f3864',txt:`DASHBOARD PEMASANGAN LIGHTBOX (${dataDateLong})`,color:'#fff',bold:true,size:19,line:null});y+=44;
+  const T=sum(AM.map(a=>a[1])),K=sum(AM.map(a=>a[2])),D=sum(AM.map(a=>a[3])),S=sum(AM.map(a=>a[4]));
+  cell(g,x0,y,W-20,26,{txt:`TOTAL: ${T} STORE     |     SUDAH PASANG: ${S}     |     BELUM PASANG: ${T-S}     |     CAPAIAN: ${pctID(S/T,2)}`,bold:true,size:11.5,align:'left',line:null});y+=26;
+  let x=x0;cols.forEach(([t,w])=>{cell(g,x,y,w,30,{bg:'#f47c20',txt:t,color:'#fff',bold:true,size:11});x+=w;});y+=30;
+  rows.forEach((a,i)=>{const [n,tot,kirim,terima,pasang]=a,pc=pasang/tot;const bg=i%2?'#f2f5fa':'#fff';x=x0;
+    const vals=[i+1,n,tot,kirim,terima,pasang,tot-pasang];vals.forEach((v,j)=>{cell(g,x,y,cols[j][1],rowH,{bg,txt:v,align:j===1?'left':'center',size:11});x+=cols[j][1];});
+    cell(g,x,y,cols[7][1],rowH,{bg:scale(pc),txt:pctID(pc,2),bold:true,color:pc<.2?'#9c0006':pc<.6?'#7a4a00':'#0b5a1e',size:11});y+=rowH;});
+  x=x0;[ 'TOTAL','',T,K,D,S,T-S,pctID(S/T,2)].forEach((v,j)=>{cell(g,x,y,cols[j][1],28,{bg:'#f7a128',txt:v,bold:true,size:11.5,color:'#1f1f1f'});x+=cols[j][1];});y+=28;
+  g.fillStyle='#8a8f98';g.font=`500 10px ${FONT}`;g.textAlign='left';g.fillText('Sumber: Data Lightbox (Dashboard Pemasangan) · dibuat otomatis oleh GODA Retail Command',x0,y+15);
+  g.textAlign='right';g.fillText('Dikirim = masih dalam pengiriman · Diterima = material sudah di area/toko',W-10,y+15);
+  return c;};
+
+const drawSidakReport=()=>{
+  const cw=[42,180,104,80,80,80,80,82,80,80,80,80,82],W=sum(cw)+20,rowH=24;
+  const rows=SIDAK_AM.map(r=>({n:r[0],akt:r[1],s:r[2],b:r[3],ps:sum(r[2])/r[1],pb:sum(r[3])/r[1]})).sort((a,b)=>b.ps-a.ps||a.n.localeCompare(b.n));
+  const H=10+34+22+34+38+rows.length*rowH+28+30;const [c,g]=mkCanvas(W,H);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);const x0=10;let y=10;
+  cell(g,x0,y,W-20,34,{txt:'REKAP SIDAK BRANDING',bold:true,size:20,line:null});y+=34;
+  cell(g,x0,y,W-20,22,{txt:`Update : ${dataDateNum} / ${dataDateCN}`,size:11.5,line:null,color:'#333'});y+=22;
+  const X=i=>x0+sum(cw.slice(0,i));const OR='#f47c20',BL='#2e75b6',RD='#c00000',wh='#fff';
+  cell(g,X(0),y,cw[0],72,{bg:OR,txt:'No\n序号',color:wh,bold:true,size:11});
+  cell(g,X(1),y,cw[1],72,{bg:OR,txt:'AM\n区域经理',color:wh,bold:true,size:11});
+  cell(g,X(2),y,cw[2],72,{bg:OR,txt:'Jumlah Toko\nAktif\n活跃门店数量',color:wh,bold:true,size:10.5});
+  cell(g,X(3),y,sum(cw.slice(3,7)),34,{bg:BL,txt:'Sudah Sidak 已检查',color:wh,bold:true,size:12});
+  cell(g,X(7),y,cw[7],72,{bg:BL,txt:'Presentase\n百分比',color:wh,bold:true,size:11});
+  cell(g,X(8),y,sum(cw.slice(8,12)),34,{bg:RD,txt:'Belum Sidak 未检查',color:wh,bold:true,size:12});
+  cell(g,X(12),y,cw[12],72,{bg:RD,txt:'Presentase\n百分比',color:wh,bold:true,size:11});
+  const sub=['Official Store\n专卖店','Papan Nama\n门头店','Goda Area\n专区','Service Center\n服务中心'];
+  sub.forEach((t,i)=>{cell(g,X(3+i),y+34,cw[3+i],38,{bg:BL,txt:t,color:wh,bold:true,size:10});cell(g,X(8+i),y+34,cw[8+i],38,{bg:RD,txt:t,color:wh,bold:true,size:10});});
+  y+=72;
+  rows.forEach((r,i)=>{const bg=i%2?'#f2f5fa':'#fff';
+    cell(g,X(0),y,cw[0],rowH,{bg,txt:i+1});cell(g,X(1),y,cw[1],rowH,{bg,txt:r.n,align:'left'});cell(g,X(2),y,cw[2],rowH,{bg,txt:r.akt,bold:true});
+    r.s.forEach((v,j)=>cell(g,X(3+j),y,cw[3+j],rowH,{bg,txt:v}));
+    cell(g,X(7),y,cw[7],rowH,{bg:scale(r.ps),txt:Math.round(r.ps*100)+'%',bold:true,color:r.ps<.2?'#9c0006':r.ps<.6?'#7a4a00':'#0b5a1e'});
+    r.b.forEach((v,j)=>cell(g,X(8+j),y,cw[8+j],rowH,{bg,txt:v}));
+    cell(g,X(12),y,cw[12],rowH,{bg:scale(1-r.pb),txt:Math.round(r.pb*100)+'%',bold:true,color:r.pb>.8?'#9c0006':r.pb>.4?'#7a4a00':'#0b5a1e'});y+=rowH;});
+  const TA=sum(rows.map(r=>r.akt)),TS=[0,1,2,3].map(j=>sum(rows.map(r=>r.s[j]))),TB=[0,1,2,3].map(j=>sum(rows.map(r=>r.b[j])));
+  cell(g,X(0),y,cw[0]+cw[1],28,{bg:OR,txt:'TOTAL',color:wh,bold:true,size:12});cell(g,X(2),y,cw[2],28,{bg:OR,txt:TA,color:wh,bold:true,size:12});
+  TS.forEach((v,j)=>cell(g,X(3+j),y,cw[3+j],28,{bg:BL,txt:v,color:wh,bold:true,size:12}));cell(g,X(7),y,cw[7],28,{bg:BL,txt:Math.round(sum(TS)/TA*100)+'%',color:wh,bold:true,size:12});
+  TB.forEach((v,j)=>cell(g,X(8+j),y,cw[8+j],28,{bg:RD,txt:v,color:wh,bold:true,size:12}));cell(g,X(12),y,cw[12],28,{bg:RD,txt:Math.round(sum(TB)/TA*100)+'%',color:wh,bold:true,size:12});y+=28;
+  g.fillStyle='#8a8f98';g.font=`500 10px ${FONT}`;g.textAlign='left';g.fillText('Sumber: rekap sidak branding per AM · dibuat otomatis oleh GODA Retail Command',x0,y+15);
+  return c;};
+
+const REPORTS={lb:{draw:drawLightboxReport,file:`Report-Lightbox-${fileDate}.png`,img:'pvLb'},sd:{draw:drawSidakReport,file:`Rekap-Sidak-Branding-${fileDate}.png`,img:'pvSd'}};
+const mobile=matchMedia('(pointer:coarse)').matches;
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+const saveFiles=async files=>{
+  if(mobile&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:'Report GODA Retail'});return 'shared';}catch(e){if(e.name==='AbortError')return 'cancel';}}
+  for(const f of files){const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);await new Promise(r=>setTimeout(r,400));}
+  return 'downloaded';};
+const busy=async(btn,fn)=>{const old=btn.innerHTML;btn.disabled=true;btn.textContent='Menyiapkan…';try{const r=await fn();btn.textContent=r==='cancel'?'Dibatalkan':'Tersimpan ✓';}catch(e){btn.textContent='Gagal, coba lagi';}setTimeout(()=>{btn.innerHTML=old;btn.disabled=false;},1800);};
+const makeFile=async k=>{const R=REPORTS[k];return new File([await toBlob(R.draw())],R.file,{type:'image/png'});};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{for(const k in REPORTS){document.getElementById(REPORTS[k].img).src=REPORTS[k].draw().toDataURL('image/png');}});
+document.querySelectorAll('[data-rep]').forEach(b=>b.addEventListener('click',()=>busy(b,async()=>saveFiles([await makeFile(b.dataset.rep)]))));
+document.getElementById('dlAll').addEventListener('click',e=>{const b=e.currentTarget;busy(b,async()=>saveFiles([await makeFile('lb'),await makeFile('sd')]));});
+
+
+/* installable app */
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+const inst=document.getElementById('inst'),sheet=document.getElementById('sheet');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)inst.classList.add('show');});
+if(ios&&!standalone&&location.protocol==='https:')inst.classList.add('show');
+inst.addEventListener('click',async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;inst.classList.remove('show');}else{sheet.classList.add('show');document.getElementById('sheetX').focus();}});
+document.getElementById('sheetX').addEventListener('click',()=>sheet.classList.remove('show'));
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('show');});
+window.addEventListener('appinstalled',()=>inst.classList.remove('show'));
+}
+</script>
+<nav class="dock" aria-label="Navigasi cepat">
+  <a href="#overview" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg>Home</a>
+  <a href="#lightbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M9 21h6M12 15v6"/></svg>Lightbox</a>
+  <a href="#jarvis" class="ai" aria-label="J.A.R.V.I.S"><svg viewBox="0 0 40 40" style="width:34px;height:34px"><g class="emb"><circle cx="20" cy="20" r="16" fill="none" stroke="#38d6ff" stroke-width="2.2" stroke-dasharray="15 5"/></g><g class="emb2"><circle cx="20" cy="20" r="11" fill="none" stroke="#9d8cff" stroke-width="1.5" stroke-dasharray="3 3"/></g><circle cx="20" cy="20" r="6.5" fill="#38d6ff"/><circle cx="20" cy="20" r="3" fill="#eaf8ff"/></svg></a>
+  <a href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Report</a>
+  <a href="#saran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>Follow Up</a>
+</nav>
+<script>
+(()=>{const w=document.getElementById('jwave');if(w)for(let i=0;i<28;i++){const b=document.createElement('i');b.style.animationDelay=(-(i*0.13)%1.2).toFixed(2)+'s';b.style.animationDuration=(0.9+((i*7)%5)/10)+'s';w.appendChild(b)}
+const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam';
+const lines=[sal+', Capt. Semua sistem GODA terhubung.','Prioritas hari ini: 222 lightbox belum terpasang dan 42 deadline alert.','Report PNG harian siap diunduh untuk atasan.'];
+const el=document.getElementById('jtype');let li=0,ci=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){if(!el)return;if(red){el.textContent=lines[0];return}const t=lines[li];el.textContent=t.slice(0,++ci);if(ci<t.length)setTimeout(tick,32);else setTimeout(()=>{li=(li+1)%lines.length;ci=0;tick()},3200)}tick();
+const v=document.getElementById('jvid');if(v){v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+const links=[...document.querySelectorAll('.dock a')];addEventListener('scroll',()=>{let cur='#overview';for(const a of links){const t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=a.getAttribute('href')}links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur&&!a.classList.contains('ai')))},{passive:true});})();
+</script>
+</body>
+</html>

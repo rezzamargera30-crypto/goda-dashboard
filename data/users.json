@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "u": "capt",
+      "name": "Capt",
+      "role": "superadmin",
+      "greet": "Capt.",
+      "ams": [],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "4800b0cde27e65eb9a7be71da29ce1c6",
+      "hash": "d3fbdbfebca9726678d127f4ee4904872f0dae446f8a76fb292436743ae07638"
+    },
+    {
+      "u": "intan",
+      "name": "Mba Intan",
+      "role": "admin",
+      "greet": "Mba Intan",
+      "ams": [],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "11d231eec94fd75b571197db5651c672",
+      "hash": "156de3b8757efa52f3f3bff58834ab4a7b3f18a33990c8ffd1b64685e5ee0b43"
+    }
+  ]
+}

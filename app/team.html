@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02060d">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S">
+<title>J.A.R.V.I.S | GODA Retail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/*__STYLE__*/
+/* team view: single column console, no sidebar */
+.frame.team{grid-template-columns:minmax(0,1fr);max-width:1180px}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 2px 14px;border-bottom:1px solid var(--line)}
+.tbar .logo{padding:0;margin-right:auto}
+.chip.out{color:#ffb4b4;border-color:#ff6b6b44}
+.who{font-size:12.5px;color:var(--mute);text-align:right;line-height:1.35}
+.who b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+.tk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+.tk div{border:1px solid var(--line);border-radius:14px;padding:12px;background:#06101fcc}
+.tk b{display:block;font-family:var(--hud);font-weight:500;font-size:24px;line-height:1.1}
+.empty{border:1px dashed #38d6ff55;border-radius:16px;padding:22px;text-align:center;color:#b5cce2}
+.sdk{width:100%;border-collapse:collapse;font-size:13px}
+.sdk th{color:var(--mute);font-weight:500;font-size:12px;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sdk th:first-child,.sdk td:first-child{text-align:left}
+.sdk td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sdk td:first-child{white-space:normal}
+.tscroll{overflow-x:auto}
+.core.mini{grid-template-columns:minmax(0,1fr) 200px}
+.core.mini .reactor{max-width:200px}
+@media(max-width:760px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.core.mini{grid-template-columns:1fr}.core.mini .reactor{max-width:180px}.who{display:none}}
+</style>
+</head>
+<body>
+<div class="frame team">
+<main class="main" id="overview">
+  <div class="tbar">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lgc"><stop offset="0" stop-color="#eaf8ff"/><stop offset=".45" stop-color="#38d6ff"/><stop offset="1" stop-color="#1a7fd0" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="#38d6ff" stroke-opacity=".35"/><g class="emb"><circle cx="20" cy="20" r="15" fill="none" stroke="#38d6ff" stroke-width="2" stroke-dasharray="14 4.6"/></g><g class="emb2"><circle cx="20" cy="20" r="10.5" fill="none" stroke="#9d8cff" stroke-width="1.4" stroke-dasharray="3 3"/></g><circle cx="20" cy="20" r="7" fill="url(#lgc)"/><path d="M20 15.5 24 22.5h-8z" fill="none" stroke="#eaf8ff" stroke-width="1.2"/></svg>
+      <span class="lt">J.A.R.V.I.S<small>GODA RETAIL</small></span>
+    </div>
+    <div class="who"><b id="whoName"></b><span id="whoRole"></span></div>
+    <a class="chip out" href="/api/logout">Keluar</a>
+  </div>
+
+  <section class="card core mini" id="jarvis">
+    <div class="greet">
+      <small>J.A.R.V.I.S · ONLINE</small>
+      <h2 id="jgreet"></h2>
+      <p><span id="jtype"></span><span class="cur" aria-hidden="true"></span></p>
+      <div class="tk" id="tk"></div>
+    </div>
+    <div class="reactor">
+      <div class="glow"></div>
+      <video autoplay muted loop playsinline preload="metadata" poster="/media/jarvis-poster.jpg" aria-hidden="true"><source src="/media/jarvis-core.webm" type="video/webm"><source src="/media/jarvis-core.mp4" type="video/mp4"></video>
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g class="r1"><circle cx="200" cy="200" r="186" fill="none" stroke="#38d6ff" stroke-width="2" stroke-dasharray="90 30 20 30" stroke-opacity=".75"/></g><g class="r2"><circle cx="200" cy="200" r="176" fill="none" stroke="#9d8cff" stroke-width="1.2" stroke-dasharray="40 14" stroke-opacity=".7"/></g></svg>
+    </div>
+  </section>
+
+  <div id="noScope" class="empty" hidden>Akun kamu belum dihubungkan ke AM atau area mana pun. Minta admin (Capt atau Mba Intan) untuk mengatur area kamu.</div>
+
+  <section class="card" id="lightbox" data-sec="lightbox" hidden>
+    <div class="ch"><h2>Pemasangan kulit lightbox · area kamu</h2><span class="pill r" id="lbLate"></span></div>
+    <div class="ctl"><label for="lbDate">Target selesai <input type="date" id="lbDate"></label></div>
+    <div class="leg" style="grid-template-columns:repeat(3,auto);justify-content:start;margin-bottom:8px"><span><i style="background:var(--neon)"></i>Terpasang</span><span><i style="background:var(--teal2)"></i>Siap pasang</span><span><i style="background:var(--amber)"></i>Dikirim</span></div>
+    <div class="amhead"><span>AM</span><span>Progres toko</span><span style="text-align:right">Pasang</span><span></span></div>
+    <div id="amlist"></div>
+  </section>
+
+  <section class="card" id="sidak" data-sec="sidak" hidden>
+    <div class="ch"><h2>Sidak branding · area kamu</h2><span class="pill t" id="sdPct"></span></div>
+    <div class="tscroll"><table class="sdk"><thead><tr><th>AM</th><th>Toko aktif</th><th>Sudah</th><th>Belum</th><th>%</th></tr></thead><tbody id="sdBody"></tbody></table></div>
+  </section>
+
+  <section class="card" id="report" data-sec="report" hidden>
+    <div class="ch"><h2>Report harian (PNG)</h2><span class="lab" id="repDate"></span></div>
+    <div class="rep">
+      <figure><div class="pv"><img id="pvLb" alt="Pratinjau report lightbox"></div><figcaption><div><b>Dashboard Pemasangan Lightbox</b><span class="lab">AM di area kamu</span></div><button class="dl" type="button" data-rep="lb">Unduh PNG</button></figcaption></figure>
+      <figure><div class="pv"><img id="pvSd" alt="Pratinjau rekap sidak"></div><figcaption><div><b>Rekap Sidak Branding</b><span class="lab">AM di area kamu</span></div><button class="dl" type="button" data-rep="sd">Unduh PNG</button></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="foot"><span id="foot"></span><span>J.A.R.V.I.S · GODA Retail</span></div>
+</main>
+</div>
+<script>
+/*__DATA__*/
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const title=n=>n.toLowerCase().replace(/(^|[\s.'])\S/g,m=>m.toUpperCase());
+const bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const p2=n=>String(n).padStart(2,'0');
+const AM=D.AM,SIDAK_AM=D.SIDAK,[DATA_DAY,DATA_MON,DATA_YEAR]=D.date||[1,1,2026];
+const dataDateLong=DATA_DAY+' '+bln[DATA_MON-1]+' '+DATA_YEAR,dataDateNum=p2(DATA_DAY)+'/'+p2(DATA_MON)+'/'+DATA_YEAR,
+      dataDateCN=String(DATA_YEAR).slice(2)+'年'+p2(DATA_MON)+'月'+p2(DATA_DAY)+'日更新',fileDate=DATA_YEAR+'-'+p2(DATA_MON)+'-'+p2(DATA_DAY);
+const ROLES={rs:'Retail Specialist',trainer:'Trainer',design:'3D Design'};
+
+document.getElementById('whoName').textContent=D.user.name;
+document.getElementById('whoRole').textContent=D.user.roleLabel||ROLES[D.user.role]||D.user.role;
+document.getElementById('jgreet').textContent='Hallo, '+D.user.greet;
+document.getElementById('foot').textContent='Data '+dataDateLong;
+document.getElementById('repDate').textContent='Data '+dataDateLong;
+
+const has=s=>D.sections.includes(s);
+const scoped=AM.length||SIDAK_AM.length;
+document.getElementById('noScope').hidden=!!scoped;
+document.querySelectorAll('[data-sec]').forEach(el=>el.hidden=!scoped||!has(el.dataset.sec));
+
+/* KPI strip */
+const T=sum(AM.map(a=>a[1])),S=sum(AM.map(a=>a[4])),K=sum(AM.map(a=>a[2])),R=sum(AM.map(a=>Math.max(a[3]-a[4],0)));
+const SA=sum(SIDAK_AM.map(r=>r[1])),SS=sum(SIDAK_AM.map(r=>sum(r[2])));
+const kp=[];
+if(has('lightbox')&&AM.length)kp.push([S+'/'+T,'Lightbox terpasang'],[R,'Siap dipasang','var(--teal)']);
+if(has('sidak')&&SIDAK_AM.length)kp.push([SA?Math.round(SS/SA*100)+'%':'0%','Sidak sudah'],[SA-SS,'Toko belum disidak','var(--amber)']);
+document.getElementById('tk').innerHTML=kp.map(k=>`<div><b${k[2]?` style="color:${k[2]}"`:''}>${esc(k[0])}</b><span class="lab">${esc(k[1])}</span></div>`).join('');
+
+/* typing line */
+const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam';
+const lines=[sal+', '+D.user.greet+'. Data area kamu sudah siap.'];
+if(AM.length)lines.push(`${T-S} toko di area kamu belum terpasang lightbox, ${R} sudah siap dipasang.`);
+if(SIDAK_AM.length)lines.push(`${SA-SS} toko di area kamu belum disidak bulan ini.`);
+const el=document.getElementById('jtype');let li=0,ci=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){if(red){el.textContent=lines[0];return}const t=lines[li];el.textContent=t.slice(0,++ci);if(ci<t.length)setTimeout(tick,32);else setTimeout(()=>{li=(li+1)%lines.length;ci=0;tick()},3200)}tick();
+
+/* lightbox */
+const today=new Date();today.setHours(0,0,0,0);
+const lateDays=Math.round((today-new Date(2026,10,30))/864e5);
+document.getElementById('lbLate').textContent=lateDays>0?`Lewat ${lateDays} hari`:'Tenggat 30 Nov';
+const lbDate=document.getElementById('lbDate');
+const addWork=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);if(x.getDay()!==0)n--;}return x;};
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+lbDate.value=iso(addWork(today,3));
+const tgl=()=>{const [y,m,d]=lbDate.value.split('-').map(Number);if(!y)return 'secepatnya';const x=new Date(y,m-1,d);return hari[x.getDay()]+', '+d+' '+bln[m-1];};
+const amMsg=a=>{const [n,tot,kirim,terima,pasang]=a,sisa=tot-pasang,siap=Math.max(terima-pasang,0);
+  return `Halo Pak ${title(n)}, update pemasangan kulit lightbox (tenggat 30 Nov sudah lewat).\n\nArea Bapak: ${tot} Goda Store, baru ${pasang} terpasang, sisa ${sisa} toko.`+
+  (siap?`\n- ${siap} toko materialnya sudah diterima, tinggal dipasang.`:'')+(kirim?`\n- ${kirim} toko masih dalam pengiriman, mohon dibantu cek resi/penerimaan.`:'')+
+  `\n\nMohon pemasangan diselesaikan paling lambat ${tgl()}, dengan foto sebelum–sesudah per toko diupload. Kalau ada kendala (toko tutup, ukuran tidak cocok, butuh tukang), kabari hari ini supaya bisa kami bantu. Terima kasih.`;};
+const drawAM=()=>{document.getElementById('amlist').innerHTML=[...AM].sort((x,y)=>x[4]/x[1]-y[4]/y[1]).map(a=>{const [n,tot,kirim,terima,pasang]=a,siap=Math.max(terima-pasang,0),pct=Math.round(pasang/tot*100);
+  return `<div class="amrow"><span class="nm" title="${esc(n)}">${esc(title(n))}</span><span class="tr"><i style="flex:${pasang};background:var(--neon)"></i><i style="flex:${siap};background:var(--teal2)"></i><i style="flex:${kirim};background:var(--amber)"></i><i style="flex:${Math.max(tot-pasang-siap-kirim,0)}"></i></span><span class="pc">${pasang}/${tot} <small style="color:${pct<20?'var(--red)':pct<60?'var(--amber)':'var(--neon)'}">${pct}%</small></span><button class="cp" type="button" data-am="${esc(n)}"><span class="full">Salin pesan WA</span><span class="short">WA</span></button></div>`;}).join('');};
+drawAM();lbDate.addEventListener('change',drawAM);
+document.getElementById('amlist').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const a=AM.find(x=>x[0]===b.dataset.am);const old=b.innerHTML;
+  try{await navigator.clipboard.writeText(amMsg(a));b.textContent='✓';}catch(_){b.textContent='!';}b.classList.add('ok');setTimeout(()=>{b.innerHTML=old;b.classList.remove('ok')},1800);});
+
+/* sidak */
+const srows=SIDAK_AM.map(r=>({n:r[0],akt:r[1],s:r[2],b:r[3],ps:sum(r[2])/r[1],pb:sum(r[3])/r[1]})).sort((a,b)=>b.ps-a.ps||a.n.localeCompare(b.n));
+document.getElementById('sdBody').innerHTML=srows.map(r=>`<tr><td>${esc(r.n)}</td><td>${r.akt}</td><td>${sum(r.s)}</td><td>${sum(r.b)}</td><td style="color:${r.ps<.2?'var(--red)':r.ps<.6?'var(--amber)':'var(--neon)'}">${Math.round(r.ps*100)}%</td></tr>`).join('');
+document.getElementById('sdPct').textContent=SA?Math.round(SS/SA*100)+'% sudah':'';
+
+/* PNG reports (same format as the superior report, limited to this user's AMs) */
+const scale=t=>{t=Math.max(0,Math.min(1,t));const c1=[248,105,107],c2=[255,235,132],c3=[99,190,123];const [a,b,u]=t<.5?[c1,c2,t*2]:[c2,c3,(t-.5)*2];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')})`;};
+const pctID=(v,d)=>(v*100).toFixed(d).replace('.',',')+'%';
+const FONT='Manrope, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
+const mkCanvas=(W,H)=>{const c=document.createElement('canvas'),k=2;c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.textBaseline='middle';return [c,g];};
+const cell=(g,x,y,w,h,{bg,txt,color='#1f1f1f',bold=false,size=11,align='center',line='#d0d4da'}={})=>{
+  if(bg){g.fillStyle=bg;g.fillRect(x,y,w,h);} if(line){g.strokeStyle=line;g.lineWidth=.8;g.strokeRect(x+.4,y+.4,w-.8,h-.8);}
+  if(txt===undefined||txt==='')return; const ls=String(txt).split('\n');g.fillStyle=color;g.font=`${bold?700:500} ${size}px ${FONT}`;g.textAlign=align;
+  const tx=align==='left'?x+10:align==='right'?x+w-10:x+w/2; const lh=size*1.25; ls.forEach((l,i)=>g.fillText(l,tx,y+h/2+(i-(ls.length-1)/2)*lh));};
+const drawLightboxReport=()=>{
+  const cols=[['No.',46],['Nama AM',250],['Jumlah Goda Store',140],['Dikirim',120],['Diterima',120],['Sudah Pasang',120],['Belum Pasang',120],['Persentase',104]];
+  const W=sum(cols.map(c=>c[1]))+20,rowH=24,rows=[...AM].sort((a,b)=>b[4]/b[1]-a[4]/a[1]||b[1]-a[1]);
+  const H=10+44+26+30+rows.length*rowH+28+30;const [c,g]=mkCanvas(W,H);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);let y=10,x0=10;
+  cell(g,x0,y,W-20,44,{bg:'#1f3864',txt:`DASHBOARD PEMASANGAN LIGHTBOX (${dataDateLong})`,color:'#fff',bold:true,size:19,line:null});y+=44;
+  const D2=sum(AM.map(a=>a[3]));
+  cell(g,x0,y,W-20,26,{txt:`TOTAL: ${T} STORE     |     SUDAH PASANG: ${S}     |     BELUM PASANG: ${T-S}     |     CAPAIAN: ${T?pctID(S/T,2):'0%'}`,bold:true,size:11.5,align:'left',line:null});y+=26;
+  let x=x0;cols.forEach(([t,w])=>{cell(g,x,y,w,30,{bg:'#f47c20',txt:t,color:'#fff',bold:true,size:11});x+=w;});y+=30;
+  rows.forEach((a,i)=>{const [n,tot,kirim,terima,pasang]=a,pc=pasang/tot;const bg=i%2?'#f2f5fa':'#fff';x=x0;
+    [i+1,n,tot,kirim,terima,pasang,tot-pasang].forEach((v,j)=>{cell(g,x,y,cols[j][1],rowH,{bg,txt:v,align:j===1?'left':'center',size:11});x+=cols[j][1];});
+    cell(g,x,y,cols[7][1],rowH,{bg:scale(pc),txt:pctID(pc,2),bold:true,color:pc<.2?'#9c0006':pc<.6?'#7a4a00':'#0b5a1e',size:11});y+=rowH;});
+  x=x0;['TOTAL','',T,K,D2,S,T-S,T?pctID(S/T,2):'0%'].forEach((v,j)=>{cell(g,x,y,cols[j][1],28,{bg:'#f7a128',txt:v,bold:true,size:11.5});x+=cols[j][1];});y+=28;
+  g.fillStyle='#8a8f98';g.font=`500 10px ${FONT}`;g.textAlign='left';g.fillText('Sumber: Data Lightbox · J.A.R.V.I.S | GODA Retail · area '+D.user.name,x0,y+15);
+  return c;};
+const drawSidakReport=()=>{
+  const cw=[42,180,104,80,80,80,80,82,80,80,80,80,82],W=sum(cw)+20,rowH=24,rows=srows;
+  const H=10+34+22+72+rows.length*rowH+28+30;const [c,g]=mkCanvas(W,H);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);const x0=10;let y=10;
+  cell(g,x0,y,W-20,34,{txt:'REKAP SIDAK BRANDING',bold:true,size:20,line:null});y+=34;
+  cell(g,x0,y,W-20,22,{txt:`Update : ${dataDateNum} / ${dataDateCN}`,size:11.5,line:null,color:'#333'});y+=22;
+  const X=i=>x0+sum(cw.slice(0,i));const OR='#f47c20',BL='#2e75b6',RD='#c00000',wh='#fff';
+  cell(g,X(0),y,cw[0],72,{bg:OR,txt:'No\n序号',color:wh,bold:true});cell(g,X(1),y,cw[1],72,{bg:OR,txt:'AM\n区域经理',color:wh,bold:true});
+  cell(g,X(2),y,cw[2],72,{bg:OR,txt:'Jumlah Toko\nAktif\n活跃门店数量',color:wh,bold:true,size:10.5});
+  cell(g,X(3),y,sum(cw.slice(3,7)),34,{bg:BL,txt:'Sudah Sidak 已检查',color:wh,bold:true,size:12});cell(g,X(7),y,cw[7],72,{bg:BL,txt:'Presentase\n百分比',color:wh,bold:true});
+  cell(g,X(8),y,sum(cw.slice(8,12)),34,{bg:RD,txt:'Belum Sidak 未检查',color:wh,bold:true,size:12});cell(g,X(12),y,cw[12],72,{bg:RD,txt:'Presentase\n百分比',color:wh,bold:true});
+  ['Official Store\n专卖店','Papan Nama\n门头店','Goda Area\n专区','Service Center\n服务中心'].forEach((t,i)=>{cell(g,X(3+i),y+34,cw[3+i],38,{bg:BL,txt:t,color:wh,bold:true,size:10});cell(g,X(8+i),y+34,cw[8+i],38,{bg:RD,txt:t,color:wh,bold:true,size:10});});
+  y+=72;
+  rows.forEach((r,i)=>{const bg=i%2?'#f2f5fa':'#fff';cell(g,X(0),y,cw[0],rowH,{bg,txt:i+1});cell(g,X(1),y,cw[1],rowH,{bg,txt:r.n,align:'left'});cell(g,X(2),y,cw[2],rowH,{bg,txt:r.akt,bold:true});
+    r.s.forEach((v,j)=>cell(g,X(3+j),y,cw[3+j],rowH,{bg,txt:v}));cell(g,X(7),y,cw[7],rowH,{bg:scale(r.ps),txt:Math.round(r.ps*100)+'%',bold:true,color:r.ps<.2?'#9c0006':r.ps<.6?'#7a4a00':'#0b5a1e'});
+    r.b.forEach((v,j)=>cell(g,X(8+j),y,cw[8+j],rowH,{bg,txt:v}));cell(g,X(12),y,cw[12],rowH,{bg:scale(1-r.pb),txt:Math.round(r.pb*100)+'%',bold:true,color:r.pb>.8?'#9c0006':r.pb>.4?'#7a4a00':'#0b5a1e'});y+=rowH;});
+  const TS=[0,1,2,3].map(j=>sum(rows.map(r=>r.s[j]))),TB=[0,1,2,3].map(j=>sum(rows.map(r=>r.b[j])));
+  cell(g,X(0),y,cw[0]+cw[1],28,{bg:OR,txt:'TOTAL',color:wh,bold:true,size:12});cell(g,X(2),y,cw[2],28,{bg:OR,txt:SA,color:wh,bold:true,size:12});
+  TS.forEach((v,j)=>cell(g,X(3+j),y,cw[3+j],28,{bg:BL,txt:v,color:wh,bold:true,size:12}));cell(g,X(7),y,cw[7],28,{bg:BL,txt:SA?Math.round(sum(TS)/SA*100)+'%':'0%',color:wh,bold:true,size:12});
+  TB.forEach((v,j)=>cell(g,X(8+j),y,cw[8+j],28,{bg:RD,txt:v,color:wh,bold:true,size:12}));cell(g,X(12),y,cw[12],28,{bg:RD,txt:SA?Math.round(sum(TB)/SA*100)+'%':'0%',color:wh,bold:true,size:12});y+=28;
+  g.fillStyle='#8a8f98';g.font=`500 10px ${FONT}`;g.textAlign='left';g.fillText('Sumber: rekap sidak branding per AM · J.A.R.V.I.S | GODA Retail · area '+D.user.name,x0,y+15);
+  return c;};
+const slug=D.user.name.replace(/[^\w]+/g,'-');
+const REPORTS={lb:{draw:drawLightboxReport,file:`Report-Lightbox-${slug}-${fileDate}.png`,img:'pvLb'},sd:{draw:drawSidakReport,file:`Rekap-Sidak-${slug}-${fileDate}.png`,img:'pvSd'}};
+const mobile=matchMedia('(pointer:coarse)').matches;
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+const saveFiles=async files=>{if(mobile&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:'Report GODA Retail'});return 'shared';}catch(e){if(e.name==='AbortError')return 'cancel';}}
+  for(const f of files){const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}return 'downloaded';};
+if(has('report')&&scoped){(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{for(const k in REPORTS){document.getElementById(REPORTS[k].img).src=REPORTS[k].draw().toDataURL('image/png');}});
+  document.querySelectorAll('[data-rep]').forEach(b=>b.addEventListener('click',async()=>{const old=b.innerHTML;b.disabled=true;b.textContent='Menyiapkan…';
+    try{const R=REPORTS[b.dataset.rep];const r=await saveFiles([new File([await toBlob(R.draw())],R.file,{type:'image/png'})]);b.textContent=r==='cancel'?'Dibatalkan':'Tersimpan ✓';}catch(_){b.textContent='Gagal, coba lagi';}
+    setTimeout(()=>{b.innerHTML=old;b.disabled=false},1800);}));}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
