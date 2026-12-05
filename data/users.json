@@ -177,6 +177,22 @@
       ],
       "salt": "5ce2fa69b1df44a00d3c1a366ba198a2",
       "hash": "0e6ba121a4eeeaeaed189d7c4c8bff8f99076c9850001e94a6f575391223d3ed"
+    },
+    {
+      "u": "uji",
+      "name": "Akun Uji",
+      "role": "rs",
+      "greet": "Uji",
+      "ams": [
+        "BATARA"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "44e17b1c2638d8c3db5542f18e119147",
+      "hash": "9c1fec9fef0d2f21adbdf805e9211a4dd554481f26c88119b516606717d09d41"
     }
   ]
 }
