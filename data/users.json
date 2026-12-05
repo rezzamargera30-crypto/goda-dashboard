@@ -27,6 +27,155 @@
       ],
       "salt": "11d231eec94fd75b571197db5651c672",
       "hash": "156de3b8757efa52f3f3bff58834ab4a7b3f18a33990c8ffd1b64685e5ee0b43"
+    },
+    {
+      "u": "ifan",
+      "name": "Ifan",
+      "role": "rs",
+      "greet": "Ifan",
+      "ams": [
+        "FAJAR MAULANA SIDIQ",
+        "NANDA AJI DESTIAWAN",
+        "SYAIFUDIN NUR AZIZ",
+        "MUHAMMAD RIZKI M",
+        "RAMLAN SUKMA GUNADI",
+        "RADEN ABDUR RAHMAN",
+        "DOREZA YUNATA",
+        "AGUSTINUS RICHI"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "f4dc3597c000f3e94db9590d17a6a2eb",
+      "hash": "851b597d095e41efe591a19e251d04a9b62b025e26962e1eb3cd1b4b60c7af6c"
+    },
+    {
+      "u": "hafid",
+      "name": "Hafid Izza A.",
+      "role": "rs",
+      "greet": "Hafid",
+      "ams": [
+        "M. MA'SUM FARID",
+        "EDY KURNIAWAN",
+        "YAHYA MARLIADI",
+        "BRAM RATYA SETIADI",
+        "ARIF BUDIMAN",
+        "BOYSKE BIMA PUTRA",
+        "BATARA",
+        "LEONARD MARTIN SALOMBA"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "2ba03b84187fb607686db30dd70da4f0",
+      "hash": "3e64076e07aa4e2ee971c0e37865da7d8ca9c994ec2de015a805eca5f85a78f9"
+    },
+    {
+      "u": "mufid",
+      "name": "Mufid",
+      "role": "rs",
+      "greet": "Mufid",
+      "ams": [
+        "ELVAN WIJAYA",
+        "JOKO PRIMADI",
+        "MUFADHAL BARSELI",
+        "PRENDI SAPUTRA"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "9dd0e8f0663f8ba5f14578eee21477bf",
+      "hash": "2dc163c423425c80271d24b3e326fb03de5b72322b3a2a0873db818efc3ce5e2"
+    },
+    {
+      "u": "dedy",
+      "name": "Dedy Saifullah Nur",
+      "role": "design",
+      "greet": "Dedy",
+      "ams": [
+        "FAJAR MAULANA SIDIQ",
+        "NANDA AJI DESTIAWAN",
+        "SYAIFUDIN NUR AZIZ",
+        "MUHAMMAD RIZKI M",
+        "RAMLAN SUKMA GUNADI",
+        "RADEN ABDUR RAHMAN",
+        "DOREZA YUNATA",
+        "AGUSTINUS RICHI",
+        "M. MA'SUM FARID",
+        "EDY KURNIAWAN",
+        "YAHYA MARLIADI",
+        "BRAM RATYA SETIADI",
+        "ARIF BUDIMAN",
+        "BOYSKE BIMA PUTRA",
+        "BATARA",
+        "LEONARD MARTIN SALOMBA",
+        "ELVAN WIJAYA",
+        "JOKO PRIMADI",
+        "MUFADHAL BARSELI",
+        "PRENDI SAPUTRA"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "7de83c106832f858b2ddb22224cb5633",
+      "hash": "e20191b7b46de4fba5ee6fbcb8c1f2927ee39cdf65eaa31da7c7db05b06f191e"
+    },
+    {
+      "u": "oki",
+      "name": "Oki Prabowo (Putra)",
+      "role": "trainer",
+      "greet": "Oki",
+      "ams": [
+        "FAJAR MAULANA SIDIQ",
+        "NANDA AJI DESTIAWAN",
+        "SYAIFUDIN NUR AZIZ",
+        "MUHAMMAD RIZKI M",
+        "RAMLAN SUKMA GUNADI",
+        "RADEN ABDUR RAHMAN",
+        "AGUSTINUS RICHI"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "9d9a2efcfb9510bdb0809c301c6e5daa",
+      "hash": "a3703bc277a9684ff1cdf5baaf915a760b6256e39e52d03cdfa9c9aeb9d77468"
+    },
+    {
+      "u": "raka",
+      "name": "Raka Edho",
+      "role": "trainer",
+      "greet": "Raka",
+      "ams": [
+        "M. MA'SUM FARID",
+        "EDY KURNIAWAN",
+        "YAHYA MARLIADI",
+        "BRAM RATYA SETIADI",
+        "ARIF BUDIMAN",
+        "BOYSKE BIMA PUTRA",
+        "BATARA",
+        "LEONARD MARTIN SALOMBA",
+        "ELVAN WIJAYA",
+        "JOKO PRIMADI",
+        "MUFADHAL BARSELI",
+        "PRENDI SAPUTRA"
+      ],
+      "sections": [
+        "lightbox",
+        "sidak",
+        "report"
+      ],
+      "salt": "5ce2fa69b1df44a00d3c1a366ba198a2",
+      "hash": "0e6ba121a4eeeaeaed189d7c4c8bff8f99076c9850001e94a6f575391223d3ed"
     }
   ]
 }
