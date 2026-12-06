@@ -3,7 +3,8 @@
 // built from the same data, filtered to the AMs listed on their account.
 const fs = require('fs');
 const path = require('path');
-const { ROOT, currentUser, isAdmin } = require('../lib/auth');
+const { ROOT, currentUser, isAdmin, loadUsers } = require('../lib/auth');
+const { AGENTS, BY_ROLE, agentFor, theme } = require('../lib/agents');
 
 const read = f => fs.readFileSync(path.join(ROOT, 'app', f), 'utf8');
 const lit = (src, name) => {
@@ -22,6 +23,30 @@ function send(res, html) {
   res.end(html);
 }
 
+// "i'm <agent>" block: name, description and management components
+const agentBlock = (a, sectionIds) => `<div class="iam">i'm <b>${esc(a.name)}</b></div><p class="adesc">${esc(a.desc)}</p>` +
+  `<div class="acomp"><span class="k">Komponen</span>` + a.comps.map(([t, h]) =>
+    h && sectionIds.includes(h.slice(1)) ? `<a href="${h}">${esc(t)}</a>` : `<span title="Modul sedang disiapkan">${esc(t)}</span>`).join('') + `</div>`;
+
+// J.A.R.V.I.S only: the network of sub-agents and who each one serves
+function agentNet() {
+  const users = loadUsers();
+  const cards = Object.entries(AGENTS).filter(([id]) => id !== 'jarvis').map(([id, a]) => {
+    const who = users.filter(x => BY_ROLE[x.role] === id).map(x => x.greet || x.name).join(', ');
+    return `<div class="ag" style="--c:#${a.color}"><h3>${esc(a.name)}</h3><div class="r"><i></i>Online · ${esc(a.role)}</div>` +
+      `<p>${esc(a.desc)}</p><ul>${a.comps.map(c => `<li>${esc(c[0])}</li>`).join('')}</ul>` +
+      (who ? `<span class="who">Melayani: ${esc(who)}</span>` : '') + `</div>`;
+  }).join('');
+  return `<section class="card" id="agents"><div class="ch"><h2>Jaringan agen J.A.R.V.I.S</h2><span class="lab">4 sub-agen aktif · satu pusat kendali</span></div><div class="anet">${cards}</div></section>`;
+}
+
+// put the agent's name on the page chrome
+const brand = (html, a) => a.id === 'jarvis' ? html : html
+  .replace('<title>J.A.R.V.I.S |', `<title>${esc(a.name)} |`)
+  .replace('<span class="lt">J.A.R.V.I.S<small>', `<span class="lt">${esc(a.name)}<small>`)
+  .replace('<small>J.A.R.V.I.S · ONLINE</small>', `<small>${esc(a.name)} · ONLINE · SUB-AGEN J.A.R.V.I.S</small>`)
+  .replace('J.A.R.V.I.S online · SPV Retail GODA', `${esc(a.name)} online · ${esc(a.role)} GODA`);
+
 const go = (res, to) => { res.statusCode = 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'no-store'); res.end(); };
 
 module.exports = async (req, res) => {
@@ -31,12 +56,14 @@ module.exports = async (req, res) => {
 
   const dash = read('dashboard.html');
   const greet = esc(user.greet || user.name);
+  const agent = agentFor(user);
 
   if (isAdmin(user)) {
-    let html = dash;
+    let html = dash.replace('<!--AGENT-->', agentBlock(agent, ['agents', 'lightbox', 'sidak-side', 'report', 'saran']))
+      .replace('<!--AGENTNET-->', agent.id === 'jarvis' ? agentNet() : '');
     if (user.role !== 'superadmin') html = html.split('Capt.').join(greet).split('>C<').join('>' + esc((user.name || 'A')[0]) + '<');
     html = html.replace('<!--USERBAR-->', `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
-    return send(res, html);
+    return send(res, theme(brand(html, agent), agent));
   }
 
   // team view
@@ -52,6 +79,8 @@ module.exports = async (req, res) => {
   };
   const html = read('team.html')
     .replace('/*__STYLE__*/', style)
+    .replace('<!--AGENT-->', agentBlock(agent, D.sections))
+    .replace('<!--AGENTFOOT-->', esc(agent.name) + ' · sub-agen J.A.R.V.I.S')
     .replace('/*__DATA__*/', 'const D=' + JSON.stringify(D).replace(/</g, '\\u003c') + ';');
-  send(res, html);
+  send(res, theme(brand(html, agent), agent));
 };

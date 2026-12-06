@@ -311,6 +311,25 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
 .chip.out{color:#ffb4b4;border-color:#ff6b6b44}.chip.out:hover{border-color:#ff6b6b99}
 @media(prefers-reduced-motion:reduce){.emb,.emb2,.reactor .r1,.reactor .r2,.reactor .r3,.wave i,.core .greet p .cur{animation:none}}
 
+/* agent persona (J.A.R.V.I.S + sub-agents) */
+.iam{font-family:var(--hud);font-size:clamp(14px,1.4vw,18px);letter-spacing:.14em;color:#9fdcff;margin:-2px 0 8px}
+.iam b{color:var(--teal);font-weight:600;text-shadow:0 0 14px #38d6ff99}
+.adesc{margin:0 0 10px!important;min-height:0!important;color:#9fb6cc!important;font-size:13px!important;max-width:560px}
+.acomp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.acomp a,.acomp span{font-size:12px;border:1px solid #38d6ff40;border-radius:999px;padding:3px 10px;color:#cfeeff;text-decoration:none;background:#38d6ff0d}
+.acomp a:hover{border-color:#38d6ff;background:#38d6ff1f}
+.acomp span{opacity:.6}
+.acomp .k{border:0;background:none;padding:3px 0;color:var(--mute);opacity:1;letter-spacing:.12em;font-size:11px;text-transform:uppercase}
+.anet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.anet .ag{border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:14px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,transparent),#06101fcc 60%)}
+.anet .ag h3{margin:0;font-family:var(--hud);font-size:16px;letter-spacing:.08em;color:var(--c);text-shadow:0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
+.anet .ag .r{font-size:12px;color:var(--mute);margin:2px 0 8px}
+.anet .ag .r i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);margin-right:6px}
+.anet .ag p{margin:0 0 8px;font-size:12.5px;color:#b5cce2;line-height:1.5}
+.anet .ag ul{margin:0;padding-left:16px;font-size:12.5px;color:#cfdbe8}
+.anet .ag .who{display:block;margin-top:8px;font-size:12px;color:var(--ink);text-align:left}
+@media(max-width:1100px){.anet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.anet{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -371,6 +390,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       <div class="greet">
         <small>J.A.R.V.I.S · ONLINE</small>
         <h2 id="jgreet">Hallo, Capt.</h2>
+        <!--AGENT-->
         <p><span id="jtype"></span><span class="cur" aria-hidden="true"></span></p>
         <div class="wave" aria-hidden="true" id="jwave"></div>
         <div class="sys"><span><i></i>GOKS</span><span><i></i>BRANDING</span><span><i></i>PRODUCTION</span><span><i></i>SHEETS</span></div>
@@ -396,6 +416,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
         <a href="#report"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff33" stroke-width="2"/><path d="M22 13v13m0 0-5-5m5 5 5-5M14 31h16" stroke="#38d6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>PNG</b><small>Report harian atasan</small></span><em>READY</em></a>
       </div>
     </section>
+    <!--AGENTNET-->
 
     <section class="grid">
       <!-- 1 hero -->
