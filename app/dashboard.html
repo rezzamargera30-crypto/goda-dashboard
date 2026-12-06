@@ -99,6 +99,9 @@ button{font:inherit;color:inherit}
 .mini .lnk{font-size:12px;color:var(--mute);line-height:1.4;margin-top:8px}
 /* rings card */
 .fig{position:relative;height:250px}
+.art.flow{height:150px;margin:10px 0 4px}
+#ringFig{height:380px}
+@media(max-width:760px){#ringFig{height:340px}}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Manrope,sans-serif}
 .sel{height:32px;border-radius:10px;border:1px solid var(--line);background:#101016;color:#d9dbe0;font:13px Manrope,sans-serif;padding:0 10px}
@@ -437,6 +440,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
         <div class="ch"><h2>Sell Out &amp; Stok Nasional</h2><span class="dots">···</span></div>
         <div class="mrow"><div><div class="big">442 <span style="font-size:.5em;color:var(--mute)">unit</span></div><div class="lab">Sell out 1–4 Des</div></div><span class="pill t">72% sell-through</span></div>
         <div class="note">Sell in 614 unit · GPS valid 1.051 scan, rata-rata 36 m</div>
+        <div class="art flow"><canvas id="soHolo" role="img" aria-label="Aliran stok hologram: sell in, stok di store, sell out"></canvas></div>
         <div class="split">
           <div><div class="big" style="font-size:26px">10.604</div><div class="lab">Unit di store</div>
             <div class="avs" id="team"></div></div>
@@ -448,7 +452,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       <!-- 3 rings -->
       <article class="card">
         <div class="ch"><h2>Sidak Branding</h2><select class="sel" id="ringSel" aria-label="Tampilan sidak"><option value="kat">Kategori</option><option value="wil">Wilayah</option></select></div>
-        <div class="fig" id="ringFig"><svg id="ring"></svg></div>
+        <div class="fig art" id="ringFig"><canvas id="ring" role="img" aria-label="Radar hologram sidak branding: 249 dari 838 titik sudah disidak"></canvas></div>
       </article>
 
       <!-- 4 tracking -->
@@ -577,32 +581,92 @@ document.getElementById('team').innerHTML=TEAM.map(t=>`<span style="background:$
 /* rings */
 const RING={kat:{title:'838 titik',items:[['Goda Store',415,'#3df07a'],['Papan Nama',346,'#9d8cff'],['Goda Area',67,'#38d6ff'],['Service Center',10,'#f5c451']]},
             wil:{title:'838 titik',items:[['Jawa · s.d. 31 Des',427,'#3df07a'],['Luar Jawa · s.d. 31 Des',411,'#9d8cff']]}};
-const ringSvg=document.getElementById('ring'),ringSel=document.getElementById('ringSel');
-const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`;};
-const drawRing=()=>{const W=ringSvg.clientWidth,H=ringSvg.clientHeight;if(!W)return;
-  const set=RING[ringSel.value],tot=838,done=249,narrow=W<290;
-  const cx=narrow?W/2:(W<420?W*.32:W*.36),cy=H*.42,R=Math.min(H*.36,W<420?W*.27:W*.25);
-  let o=`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="core"><stop offset="0" stop-color="#1c1c24"/><stop offset="1" stop-color="#121218"/></radialGradient></defs>`;
-  o+=`<circle cx="${cx}" cy="${cy}" r="${R*.62}" fill="url(#core)" stroke="#ffffff10"/>`;
-  for(let k=0;k<36;k++){const a=k/36*Math.PI*2;o+=`<line x1="${cx+R*.45*Math.cos(a)}" y1="${cy+R*.45*Math.sin(a)}" x2="${cx+R*.6*Math.cos(a)}" y2="${cy+R*.6*Math.sin(a)}" stroke="#ffffff14"/>`;}
-  let a0=-Math.PI/2;
-  set.items.forEach((it,i)=>{const frac=it[1]/tot,a1=a0+frac*Math.PI*2-0.03;const rr=R*(.98-i*.1);
-    o+=`<path d="${arc(cx,cy,R*.82,-Math.PI/2+0.001,-Math.PI/2+Math.PI*2-.001)}" fill="none" stroke="#ffffff08" stroke-width="2"/>`;
-    o+=`<path d="${arc(cx,cy,rr,a0,Math.max(a0+.02,a1))}" fill="none" stroke="${it[2]}" stroke-width="${R*.13}" stroke-linecap="butt" filter="url(#glow)" opacity=".95"/>`;
-    a0=a1+0.03;});
-  const pd=done/tot;o+=`<path d="${arc(cx,cy,R*.66,-Math.PI/2,-Math.PI/2+pd*Math.PI*2)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`;
-  o+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#f1f2f4" font-size="${Math.max(18,R*.3)}" font-weight="300">30%</text><text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#8d909b" font-size="11">249 sudah</text>`;
-  if(!narrow){const lx=W<420?W*.66:W*.72;set.items.forEach((it,i)=>{const y=12+i*(H*.62/Math.max(set.items.length,3));
-    o+=`<line x1="${lx-12}" y1="${y}" x2="${lx-12}" y2="${y+34}" stroke="${it[2]}" stroke-width="2" filter="url(#glow)"/><text x="${lx}" y="${y+14}" fill="#f1f2f4" font-size="${W<420?15:17}" font-weight="400">${(it[1]/tot*100).toFixed(it[1]/tot<.02?1:0)}%</text><text x="${lx}" y="${y+31}" fill="#8d909b" font-size="${W<420?10.5:11.5}">${esc(it[0].split(' · ')[0].replace('Service Center','Serv. Center'))} · ${fmt(it[1])}</text>`;});}
-  /* wave: sidak pace */
-  const by=H*.93,need=589/25;const pts=[];for(let x=0;x<=W;x+=W/40){const t=x/W;pts.push([x,by-Math.exp(-((t-.62)**2)/.025)*H*.2-Math.sin(t*9)*3]);}
-  const pts2=pts.map(([x,y],i)=>[x,by-(by-y)*.65-Math.cos(i/3)*2]);
-  const path=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
-  o+=`<path d="${path(pts2)}" fill="none" stroke="#38d6ff" stroke-width="2" opacity=".8" filter="url(#glow)"/><path d="${path(pts)}" fill="none" stroke="#9d8cff" stroke-width="2.2" filter="url(#glow)"/>`;
-  const pk=pts.reduce((m,p)=>p[1]<m[1]?p:m,pts[0]);
-  o+=`<circle cx="${pk[0]}" cy="${pk[1]}" r="4" fill="#fff"/><text x="${W-4}" y="${H-2}" text-anchor="end" fill="#d9dbe0" font-size="11.5">butuh ${Math.ceil(need)} titik / hari</text>`;
-  ringSvg.innerHTML=o;};
-const ringRO=new ResizeObserver(drawRing);ringRO.observe(ringSvg);ringSel.addEventListener('change',drawRing);
+/* hologram canvas helper: sizing, dpr, ~30 fps, paused off-screen; one still frame for reduced motion */
+const holoCanvas=(cv,frame)=>{const g=cv.getContext('2d');let W=0,H=0,run=false,last=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;if(!W||!H)return false;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);return true;};
+  const draw=t=>{if(!W&&!size())return;g.clearRect(0,0,W,H);frame(g,W,H,t);};
+  const loop=t=>{if(!run)return;if(t-last>=33){last=t;draw(t);}requestAnimationFrame(loop);};
+  const start=()=>{if(red){draw(2600);return;}if(run)return;run=true;requestAnimationFrame(loop);},stop=()=>{run=false;};
+  new ResizeObserver(()=>{if(size())draw(performance.now());}).observe(cv);
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>e[0].isIntersecting&&!document.hidden?start():stop()).observe(cv);else start();
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  return {redraw:()=>draw(performance.now())};};
+const HF='Orbitron, Rajdhani, Manrope, sans-serif',BF='Manrope, system-ui, sans-serif';
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`;};
+const fmtID=n=>n.toLocaleString('id-ID');
+
+/* ---- Sidak radar: one dot per titik, the lit sector is the share already inspected ---- */
+const SIDAK_TOT=838,SIDAK_DONE=249;
+const sidakLeft=(()=>{const t=new Date();t.setHours(0,0,0,0);return Math.max(1,Math.round((new Date(2026,11,31)-t)/864e5));})();
+const ringSel=document.getElementById('ringSel');
+const radarDots={};
+const radarSet=mode=>{if(radarDots[mode])return radarDots[mode];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const items=RING[mode].items,n=items.length,out=[];
+  items.forEach((it,i)=>{for(let k=0;k<it[1];k++){const a=rnd()*Math.PI*2;out.push({a,f:(i+.12+rnd()*.76)/n,c:it[2],ph:rnd()*6});}});
+  return radarDots[mode]=out;};
+const radar=holoCanvas(document.getElementById('ring'),(g,W,H,t)=>{
+  const mode=ringSel.value,set=RING[mode],pd=SIDAK_DONE/SIDAK_TOT,stack=W<560,LG=stack?Math.ceil(set.items.length/2)*40+26:0;
+  const R=stack?Math.min(W*.38,(H-LG-34)/2.3):Math.min(H*.4,W*.26),cx=stack?W/2:W*.34,cy=stack?R*1.15+14:H*.5,r0=R*.34;
+  const C='#38d6ff',top=-Math.PI/2,sw=(t/4200%1)*Math.PI*2;
+  // grid
+  g.lineWidth=1;for(let k=1;k<=4;k++){g.strokeStyle=rgba(C,k===4?.35:.12);g.beginPath();g.arc(cx,cy,R*k/4,0,Math.PI*2);g.stroke();}
+  g.strokeStyle=rgba(C,.1);g.beginPath();g.moveTo(cx-R,cy);g.lineTo(cx+R,cy);g.moveTo(cx,cy-R);g.lineTo(cx,cy+R);g.stroke();
+  for(let k=0;k<72;k++){const a=k/72*Math.PI*2,l=k%6?R*.03:R*.07;g.strokeStyle=rgba(C,k%6?.25:.5);g.beginPath();g.moveTo(cx+Math.cos(a)*(R+2),cy+Math.sin(a)*(R+2));g.lineTo(cx+Math.cos(a)*(R+2+l),cy+Math.sin(a)*(R+2+l));g.stroke();}
+  // inspected sector
+  g.fillStyle=rgba('#3df07a',.07);g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,top,top+pd*Math.PI*2);g.closePath();g.fill();
+  // sweep beam with trail
+  for(let k=0;k<18;k++){const a1=top+sw-k*.04;g.fillStyle=rgba(C,.16*(1-k/18));g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,a1-.045,a1);g.closePath();g.fill();}
+  g.strokeStyle=rgba(C,.9);g.lineWidth=1.6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(top+sw)*R,cy+Math.sin(top+sw)*R);g.stroke();
+  // dots
+  for(const d of radarSet(mode)){const rr=r0+(R*.97-r0)*d.f,x=cx+Math.cos(top+d.a)*rr,y=cy+Math.sin(top+d.a)*rr;
+    const done=d.a<pd*Math.PI*2,beh=((sw-d.a)%(Math.PI*2)+Math.PI*2)%(Math.PI*2),hit=Math.exp(-beh*3.2);
+    const al=done?.75+.25*hit:.16+.6*hit,rad=(done?1.7:1.2)+hit*1.6;
+    g.fillStyle=done?rgba(d.c,al):rgba(d.c,al);g.beginPath();g.arc(x,y,rad,0,Math.PI*2);g.fill();
+    if(done&&hit>.5){g.fillStyle=rgba(d.c,.18);g.beginPath();g.arc(x,y,rad*3,0,Math.PI*2);g.fill();}}
+  // progress arc + core
+  g.strokeStyle='#eaf8ff';g.lineWidth=3;g.lineCap='round';g.shadowColor=C;g.shadowBlur=10;g.beginPath();g.arc(cx,cy,R+R*.12,top,top+pd*Math.PI*2);g.stroke();g.shadowBlur=0;g.lineCap='butt';
+  g.strokeStyle=rgba(C,.15);g.lineWidth=3;g.beginPath();g.arc(cx,cy,R+R*.12,top+pd*Math.PI*2,top+Math.PI*2);g.stroke();
+  const cg=g.createRadialGradient(cx,cy,0,cx,cy,r0*.9);cg.addColorStop(0,'#0b2742');cg.addColorStop(1,'#06101ee6');g.fillStyle=cg;g.beginPath();g.arc(cx,cy,r0*.9,0,Math.PI*2);g.fill();
+  g.strokeStyle=rgba(C,.45);g.lineWidth=1;g.stroke();
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#eaf8ff';g.font=`500 ${Math.max(15,r0*.42)}px ${HF}`;g.fillText(Math.round(pd*100)+'%',cx,cy-r0*.12);
+  g.fillStyle='#8fb3cf';g.font=`500 ${Math.max(9.5,r0*.2)}px ${BF}`;g.fillText(SIDAK_DONE+'/'+SIDAK_TOT,cx,cy+r0*.32);
+  // legend
+  {const n=set.items.length,step=stack?40:Math.min(44,(H-46)/n);g.textAlign='left';g.textBaseline='alphabetic';
+    set.items.forEach((it,i)=>{const lx=stack?14+(i%2)*(W/2)+12:W*.7,y=stack?H-LG+Math.floor(i/2)*40:14+i*step;g.fillStyle=it[2];g.shadowColor=it[2];g.shadowBlur=8;g.fillRect(lx-12,y,2,step-10);g.shadowBlur=0;
+      g.fillStyle='#f1f2f4';g.font=`400 ${W<440?14:16}px ${BF}`;g.fillText(fmtID(it[1]),lx,y+13);
+      g.fillStyle='#8d909b';g.font=`400 ${W<440?10.5:11.5}px ${BF}`;g.fillText(it[0].split(' · ')[0]+' · '+(it[1]/SIDAK_TOT*100).toFixed(it[1]/SIDAK_TOT<.02?1:0)+'%',lx,y+28);});}
+  g.textAlign='right';g.textBaseline='alphabetic';g.fillStyle='#d9dbe0';g.font=`500 11.5px ${BF}`;
+  g.fillText(`butuh ${Math.ceil((SIDAK_TOT-SIDAK_DONE)/sidakLeft)} titik/hari · sisa ${sidakLeft} hari`,W-6,H-6);});
+ringSel.addEventListener('change',radar.redraw);
+
+/* ---- Sell out & stok: sell in -> stok di store -> sell out, particles scaled to the volumes ---- */
+const FLOW={in:614,stok:10604,out:442,alert:129};
+holoCanvas(document.getElementById('soHolo'),(g,W,H,t)=>{
+  const C='#38d6ff',V='#9d8cff',G='#3df07a',y=H*.56,A=[W*.11,y],B=[W*.5,y],D=[W*.89,y],nr=Math.min(H*.2,W*.07);
+  const q=(p0,p1,k)=>{const cxp=(p0[0]+p1[0])/2,cyp=y-H*.32,u=1-k;return [u*u*p0[0]+2*u*k*cxp+k*k*p1[0],u*u*p0[1]+2*u*k*cyp+k*k*p1[1]];};
+  const lane=(p0,p1,col,n,sp)=>{g.strokeStyle=rgba(col,.22);g.lineWidth=1.2;g.setLineDash([3,5]);g.beginPath();for(let k=0;k<=30;k++){const [x,yy]=q(p0,p1,k/30);k?g.lineTo(x,yy):g.moveTo(x,yy);}g.stroke();g.setLineDash([]);
+    for(let i=0;i<n;i++){const k=((t/sp)+i/n)%1;for(let j=0;j<4;j++){const kk=k-j*.012;if(kk<0)continue;const [x,yy]=q(p0,p1,kk);g.fillStyle=rgba(col,(1-j/4)*.9*Math.sin(Math.PI*k));g.beginPath();g.arc(x,yy,2.2-j*.4,0,Math.PI*2);g.fill();}}};
+  lane([A[0]+nr,A[1]],[B[0]-nr*1.3,B[1]],C,18,2600);
+  lane([B[0]+nr*1.3,B[1]],[D[0]-nr,D[1]],G,Math.max(3,Math.round(18*FLOW.out/FLOW.in)),2600);
+  const node=(p,col,lab,val,sub)=>{const rot=t/2400;g.strokeStyle=rgba(col,.8);g.lineWidth=1.5;g.beginPath();for(let k=0;k<=6;k++){const a=rot+k/6*Math.PI*2,x=p[0]+Math.cos(a)*nr,yy=p[1]+Math.sin(a)*nr;k?g.lineTo(x,yy):g.moveTo(x,yy);}g.stroke();
+    g.strokeStyle=rgba(col,.35);g.setLineDash([4,4]);g.beginPath();g.arc(p[0],p[1],nr*1.3,-rot,-rot+Math.PI*1.6);g.stroke();g.setLineDash([]);
+    g.fillStyle=rgba(col,.15);g.beginPath();g.arc(p[0],p[1],nr*.7,0,Math.PI*2);g.fill();
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#eaf8ff';g.font=`500 ${Math.max(11,nr*.55)}px ${HF}`;g.fillText(val,p[0],p[1]);
+    g.fillStyle=rgba(col,.95);g.font=`600 9.5px ${HF}`;g.fillText(lab,p[0],p[1]-nr*1.3-9);
+    if(sub){g.fillStyle='#8fb3cf';g.font=`500 10.5px ${BF}`;const hw=g.measureText(sub).width/2+4;g.fillText(sub,Math.min(Math.max(p[0],hw),W-hw),p[1]+nr*1.3+11);}};
+  node(A,C,'SELL IN',fmtID(FLOW.in),'unit');
+  node(D,G,'SELL OUT',fmtID(FLOW.out),Math.round(FLOW.out/FLOW.in*100)+'% sell-through');
+  // stock cylinder
+  const cw=nr*1.35,chh=H*.5,top=y-chh/2,bot=y+chh/2,ell=(yy,a,col,w)=>{g.strokeStyle=rgba(col,a);g.lineWidth=w;g.beginPath();g.ellipse(B[0],yy,cw,cw*.3,0,0,Math.PI*2);g.stroke();};
+  const fill=g.createLinearGradient(0,top,0,bot);fill.addColorStop(0,rgba(V,.05));fill.addColorStop(1,rgba(V,.28));g.fillStyle=fill;g.fillRect(B[0]-cw,top,cw*2,chh);
+  g.strokeStyle=rgba(V,.6);g.lineWidth=1.2;g.beginPath();g.moveTo(B[0]-cw,top);g.lineTo(B[0]-cw,bot);g.moveTo(B[0]+cw,top);g.lineTo(B[0]+cw,bot);g.stroke();
+  for(let k=0;k<5;k++){const yy=top+((k/5+t/6000)%1)*chh;ell(yy,.12+.25*Math.sin(Math.PI*(yy-top)/chh),V,1);}
+  ell(top,.85,V,1.5);ell(bot,.5,V,1.2);
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#eaf8ff';g.shadowColor=V;g.shadowBlur=12;g.font=`500 ${Math.max(13,nr*.62)}px ${HF}`;g.fillText(fmtID(FLOW.stok),B[0],y);g.shadowBlur=0;
+  g.fillStyle=rgba(V,.95);g.font=`600 9.5px ${HF}`;g.fillText('STOK DI STORE',B[0],top-cw*.3-9);
+  const bl=.5+.5*Math.sin(t/260);g.fillStyle=rgba('#ff6b6b',.35+.6*bl);g.beginPath();g.arc(B[0]-30,bot+cw*.3+11,3,0,Math.PI*2);g.fill();
+  g.fillStyle='#ffb4b4';g.font=`500 10.5px ${BF}`;g.textAlign='left';g.fillText(FLOW.alert+' alert stok',B[0]-23,bot+cw*.3+11);});
+
 
 /* segmented tracking */
 const SEG=[['To do',115,'#3df07a'],['Sedang berjalan',21,'#9d8cff'],['Selesai',169,'#38d6ff'],['Deadline alert',42,'#f1f2f4']];
