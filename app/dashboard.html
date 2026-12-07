@@ -898,7 +898,7 @@ const drawLightboxReport=()=>{
   g.fillStyle='#fff';g.fillRect(0,0,W,H);let y=10,x0=10;
   cell(g,x0,y,W-20,44,{bg:'#1f3864',txt:`DASHBOARD PEMASANGAN LIGHTBOX (${dataDateLong})`,color:'#fff',bold:true,size:19,line:null});y+=44;
   const T=sum(AM.map(a=>a[1])),K=sum(AM.map(a=>a[2])),D=sum(AM.map(a=>a[3])),S=sum(AM.map(a=>a[4]));
-  cell(g,x0,y,W-20,26,{txt:`TOTAL: ${T} STORE     |     SUDAH PASANG: ${S}     |     BELUM PASANG: ${T-S}     |     CAPAIAN: ${pctID(S/T,2)}`,bold:true,size:11.5,align:'left',line:null});y+=26;
+  cell(g,x0,y,W-20,26,{txt:`TOTAL: ${T} STORE     |     SUDAH PASANG: ${S}     |     BELUM PASANG: ${T-S}     |     CAPAIAN: ${pctID(S/T,2)}`,bold:true,size:11.5,align:'center',line:null});y+=26;
   let x=x0;cols.forEach(([t,w])=>{cell(g,x,y,w,30,{bg:'#f47c20',txt:t,color:'#fff',bold:true,size:11});x+=w;});y+=30;
   rows.forEach((a,i)=>{const [n,tot,kirim,terima,pasang]=a,pc=pasang/tot;const bg=i%2?'#f2f5fa':'#fff';x=x0;
     const vals=[i+1,n,tot,kirim,terima,pasang,tot-pasang];vals.forEach((v,j)=>{cell(g,x,y,cols[j][1],rowH,{bg,txt:v,align:j===1?'left':'center',size:11});x+=cols[j][1];});
