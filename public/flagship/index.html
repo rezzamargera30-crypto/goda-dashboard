@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GODA Flagship Store</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executive memo for management, confident, numbers first.
+   IDEA: the GODA Naik Kelas store-standard book: orange fascia band, steel-grey interior, white pages.
+   PICTURE: the flagship corner store itself, orange fascia lit at the crossroads.
+   COLOUR and TYPE: GODA orange #F26B1D leads, steel grey #777B7E supports, white ground; Plus Jakarta Sans.
+   LAYOUT: orange hero band with finding + figures, then numbered-by-heading sections in one 1180px column. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171a);--ink:light-dark(#1d2024,#eef0f2);--mute:light-dark(#5d6166,#a6abb0);--line:light-dark(#e4e6e8,#2c3035);--panel:light-dark(#f4f5f6,#1e2125);--or:#F26B1D;--or2:light-dark(#fff1e8,#3a2414);--steel:#777B7E;--neg:light-dark(#b3261e,#ff8a80);--pos:light-dark(#1f6f43,#7ed3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}h3{font-size:18px;font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lede{font-size:17px;color:var(--mute);max-width:68ch;margin:12px 0 0}.note{font-size:13px;color:var(--mute)}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--or);color:#fff}.top .note,.top .lede{color:#fff3ea}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-bottom:28px}
+.brand b{font-weight:800;letter-spacing:.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff40;margin-top:26px;border-radius:14px;overflow:hidden}
+.kpi{background:#e35f14;padding:14px 16px}.kpi span{display:block;font-size:13px;color:#ffe4d3}.kpi b{font-size:clamp(22px,2.6vw,30px);font-weight:800;white-space:nowrap}
+.art{aspect-ratio:16/11;width:100%}.art svg{width:100%;height:100%;display:block}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="brand"><span><b>GODA Flagship Store</b> · Naik Kelas 2027 · Retail</span><span>Business case · 8 Desember 2026</span></div>
+  <div class="hero">
+   <div>
+    <h1>Flagship Tlogosari full renovasi Rp 456,1 jt, layak dibuka kalau jualan tembus 45 unit di bulan ke-6</h1>
+    <p class="lede">Investasi awal Rp 456,1 juta di Ex Xiaomi Store, Jl. Tlogosari Raya 1, Semarang, dengan sewa sudah deal Rp 130 juta per tahun. Toko impas di 31 unit per bulan, sementara kompetitor di radius 300 m rata-rata jual 30 unit.</p>
+    <div class="kpis">
+     <div class="kpi"><span>Investasi awal</span><b>Rp 456,1 jt</b></div>
+     <div class="kpi"><span>Biaya tetap per bulan</span><b>Rp 33,1 jt</b></div>
+     <div class="kpi"><span>BEP</span><b>31 unit / bln</b></div>
+     <div class="kpi"><span>Grand opening</span><b>Sab, 6 Feb 2027</b></div>
+    </div>
+   </div>
+   <div class="art" aria-label="Ilustrasi flagship di pojok perempatan">
+    <svg viewBox="0 0 640 440" role="img">
+     <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#f26b1d"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3ee"/><stop offset="1" stop-color="#8fb0c2"/></linearGradient>
+      <linearGradient id="glassS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9c4d3"/><stop offset="1" stop-color="#6f8fa1"/></linearGradient>
+      <g id="bike"><circle cx="0" cy="0" r="9" fill="#2a2d31"/><circle cx="34" cy="0" r="9" fill="#2a2d31"/><path d="M4 -6 L14 -20 L30 -20 L34 -6 Z" fill="#f26b1d"/><rect x="10" y="-26" width="14" height="6" rx="3" fill="#2a2d31"/></g>
+     </defs>
+     <rect width="640" height="440" rx="18" fill="url(#sky)"/>
+     <circle cx="540" cy="92" r="46" fill="#ffd2b3" opacity=".55"/>
+     <!-- road -->
+     <path d="M0 360 L640 300 L640 440 L0 440 Z" fill="#4a4e52"/>
+     <path d="M40 410 L120 402 M190 396 L270 388 M340 382 L420 374 M490 368 L570 360" stroke="#f4f5f6" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+     <!-- shadow -->
+     <path d="M88 352 L470 316 L600 330 L230 372 Z" fill="#000" opacity=".18"/>
+     <!-- side wall (long side, big road) -->
+     <path d="M210 150 L560 118 L560 318 L210 352 Z" fill="#e9eaeb"/>
+     <path d="M210 150 L560 118 L560 156 L210 190 Z" fill="#f26b1d"/>
+     <path d="M210 190 L560 156 L560 162 L210 196 Z" fill="#ffb27f"/>
+     <path d="M222 202 L330 192 L330 340 L222 350 Z" fill="url(#glassS)"/>
+     <g fill="#777B7E"><path d="M340 191 L550 171 L550 314 L340 336 Z"/></g>
+     <g stroke="#6a6e71" stroke-width="2" opacity=".6"><path d="M340 206 L550 186 M340 222 L550 202 M340 238 L550 218 M340 254 L550 234 M340 270 L550 250 M340 286 L550 266 M340 302 L550 282 M340 318 L550 298"/></g>
+     <text x="270" y="181" fill="#fff" font-size="17" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-5.2 270 181)">OFFICIAL STORE &amp; SERVICE CENTER</text>
+     <!-- front -->
+     <path d="M90 168 L210 150 L210 352 L90 362 Z" fill="#f4f5f6"/>
+     <path d="M90 168 L210 150 L210 190 L90 206 Z" fill="#e35f14"/>
+     <path d="M90 206 L210 190 L210 196 L90 212 Z" fill="#ffb27f"/>
+     <text x="118" y="196" fill="#fff" font-size="26" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-8 118 196)">GODA</text>
+     <path d="M100 216 L200 202 L200 346 L100 354 Z" fill="url(#glass)"/>
+     <path d="M100 216 L130 212 L114 354 L100 354 Z" fill="#fff" opacity=".35"/>
+     <use href="#bike" x="118" y="336"/><use href="#bike" x="158" y="332"/><use href="#bike" x="236" y="330"/><use href="#bike" x="276" y="326"/>
+     <!-- pylon -->
+     <rect x="40" y="120" width="26" height="236" fill="#2a2d31"/>
+     <rect x="30" y="112" width="46" height="96" rx="4" fill="#f26b1d"/>
+     <text x="53" y="168" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90 53 160)">GODA EV</text>
+     <path d="M90 168 L210 150 L560 118" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+    </svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px}
+.toc a:hover,.toc a:focus-visible{background:var(--or2);color:var(--or);outline:none}
+@media(max-width:900px){.toc{position:static}}
+</style>
+<nav class="toc" aria-label="Isi"><div class="wrap">
+ <a href="#visual">Visual 3D</a><a href="#investasi">Investasi</a><a href="#rab">Branding &amp; renovasi</a><a href="#event">Grand opening</a><a href="#tim">Rekrutmen</a><a href="#pasar">Pasar</a><a href="#bep">BEP &amp; payback</a><a href="#rencana">Rencana</a><a href="#keputusan">Keputusan</a>
+</div></nav>
+
+<style>
+.v3{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}
+.v3 .grp{display:flex;flex-wrap:wrap;gap:6px}
+.v3 button{font:600 14px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.v3 button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.v3 button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.stage3{position:relative;height:min(66vh,600px);min-height:360px;background:#dfe4ea;border-radius:16px;overflow:hidden;margin-top:16px}
+#c3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ref{margin:14px 0 0}.ref img{width:100%;height:auto;display:block;border-radius:14px}
+.stage3 .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#33373c;background:#ffffffcc;padding:4px 8px;border-radius:6px}
+</style>
+<section class="band" id="visual"><div class="wrap">
+ <h2>Gambaran flagship 3D, dibangun dari ukuran survey</h2>
+ <p class="lede">Interior mengikuti render tim Design. Bangunan 7,2 × 29,4 m, tinggi 6 m: showroom 22,2 m dan ruang belakang 7,2 × 7,2 m, parkir depan 8 × 8 m, jalan besar di sisi kanan.</p>
+ <div class="v3">
+    <div class="grp" role="group" aria-label="Sudut pandang"><button data-v="corner" aria-pressed="true">Pojok perempatan</button><button data-v="front">Tampak depan</button><button data-v="side">Sisi jalan besar</button><button data-v="plan">Denah atas</button><button data-v="inside">Dalam showroom</button></div>
+ </div>
+ <div class="stage3"><canvas id="c3" aria-label="Model 3D GODA Flagship Tlogosari"></canvas><div class="hint">Geser untuk memutar · scroll / cubit untuk zoom</div></div>
+ <p class="note" id="optNote"></p>
+ <p class="note">Model konsep untuk arah desain, bukan gambar kerja. Interior di model mengikuti render tim Design di bawah; material dan logo final mengikuti file SketchUp tim Design 3D.</p>
+ <h3 style="margin-top:30px">Referensi interior dari tim Design</h3>
+ <p class="note" style="margin-top:4px">Pegboard sparepart, service area, wallrack aksesoris dengan TV, lounge krem, dan meja kasir lengkung dengan tulisan backlit SAFER SMART EV.</p>
+ <figure class="ref"><img src="interior-1.webp" width="1462" height="710" alt="Render interior: showroom, service area, wallrack aksesoris dan lounge" loading="lazy"></figure>
+ <figure class="ref"><img src="interior-2.webp" width="1532" height="544" alt="Render meja kasir lengkung backlit SAFER SMART EV" loading="lazy"></figure>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:20px}.opt.rec{border:2px solid var(--or);background:var(--or2)}
+.opt h3 span{font-size:13px;color:var(--or);font-weight:700;margin-left:6px}
+.opt .big{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin:6px 0 10px;white-space:nowrap}
+.conds{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:c}
+.conds li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.conds li::before{content:counter(c);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="investasi"><div class="wrap">
+ <h2>Total investasi awal Rp 456,1 jt; dealer menanggung Rp 203,1 jt</h2>
+ <p class="lede">Di luar sewa tahun pertama Rp 130 juta (sudah deal) yang dibayar di muka. Kalau eksterior disetujui sebagai support branding GODA, porsi dealer tinggal interior, MEP, grand opening dan rekrutmen.</p>
+<div class="opt rec" style="margin-top:26px;max-width:620px"><h3>Investasi awal flagship</h3><div class="big">Rp 456,1 jt</div>
+   <table><tbody>
+    <tr><td>Branding + full renovasi</td><td class="n">Rp 408,9 jt</td></tr>
+    <tr><td>Event grand opening</td><td class="n">Rp 35,0 jt</td></tr>
+    <tr><td>Rekrutmen 3 orang + training</td><td class="n">Rp 12,2 jt</td></tr>
+    <tr><td>Usulan support branding GODA (eksterior)</td><td class="n">−Rp 253,0 jt</td></tr>
+    <tr><td><b>Ditanggung dealer</b></td><td class="n"><b>Rp 203,1 jt</b></td></tr>
+   </tbody></table></div>
+ <h3 style="margin-top:34px">Jalan dengan 3 syarat, satu sudah beres</h3>
+ <ol class="conds">
+  <li><span>Branding eksterior (fascia, logo, pylon, kaca) dibiayai sebagai <b>support branding GODA</b>, jadi toko hanya menanggung interior dan MEP ±Rp 155,9 juta.</span></li>
+  <li><span>Sewa <b>sudah deal Rp 130 juta per tahun</b>, turun 13% dari Rp 150 juta. Tinggal dikunci di kontrak 3 tahun.</span></li>
+  <li><span>Target jualan dikunci <b>minimal 45 unit per bulan mulai bulan ke-6</b>. Kalau bulan ke-6 masih di bawah 31 unit, format diturunkan ke GODA Store.</span></li>
+ </ol>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+.bars{display:grid;gap:14px;margin-top:24px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center}
+.bar .lbl{font-size:14px;font-weight:600}
+.track{display:grid;gap:5px}
+.fill{height:22px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:fit-content}
+.fill.a{background:var(--steel)}.fill.b{background:var(--or)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.items{margin-top:26px}
+@media(max-width:600px){.bar{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band alt" id="rab"><div class="wrap">
+ <h2>Branding &amp; full renovasi Rp 408,9 jt; eksterior pos terbesar</h2>
+ <p class="lede">Folding gate depan dan seluruh sisi kanan diganti kaca tempered, jadi semua unit terlihat dari perempatan dan jalan besar. Ukuran dari survey: bangunan 7,2 × 29,4 m, tinggi 6 m, showroom 22,2 m. Lantai dan plafon existing dipertahankan.</p>
+ <div class="bars" id="rabBars"></div>
+  <div class="items scroll">
+  <table class="stack"><thead><tr><th>Item utama</th><th>Spesifikasi</th><th class="n">Biaya</th></tr></thead><tbody id="rabItems"></tbody></table>
+ </div>
+ <p class="note">Interior meja kasir dan wall rack mengikuti Canva Standar Branding GODA, halaman Interior Service Center. Usulan: Eksterior masuk support branding GODA; Interior + MEP Rp 155,9 jt ditanggung dealer, final mengikuti grade dealer. Semua harga estimasi pasar, angka final mengikuti RAB vendor yang diverifikasi GODA.</p>
+</div></section>
+
+<section class="band" id="event"><div class="wrap">
+ <h2>Grand opening Rp 35 jt: target 15 SPK dan 150 leads di hari H</h2>
+ <p class="lede">Satu hari acara plus promo 14 hari sebelumnya. Parkir 8 × 8 m jadi tenda dan jalur test ride pendek; test ride panjang ke jalan besar dengan izin RT/RW. Biaya event tertutup kalau 32 unit terjual dari leads event dalam 30 hari.</p>
+ <div class="bars" id="evBars"></div>
+ <div class="two">
+  <div><h3>Target hari H</h3><table><tbody><tr><td>Pengunjung</td><td class="n">300</td></tr><tr><td>Test ride</td><td class="n">80</td></tr><tr><td>SPK</td><td class="n">15</td></tr><tr><td>Leads</td><td class="n">150</td></tr></tbody></table></div>
+  <div><h3>Pembeda dari 4 kompetitor</h3><p style="margin:10px 0 0">Cicilan DP ringan dengan leasing hadir di lokasi, voucher servis gratis 6 bulan dari Service Center, unit display menghadap jalan besar yang menyala malam hari, dan maskot Gotcha roadshow ke pasar H-1.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="tim"><div class="wrap">
+ <h2>Tim 3 orang: rekrut Rp 12,2 jt sekali, gaji Rp 14,9 jt per bulan</h2>
+ <p class="lede">Gaji FL/promotor mengacu UMK Kota Semarang 2027 Rp 4.011.616. Jadwal: posting lowongan H-30, interview H-21, join dan training H-14.</p>
+ <div class="two">
+  <div class="scroll"><h3>Gaji dan insentif per bulan</h3>
+   <table class="stack" style="margin-top:10px"><thead><tr><th>Posisi</th><th class="n">Gaji pokok</th><th>Insentif</th></tr></thead><tbody>
+    <tr><td>Kepala toko (1)</td><td class="n">Rp 5.500.000</td><td>Rp 25.000 per unit toko</td></tr>
+    <tr><td>FL / promotor (2)</td><td class="n">Rp 4.011.616</td><td>Rp 75.000 per unit dijual</td></tr>
+    <tr><td><b>Total gaji pokok</b></td><td class="n"><b>Rp 13.523.232</b></td><td></td></tr>
+    <tr><td>BPJS (±10%)</td><td class="n">Rp 1.352.323</td><td></td></tr>
+   </tbody></table></div>
+  <div class="scroll"><h3>Biaya rekrutmen (sekali)</h3>
+   <table style="margin-top:10px"><tbody>
+    <tr><td>Iklan lowongan</td><td class="n">Rp 1.500.000</td></tr>
+    <tr><td>Psikotes + tes kesehatan</td><td class="n">Rp 750.000</td></tr>
+    <tr><td>Training 5 hari</td><td class="n">Rp 2.000.000</td></tr>
+    <tr><td>Seragam 3 × 2 set</td><td class="n">Rp 1.200.000</td></tr>
+    <tr><td>½ bulan gaji sebelum buka</td><td class="n">Rp 6.761.616</td></tr>
+    <tr><td><b>Total</b></td><td class="n"><b>Rp 12.211.616</b></td></tr>
+   </tbody></table></div>
+ </div>
+ <p class="note">Kepala toko: min. 2 tahun memimpin toko motor/elektronik/HP. FL: SMA/SMK, SIM C, siap kerja akhir pekan. Mekanik Service Center belum dihitung; kalau ditanggung toko, tambah ±Rp 4,4 jt per bulan dan BEP naik ke 35 unit.</p>
+</div></section>
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:24px}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sc div{border:1px solid var(--line);border-radius:14px;padding:14px}.sc div.on{border:2px solid var(--or);background:var(--or2)}
+.sc b{display:block;font-size:30px;font-weight:800}.sc span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.mk{grid-template-columns:1fr}}
+@media(max-width:420px){.sc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pasar"><div class="wrap">
+ <h2>Pasar sekitar ±120 unit; realistisnya GODA ambil 35 unit per bulan</h2>
+ <p class="lede">Lokasi ada di tengah cluster EV, jadi pembeli motor listrik memang sudah datang ke area ini. Dengan posisi hook perempatan, display terlihat dari 2 arah, dan Service Center yang tidak dimiliki kompetitor, GODA bisa menyamai pemimpin cluster dalam 6 bulan.</p>
+ <div class="mk">
+  <div><h3>Jualan kompetitor radius 300 m</h3><div class="bars" id="kompBars"></div><p class="note">Dari obrolan di toko saat survey 5 Desember. Dianggap per bulan, periode belum dikonfirmasi.</p></div>
+  <div><h3>Skenario GODA setelah bulan ke-6</h3>
+   <div class="sc"><div><span>Pesimis</span><b>20</b><span>tanpa pembeda cicilan</span></div><div class="on"><span>Realistis</span><b>35</b><span>setara Uwinfly / Ofero</span></div><div><span>Optimis</span><b>45</b><span>+ komunitas ojol, trade-in</span></div></div>
+  </div>
+ </div>
+ <h3 style="margin-top:34px">Estimasi realistis tahun pertama: 390 unit</h3>
+ <div class="fig" id="ramp" style="margin-top:10px"><svg aria-label="Grafik unit per bulan tahun pertama dengan garis BEP 31 unit"></svg></div>
+ <p class="note">Bulan 1 terdorong grand opening, turun di bulan 2, lalu naik pelan lewat referral dan servis. Garis putus-putus = BEP 31 unit.</p>
+</div></section>
+
+<section class="band alt" id="bep"><div class="wrap">
+ <h2>Dengan sewa Rp 130 jt, BEP turun ke 31 unit; investasi dealer balik 24 bulan di 38 unit</h2>
+ <p class="lede">Margin per unit Rp 1,1 jt (harga rata-rata Rp 9 jt × 12% + aksesoris/servis Rp 120 rb − insentif Rp 100 rb). Di estimasi realistis, laba tahun pertama ±Rp 31,7 jt.</p>
+ <div class="two">
+  <div class="scroll"><h3>Biaya tetap per bulan</h3>
+   <table style="margin-top:10px"><tbody>
+    <tr><td>Sewa (Rp 130 jt / tahun, deal)</td><td class="n">10.833.333</td></tr>
+    <tr><td>Gaji pokok 3 orang</td><td class="n">13.523.232</td></tr>
+    <tr><td>BPJS</td><td class="n">1.352.323</td></tr>
+    <tr><td>Listrik 11.000 VA</td><td class="n">3.000.000</td></tr>
+    <tr><td>Internet, air, kebersihan</td><td class="n">900.000</td></tr>
+    <tr><td>Marketing rutin</td><td class="n">2.500.000</td></tr>
+    <tr><td>Lain-lain, maintenance</td><td class="n">1.000.000</td></tr>
+    <tr><td><b>Total</b></td><td class="n"><b>33.108.888</b></td></tr>
+   </tbody></table></div>
+  <div><h3>Laba bersih per bulan vs unit terjual</h3><div class="fig" id="profit" style="margin-top:10px"><svg aria-label="Laba bersih per bulan menurut unit terjual"></svg></div></div>
+ </div>
+ <div class="scroll" style="margin-top:28px">
+  <table class="stack"><thead><tr><th>Unit / bulan</th><th class="n">Laba / bulan</th><th>Payback investasi dealer (Rp 203,1 jt)</th><th>Payback seluruh investasi (Rp 456,1 jt)</th></tr></thead><tbody>
+   <tr><td>20 · pesimis</td><td class="n" style="color:var(--neg)">−Rp 11,1 jt</td><td>Tidak kembali</td><td>Tidak kembali</td></tr>
+   <tr><td>31 · BEP</td><td class="n">Rp 1,0 jt</td><td>Tidak realistis</td><td>Tidak realistis</td></tr>
+   <tr><td>35 · realistis</td><td class="n" style="color:var(--pos)">Rp 5,4 jt</td><td>±38 bulan</td><td>±85 bulan</td></tr>
+   <tr><td>45 · optimis</td><td class="n" style="color:var(--pos)">Rp 16,4 jt</td><td>±12 bulan</td><td>±28 bulan</td></tr>
+  </tbody></table>
+ </div>
+ <p class="note">Investasi dealer = interior + MEP Rp 155,9 jt + grand opening Rp 35 jt + rekrutmen Rp 12,2 jt. Belum termasuk pendapatan servis dan sparepart. Sewa Rp 130 jt menghemat Rp 1,67 jt per bulan dibanding Rp 150 jt. Seluruh investasi balik dalam 24 bulan di 48 unit per bulan.</p>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:24px 0 0;padding:0;border-left:3px solid var(--line);display:grid;gap:4px}
+.tl li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:10px 0 10px 20px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--steel)}
+.tl li.go::before{background:var(--or);border-color:var(--or)}
+.tl time{font-weight:700;white-space:nowrap}.tl li.go time,.tl li.go b{color:var(--or)}
+.tl small{display:block;color:var(--mute);font-size:13.5px}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="rencana"><div class="wrap">
+ <h2>Rencana: 9 minggu menuju grand opening, lalu 3 titik evaluasi</h2>
+ <p class="lede">Harga sewa sudah deal; jalur kritis sekarang kontrak dan SPK. Kalau LOI pemilik belum masuk sebelum 18 Desember, semua tanggal ikut mundur.</p>
+ <ol class="tl" id="tl"></ol>
+ <div class="scroll" style="margin-top:30px"><h3>90 hari setelah buka</h3>
+  <table class="stack" style="margin-top:10px"><thead><tr><th>Periode</th><th>Fokus</th><th>Target</th></tr></thead><tbody>
+   <tr><td>Hari 1–30</td><td>Follow-up semua leads event, leasing di lokasi, aktivasi akhir pekan di pasar</td><td>25 unit</td></tr>
+   <tr><td>Hari 31–60</td><td>Komunitas ojol dan referral, servis gratis jadi alasan datang lagi</td><td>22–26 unit, test ride → SPK ≥ 20%</td></tr>
+   <tr><td>Hari 61–90</td><td>Evaluasi promo, uji program trade-in</td><td>30 unit</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>
+.dec{background:#2a2d31;color:#f4f5f6}.dec h2{color:#fff}.dec .lede{color:#c9ccd0}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.dgrid div{border-top:4px solid var(--or);background:#34383c;border-radius:0 0 14px 14px;padding:18px}
+.dgrid b{display:block;font-size:17px;margin-bottom:6px;color:#fff}.dgrid span{color:#c9ccd0;font-size:15px}
+.foot{margin-top:30px;font-size:13px;color:#a6abb0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.dgrid{grid-template-columns:1fr}}
+</style>
+<section class="band dec" id="keputusan"><div class="wrap">
+ <h2>Yang perlu diputuskan management minggu ini</h2>
+ <p class="lede">Dua hal juga harus dicek tim Retail: periode data jualan kompetitor, dan hasil cek daya PLN 11.000 VA sebelum RAB dikunci.</p>
+ <div class="dgrid">
+  <div><b>Setujui investasi Rp 456,1 jt</b><span>Eksterior Rp 253,0 jt sebagai support branding GODA, dealer menanggung Rp 203,1 jt.</span></div>
+  <div><b>Setujui grand opening Rp 35 jt</b><span>Promo mulai 23 Januari supaya 150 leads masuk sebelum hari H.</span></div>
+  <div><b>Mekanik Service Center</b><span>Ditanggung toko (+Rp 4,4 jt/bln, BEP 35 unit) atau tim After Sales.</span></div>
+ </div>
+ <div class="foot"><span>GODA EV · Retail · Naik Kelas 2027</span><span>Estimasi untuk perencanaan, bukan angka final vendor.</span></div>
+</div></section>
+
+<script>
+{
+const rp=n=>'Rp '+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';
+const bars=(el,rows,max,two)=>{document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><div class="lbl">${r[0]}</div><div class="track">${two?`<div class="fill a" style="width:${r[1]/max*100}%">${rp(r[1])}</div><div class="fill b" style="width:${r[2]/max*100}%">${rp(r[2])}</div>`:`<div class="fill ${r[2]||'b'}" style="width:${r[1]/max*100}%">${r[3]||rp(r[1])}</div>`}</div></div>`).join('')};
+bars('rabBars',[['Eksterior',253020000],['Interior',121892500],['MEP + ruang belakang',34000000],['Total',408912500]],408912500);
+const items=[['Fasad kaca tempered 10 mm','Depan + seluruh sisi kanan, 105,8 m²',105800000],['Fascia ACP depan + sisi jalan besar','Tinggi 2,4 m, 70,6 m²',84720000],['Pylon 6 m dua muka','Pojok parkir, terbaca 2 arah',28000000],['Logo + tulisan LED timbul','GODA depan, OFFICIAL STORE & SERVICE CENTER samping',27000000],['Wallrack aksesoris by GODA','Dinding kiri, 4 m',16000000],['Meja kasir lengkung backlit','Lengkung putih + abu, SAFER SMART EV',12000000],['Hero stage putar Ø 2,5 m','Dekat pintu depan',12000000],['Podium display 16 unit','Mat abu strip oranye',9600000],['Photobooth / live streaming','Backdrop + ring light',6000000],['Instalasi listrik + 11.000 VA','Cek PLN dulu',15000000],['AC split 2 PK × 2','Showroom 160 m²',14000000]];
+document.getElementById('rabItems').innerHTML=items.map(r=>`<tr><td>${r[0].replace(/&/g,'&amp;')}</td><td>${r[1].replace(/&/g,'&amp;')}</td><td class="n">${rp(r[2])}</td></tr>`).join('');
+bars('evBars',[['Tenda, sound, MC',6500000],['Promo digital 14 hari',6000000],['Konsumsi 150 pax',5250000],['Doorprize',5000000],['Dekorasi luar',4500000],['Hiburan + maskot Gotcha',4000000],['Brosur + merchandise',2750000],['Cadangan',1000000]],6500000);
+bars('kompBars',[['Uwinfly · 190 m',35,'a','35 unit'],['Ofero · 300 m',35,'a','35 unit'],['Aima · 250 m',30,'a','30 unit'],['Solos EV · 260 m',20,'a','20 unit'],['GODA realistis',35,'b','35 unit']],45);
+const tl=[['9–18 Des','Kontrak sewa Rp 130 jt/tahun + LOI pemilik','SPV Retail · harga sudah deal'],['9–18 Des','Cek PLN 11.000 VA, izin signage, atap','SPV Retail + vendor'],['14–28 Des','Desain final + RAB vendor','Tim Branding · interior sesuai Canva'],['28 Des – 4 Jan','Verifikasi harga + terbit SPK','Management GODA'],['14 Des – 23 Jan','Rekrutmen 1 kepala toko + 2 FL','SPV Retail + HR'],['5–30 Jan','Renovasi + pasang branding, 4 minggu','Vendor'],['23 Jan – 5 Feb','Promo pra-opening 14 hari','Tim Marketing · 150 leads'],['25–30 Jan','Training produk, penjualan, SOP','Trainer Retail'],['2 Feb','BAP serah terima vendor','SPV Retail + vendor'],['6 Feb 2027','Grand opening','Target 15 SPK hari H','go'],['8 Mar 2027','Review 30 hari','Di bawah 20 unit → perbaiki promo'],['7 Mei 2027','Review 90 hari','Rata-rata di bawah 25 unit → rencana perbaikan'],['Agustus 2027','Go / no-go bulan ke-6','Di bawah 31 unit → turun ke format GODA Store']];
+document.getElementById('tl').innerHTML=tl.map(r=>`<li class="${r[3]||''}"><time>${r[0]}</time><div><b>${r[1]}</b><small>${r[2]}</small></div></li>`).join('');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const ramp=document.querySelector('#ramp svg'),R=[25,22,26,30,32,35,35,36,36,37,38,38];
+const drawRamp=()=>{const W=ramp.clientWidth,H=ramp.clientHeight,l=34,b=28,t=14,y=v=>t+(H-t-b)*(1-v/45),bw=(W-l)/12;let s=`<line x1="${l}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;for(const v of [10,20,30,40])s+=`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;R.forEach((v,i)=>{const x=l+i*bw+bw*.18,w=bw*.64;s+=`<rect x="${x}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="4" fill="${v>=31?'var(--or)':'var(--steel)'}"/>`;if(W>520)s+=`<text x="${x+w/2}" y="${y(v)-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${v}</text>`;s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${W>520?'Bln '+(i+1):i+1}</text>`});s+=`<line x1="${l}" x2="${W}" y1="${y(31)}" y2="${y(31)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${W-4}" y="${y(31)-6}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">BEP 31</text>`;ramp.innerHTML=s};
+const pf=document.querySelector('#profit svg');
+const drawProfit=()=>{const W=pf.clientWidth,H=pf.clientHeight,l=44,b=30,t=16,r=10,x=u=>l+(W-l-r)*(u-15)/35,y=p=>t+(H-t-b)*(1-(p+20)/45),P=u=>1.1*u-33.108888;let s='';for(const p of [-20,-10,0,10,20])s+=`<line x1="${l}" x2="${W-r}" y1="${y(p)}" y2="${y(p)}" stroke="${p?'var(--line)':'var(--steel)'}" ${p?'stroke-dasharray="2 4"':''}/><text x="${l-6}" y="${y(p)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${p}</text>`;for(const u of [20,30,40])s+=`<text x="${x(u)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${u}</text>`;s+=`<text x="${l}" y="${t-4}" font-size="12" fill="var(--mute)">Rp jt / bulan</text><text x="${W-r}" y="${H-10}" text-anchor="end" font-size="12" fill="var(--mute)">${W>420?'unit / bulan':''}</text>`;s+=`<line x1="${x(15)}" y1="${y(P(15))}" x2="${x(50)}" y2="${y(P(50))}" stroke="var(--or)" stroke-width="3"/>`;[[20,'Pesimis'],[31,'BEP'],[35,'Realistis'],[45,'Optimis']].forEach(([u,n])=>{const p=P(u);s+=`<circle cx="${x(u)}" cy="${y(p)}" r="5.5" fill="var(--bg)" stroke="var(--or)" stroke-width="3"/><text x="${/BEP|Opt/.test(n)?x(u)-10:x(u)+10}" y="${/BEP|Opt/.test(n)?y(p)-10:y(p)+18}" text-anchor="${/BEP|Opt/.test(n)?'end':'start'}" font-size="12" font-weight="700" fill="var(--ink)">${n==='BEP'?'BEP 31 unit':n+' '+p.toLocaleString('id-ID',{maximumFractionDigits:1})}</text>`});pf.innerHTML=s};
+const ro1=new ResizeObserver(drawRamp);ro1.observe(ramp);const ro2=new ResizeObserver(drawProfit);ro2.observe(pf);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+if(window.THREE&&THREE.OrbitControls){
+const cv=document.getElementById('c3'),stage=cv.parentElement;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color(0xdfe4ea);S.fog=new THREE.Fog(0xdfe4ea,90,180);
+const C=new THREE.PerspectiveCamera(40,1,.1,400);
+const ctl=new THREE.OrbitControls(C,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=3;ctl.maxDistance=90;
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(25,40,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:120});S.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+const box=(w,h,d,mat,x,y,z,sh=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=sh;m.receiveShadow=true;S.add(m);return m};
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
+const label=(txt,x,y,z,s=1)=>{const t=tex(512,128,(g,w,h)=>{g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect?g.roundRect(4,4,w-8,h-8,22):g.rect(4,4,w-8,h-8);g.fill();g.fillStyle='#16181b';g.font='600 46px "Plus Jakarta Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2)});const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));sp.scale.set(3.2*s,.8*s,1);sp.position.set(x,y,z);sp.renderOrder=9;S.add(sp);return sp};
+// coordinates: x = width (0..7.2, right side x=7.2 faces big road), z = depth (0 front .. -29.4 back), y up
+const W=7.2,L=29.4,SH=22.2,H=6,FB=3.6;
+// ground & roads
+box(140,.1,140,M(0xbcc3ca),3.6,-.05,-10,false);
+box(60,.04,12,M(0x3d4147),-5,.02,14,false);[11,17].forEach(z=>{for(let x=-34;x<26;x+=4)box(2,.01,.15,M(0xffffff),x,.05,z,false)});
+box(52,.3,5,M(0x5b8fb5,{roughness:.2,metalness:.1}),-9,-.1,22.5,false);box(60,.04,6,M(0x3d4147),-5,.02,27.5,false);
+box(10,.04,80,M(0x3d4147),14,.02,-8,false);for(let z=-44;z<28;z+=4)box(.15,.01,2,M(0xffffff),14,.05,z,false);
+label('Jl. Tlogosari Raya 1 · jalur 1 · 6 m',-10,.6,14,1.3);label('Sungai / sekat 5 m',-14,.6,22.5,1.1);label('Jalur 2 · 6 m',-10,.6,27.5,1);label('Jalan besar (kanan toko)',14,.6,-18,1.3);label('Perempatan',14,.6,20,1);
+// parking 8x8 in front
+box(8,.06,8,M(0xb9bcc0),W/2,.03,4,false);for(let i=0;i<4;i++)box(.1,.01,4.5,M(0xffffff),W/2-3+i*2,.07,5.6,false);label('Parkir / test drive 8 × 8 m',W/2,.5,6.8,1);
+// sidewalk on big road side
+box(2.4,.15,L+8,M(0xc4c7cb),W+1.2,.075,-L/2+4,false);
+// neighbours on left (plain)
+box(5,4.5,16,M(0xe7e2da),-2.6,2.25,-8);box(8,7.5,14,M(0xeceef1),-9.2,3.75,-10);label('Tetangga kiri (F&B)',-2.6,5.5,-1,1);
+// building shell
+const wall=M(0xf4f4f2),grey=M(0x5f6366,{roughness:.5,metalness:.3}),glass=new THREE.MeshPhysicalMaterial({color:0xcfe3ef,roughness:.05,metalness:0,transmission:0,transparent:true,opacity:.28});
+box(.25,H,L,wall,0.125,H/2,-L/2);box(W,H,.25,wall,W/2,H/2,-L+.125);box(.25,H,L-SH,wall,W-.125,H/2,-SH-(L-SH)/2);
+const roof=box(W,.25,L,M(0xffffff),W/2,H-.125,-L/2);const ceil=[];
+// floor
+box(W,.08,L,M(0xeeeff0,{roughness:.12,metalness:.05}),W/2,.04,-L/2,false);
+// fascia band front + right
+const facT=tex(1024,340,(g,w,h)=>{g.fillStyle='#5f6366';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=3;for(let x=0;x<w;x+=w/8){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();
+ const bx=w*.2,by=h*.28,bs=h*.44;g.fillStyle='#ffffff';g.beginPath();g.roundRect?g.roundRect(bx,by,bs,bs,26):g.rect(bx,by,bs,bs);g.fill();g.strokeStyle='#F26B1D';g.lineWidth=16;g.beginPath();g.arc(bx+bs/2,by+bs/2,bs*.28,.25*Math.PI,1.95*Math.PI);g.stroke();g.fillStyle='#F26B1D';g.fillRect(bx+bs*.5,by+bs*.46,bs*.3,14);
+ g.fillStyle='#fff';g.font='800 112px "Plus Jakarta Sans",sans-serif';g.textBaseline='alphabetic';g.fillText('GODA',bx+bs+30,by+bs*.72);g.font='500 34px "Plus Jakarta Sans",sans-serif';g.fillText('SAFER SMART EV',bx+bs+34,by+bs*.72+44)});
+const sideT=tex(2048,220,(g,w,h)=>{g.fillStyle='#5f6366';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=3;for(let x=0;x<w;x+=w/24){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}g.fillStyle='#fff';g.font='600 64px "Plus Jakarta Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('GODA  ·  OFFICIAL STORE & SERVICE CENTER',w*.55,h/2)});
+const fh=2.4,fy=H-fh/2;
+const f1=box(W+.3,fh,.3,[grey,grey,grey,grey,M(0xffffff,{map:facT,roughness:.5}),grey],W/2,fy,.15);f1.material=[grey,grey,grey,grey,M(0xffffff,{map:facT,roughness:.5}),grey];
+const f2=box(.3,fh,L+.3,grey,W+.15,fy,-L/2);f2.material=[M(0xffffff,{map:sideT,roughness:.5}),grey,grey,grey,grey,grey];
+box(W+.3,.08,.32,M(0xF26B1D,{emissive:0xF26B1D,emissiveIntensity:.9}),W/2,H-fh-.04,.16,false);box(.32,.08,L+.3,M(0xF26B1D,{emissive:0xF26B1D,emissiveIntensity:.9}),W+.16,H-fh-.04,-L/2,false);
+// glass front and right showroom side with mullions (folding doors)
+const gH=H-fh;box(W,gH,.05,glass,W/2,gH/2,0,false);const sideA=[box(.05,gH,SH,glass,W,gH/2,-SH/2,false)],sideB=[box(.05,gH,6,glass,W,gH/2,-3,false)];
+const gateT=tex(1024,256,(g,w,h)=>{g.fillStyle='#F26B1D';g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.18)';for(let x=0;x<w;x+=8)g.fillRect(x,0,2,h);g.fillStyle='#fff';g.font='800 90px "Plus Jakarta Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('GODA · SAFER SMART EV',w/2,h/2)});
+sideB.push(box(.1,gH,SH-6,[M(0xffffff,{map:gateT,roughness:.5}),M(0xf4f4f2),M(0xF26B1D),M(0xF26B1D),M(0xF26B1D),M(0xF26B1D)],W,gH/2,-6-(SH-6)/2));
+const mul=M(0x1d1f22,{metalness:.5,roughness:.4});for(let x=0;x<=W+.01;x+=W/6)box(.06,gH,.08,mul,x,gH/2,0,false);for(let z=0;z>=-SH-.01;z-=SH/18){const m=box(.08,gH,.06,mul,W,gH/2,z,false);if(z<-6.1)sideA.push(m)}
+// rear room partition + WC
+box(W,H-.25,.15,wall,W/2,(H-.25)/2,-SH);box(1.6,2.6,.1,M(0xcfd3d8),.8,1.3,-L+1.6);box(.1,2.6,1.6,M(0xcfd3d8),1.6,1.3,-L+.8);label('Ruang belakang 7,2 × 7,2 m · mekanik + gudang + WC',W/2,3.2,-SH-3.6,1.1);label('Showroom 7,2 × 22,2 m',W/2,3.2,-11,1.1);
+// interior: ceiling lights
+ceil.push(box(W-.3,.05,SH-.3,M(0xfafafa),W/2,H-.2,-SH/2,false));
+const pl=new THREE.PointLight(0xfff4e8,.8,26);pl.position.set(W/2,H-1,-8);S.add(pl);const pl2=new THREE.PointLight(0xfff4e8,.6,20);pl2.position.set(W/2,H-1,-17);S.add(pl2);
+// scooters
+// ===== interior v2: mengikuti render tim Design =====
+const FNT='"Plus Jakarta Sans","Schibsted Grotesk",sans-serif';
+const white=M(0xffffff,{roughness:.3}),dark=M(0x1b1d20,{roughness:.45,metalness:.2}),grey2=M(0x8a8d91,{roughness:.55}),greyD=M(0x55585c,{roughness:.5}),beige=M(0xdcd0bf,{roughness:.95}),tyre=M(0x111111,{roughness:.8});
+const txt=(g,w,h,lines,fs,col,wt,style)=>{g.fillStyle=col;g.font=`${style||''} ${wt||700} ${fs}px ${FNT}`;g.textAlign='center';g.textBaseline='middle';lines.forEach((t,i)=>g.fillText(t,w/2,h/2+(i-(lines.length-1)/2)*fs*1.25))};
+const glow=(w,h,lines,fs,bg,style)=>M(0xffffff,{map:tex(w,h,(g,a,b)=>{g.fillStyle=bg;g.fillRect(0,0,a,b);txt(g,a,b,lines,fs,'#fff',700,style)}),emissive:0xffffff,emissiveMap:tex(w,h,(g,a,b)=>{g.fillStyle='#000';g.fillRect(0,0,a,b);txt(g,a,b,lines,fs,'#fff',700,style)}),emissiveIntensity:.8,roughness:.5});
+const flat=(w,h,draw)=>M(0xffffff,{map:tex(w,h,draw),roughness:.6});
+const peg=flat(512,512,(g,a,b)=>{g.fillStyle='#E8892B';g.fillRect(0,0,a,b);g.fillStyle='rgba(60,30,0,.35)';for(let x=16;x<a;x+=32)for(let y=16;y<b;y+=32){g.beginPath();g.arc(x,y,5,0,7);g.fill()}});
+const face=(m,x,y,z,w,h,ax='x')=>{const o=box(ax==='x'?.03:w,h,ax==='x'?w:.03,m,x,y,z,false);return o};
+// motor model GODA (apron depan, lampu bulat, jok cokelat)
+const bodyM={};const bm=c=>bodyM[c]||(bodyM[c]=M(c,{roughness:.28,metalness:.15}));
+function scooter(c,x,z,ry=0,s=1){const g=new THREE.Group();const add=(geo,mat,p,r,sc)=>{const m=new THREE.Mesh(geo,mat);m.position.set(...p);if(r)m.rotation.set(...r);if(sc)m.scale.set(...sc);m.castShadow=true;g.add(m);return m};
+ [-.56,.56].forEach(px=>{add(new THREE.TorusGeometry(.2,.075,10,24),tyre,[px,.28,0]);add(new THREE.CylinderGeometry(.12,.12,.1,16),M(0x9aa0a6,{metalness:.6,roughness:.3}),[px,.28,0],[Math.PI/2,0,0])});
+ add(new THREE.BoxGeometry(.72,.07,.34),bm(c),[0,.4,0]);
+ add(new THREE.SphereGeometry(1,22,14),bm(c),[-.36,.62,0],null,[.5,.27,.24]);
+ add(new THREE.BoxGeometry(.13,.78,.44),bm(c),[.42,.74,0],[0,0,-.28]);
+ add(new THREE.SphereGeometry(1,16,10),bm(c),[.56,.42,0],null,[.24,.1,.16]);
+ add(new THREE.SphereGeometry(1,18,10),M(0x6b4a33,{roughness:.8}),[-.3,.9,0],null,[.42,.08,.18]);
+ add(new THREE.BoxGeometry(.12,.14,.6),bm(c),[.53,1.14,0]);
+ add(new THREE.CylinderGeometry(.09,.09,.05,18),M(0xffffff,{emissive:0xffffff,emissiveIntensity:.5}),[.6,1.14,0],[0,0,Math.PI/2]);
+ [-.25,.25].forEach(pz=>add(new THREE.CylinderGeometry(.04,.04,.04,10),dark,[.5,1.32,pz],[Math.PI/2,0,0]));
+ g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(s);S.add(g);return g}
+const cols=[0x8fb6d8,0xffffff,0x8fb6d8,0xf2f2f2,0x1d1f22,0x8fb6d8];
+// mat display abu dengan strip oranye miring (seperti render)
+const matT=tex(512,256,(g,a,b)=>{g.fillStyle='#4b4e52';g.fillRect(0,0,a,b);g.fillStyle='#E8892B';for(const x0 of [14,a-70]){g.save();g.translate(x0,0);for(let k=0;k<3;k++){g.beginPath();g.moveTo(k*18,0);g.lineTo(k*18+10,0);g.lineTo(k*18+50,b);g.lineTo(k*18+40,b);g.fill()}g.restore()}g.fillStyle='rgba(255,255,255,.55)';g.font=`700 22px ${FNT}`;g.fillText('GODA',a/2-30,b-16)});
+const matM=M(0xffffff,{map:matT,roughness:.7});
+const mat=(x,z,ry)=>{const m=box(1.9,.03,.95,matM,x,.016,z,false);m.rotation.y=ry;return m};
+// hero stage (Opsi A)
+const heroBase=box(2.6,.2,2.6,white,W/2,.1,-2.6);const ring=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.22,48),M(0xF26B1D,{roughness:.4}));ring.position.set(W/2,.11,-2.6);S.add(ring);const hero=scooter(0x8fb6d8,W/2,-2.6,.6,1.15);hero.position.y=.22;
+// 2 baris display di sepanjang kaca kanan, miring ±30°
+const pods=[];for(let i=0;i<7;i++){const za=-5.2-i*1.75,zb=-6-i*1.75,g=[mat(W-1.35,za,-.5),scooter(cols[i%6],W-1.35,za,-.5),mat(W-3.35,zb,-.5),scooter(cols[(i+3)%6],W-3.35,zb,-.5)];if(i>=5)pods.push(...g)}
+const n0=S.children.length;
+// pegboard sparepart (kiri depan) dengan bingkai hitam
+box(.1,2.2,2.7,dark,.12,2.3,-2.8);face(peg,.18,2.3,-2.8,2.5,2);
+[[2.8,-2.2],[2.8,-3.3],[1.85,-2.75]].forEach(([y,z])=>{const w=new THREE.Mesh(new THREE.TorusGeometry(.26,.09,12,28),tyre);w.rotation.y=Math.PI/2;w.position.set(.28,y,z);S.add(w);const h=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.08,18),M(0x9aa0a6,{metalness:.6}));h.rotation.z=Math.PI/2;h.position.set(.28,y,z);S.add(h)});
+[[1.9,-2.1],[1.9,-3.4]].forEach(([y,z])=>{const p=new THREE.Mesh(new THREE.SphereGeometry(.2,16,10,0,Math.PI),bm(0x8fb6d8));p.rotation.y=Math.PI/2;p.position.set(.2,y,z);S.add(p)});
+const booth=box(.1,2.4,1.4,white,.2,1.2,-4.9);
+// wallrack aksesoris (render 5): rangka abu gelap, pegboard oranye kiri-kanan, kubik putih menyala + TV, kabinet abu
+box(.14,2.5,5.6,greyD,.12,2.15,-8.6);
+box(.55,.85,5.6,flat(512,128,(g,a,b)=>{g.fillStyle='#8a8d91';g.fillRect(0,0,a,b);g.strokeStyle='#6a6d71';g.lineWidth=3;for(let x=0;x<=a;x+=a/7){g.beginPath();g.moveTo(x,6);g.lineTo(x,b-6);g.stroke()}}),.32,.43,-8.6);
+box(.57,.05,5.6,M(0x6a6d71),.32,.88,-8.6,false);
+[-6.6,-10.6].forEach(z=>face(peg,.2,2.25,z,1.6,1.9));
+box(.3,1.9,2.2,white,.28,2.25,-8.6);
+[1.65,2.25,2.85].forEach(y=>box(.32,.04,2.2,M(0xffffff,{emissive:0xfff3e0,emissiveIntensity:.35}),.32,y,-8.6,false));
+box(.04,1.9,.04,white,.42,2.25,-8.05,false);box(.04,1.9,.04,white,.42,2.25,-9.15,false);
+box(.04,.55,1,M(0x2a6fd6,{emissive:0x5aa0ff,emissiveIntensity:.7}),.44,2.95,-8.6,false);
+[[1.95,-8.3,dark],[1.95,-8.9,white]].forEach(([y,z,m])=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),m);h.position.set(.32,y,z);S.add(h)});
+[-8.35,-8.6,-8.85].forEach((z,i)=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.22,12),M([0xe9b7c7,0x1d1f22,0x1d1f22][i]));t.position.set(.32,1.4,z);S.add(t)});
+box(.1,.8,.62,dark,.26,2.4,-10.6);[1.6,1.85].forEach(y=>box(.06,.18,.5,dark,.24,y,-10.6,false));
+box(.12,.4,.38,dark,.26,2.55,-6.6);box(.12,.4,.38,dark,.26,1.9,-6.6);box(.05,.9,.05,M(0xE8B03A),.24,2.3,-7.1,false);
+// lounge (render 6): 4 kursi krem, papan No 1, logo GODA backlit
+function chair(x,z,ry){const g=new THREE.Group();const add=(geo,p,sc)=>{const m=new THREE.Mesh(geo,beige);m.position.set(...p);if(sc)m.scale.set(...sc);m.castShadow=true;g.add(m)};
+ add(new THREE.SphereGeometry(1,18,12),[0,.32,0],[.4,.16,.4]);add(new THREE.SphereGeometry(1,18,12),[0,.62,-.3],[.4,.32,.12]);add(new THREE.SphereGeometry(1,14,10),[-.36,.48,0],[.08,.18,.36]);add(new THREE.SphereGeometry(1,14,10),[.36,.48,0],[.08,.18,.36]);
+ [[-.3,.3],[.3,.3],[-.3,-.3],[.3,-.3]].forEach(([a,b])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.2,6),dark);l.position.set(a,.1,b);g.add(l)});
+ g.position.set(x,0,z);g.rotation.y=ry;S.add(g)}
+chair(1.15,-12.8,Math.PI);chair(2.55,-12.8,Math.PI);chair(1.15,-15.2,0);chair(2.55,-15.2,0);
+const tb=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.04,32),M(0x9ea2a6,{roughness:.3}));tb.position.set(1.85,.45,-14);S.add(tb);const tl=new THREE.Mesh(new THREE.CylinderGeometry(.05,.12,.44,12),dark);tl.position.set(1.85,.22,-14);S.add(tl);
+face(flat(512,640,(g,a,b)=>{g.fillStyle='#fff';g.fillRect(0,0,a,b);g.fillStyle='#16181b';g.font=`italic 900 74px ${FNT}`;g.textAlign='left';['NO 1 IN','INDONESIA','LEADING IN','THE WORLD'].forEach((t,i)=>{g.fillStyle=i<2?'#16181b':'#E8892B';g.fillText(t,40,170+i*90)});g.fillStyle='#E8892B';g.fillRect(40,520,140,10)}),.16,2.3,-12.4,1.7,1.4);
+face(M(0xffffff,{map:tex(640,200,(g,a,b)=>{g.fillStyle='#f4f4f2';g.fillRect(0,0,a,b);g.fillStyle='#F2A51D';g.beginPath();g.arc(100,100,70,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(100,100,40,.3,5.9);g.lineWidth=18;g.strokeStyle='#fff';g.stroke();g.fillStyle='#F2A51D';g.font=`800 120px ${FNT}`;g.textBaseline='middle';g.fillText('GODA',200,108)}),emissive:0xffa040,emissiveIntensity:.25}),.16,2.9,-15,2.2,.7);
+// service area (render 4) di dinding pembatas showroom
+const rackT=flat(256,512,(g,a,b)=>{g.fillStyle='#141517';g.fillRect(0,0,a,b);g.fillStyle='#f4f4f2';g.fillRect(0,0,a,64);g.fillStyle='#141517';g.font=`700 30px ${FNT}`;g.textAlign='center';g.textBaseline='middle';g.fillText('SERVICE AREA',a/2,32);g.strokeStyle='#3c3f43';g.lineWidth=3;for(let x=20;x<a;x+=26){g.beginPath();g.moveTo(x,80);g.lineTo(x,b-20);g.stroke()}for(let y=80;y<b;y+=26){g.beginPath();g.moveTo(10,y);g.lineTo(a-10,y);g.stroke()}});
+[1.0,2.7].forEach(x=>{const r=box(1,2.2,.2,dark,x,1.15,-SH+.2);r.material=[dark,dark,dark,dark,M(0xffffff,{map:rackT.map||rackT.map}),dark];r.material[4]=rackT;mat(x,-SH+1.5,Math.PI/2);scooter(0xffffff,x,-SH+1.5,Math.PI/2,.95)});
+const st=new THREE.Mesh(new THREE.CylinderGeometry(.22,.2,.42,20),M(0xb3261e,{roughness:.6}));st.position.set(1.85,.21,-SH+.55);S.add(st);
+face(flat(400,520,(g,a,b)=>{g.fillStyle='#fff';g.fillRect(0,0,a,b);g.fillStyle='#F2A51D';g.fillRect(0,b-36,a,36);g.fillStyle='#16181b';g.font=`900 190px ${FNT}`;g.fillText('10',30,230);g.font=`800 44px ${FNT}`;g.fillText('ALASAN',30,320);g.fillText('PILIH GODA',30,372)}),.16,2.3,-19.2,1,1.3);
+// kasir lengkung (render kasir): plinth putih, band abu, top putih, LED, tulisan backlit
+const rr=(w,d,r)=>{const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+const ex=(w,d,r,h,m,x,y,z)=>{const g=new THREE.ExtrudeGeometry(rr(w,d,r),{depth:h,bevelEnabled:false,curveSegments:16});const o=new THREE.Mesh(g,m);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;S.add(o);return o};
+const KX=5.1,KZ=-20.3,led=M(0xffffff,{emissive:0xffffff,emissiveIntensity:1.2});
+ex(3,.8,.38,.16,white,KX,0,KZ);ex(3.02,.82,.39,.025,led,KX,.16,KZ);ex(2.92,.72,.34,.55,M(0x707478,{roughness:.4}),KX,.18,KZ);ex(3.02,.82,.39,.025,led,KX,.72,KZ);ex(3.14,.92,.44,.07,white,KX,.74,KZ);ex(1.1,.36,.16,.3,white,KX+.85,.81,KZ-.22);
+box(2.3,.22,.01,glow(1024,96,['SAFER SMART EV'],60,'#707478'),KX,.46,KZ+.365,false);
+box(3.2,.7,.02,glow(1024,220,['SMART GO SYSTEM','SMART DRIVING SYSTEM'],66,'#f4f4f2','italic'),KX,3.1,-SH+.1,false);
+box(.36,1.1,.36,dark,6.75,.55,-21.5);
+// plafon: lampu LED garis panjang + 2 rel track spot hitam
+[1.6,3.6,5.6].forEach((x,i)=>{const l=box(.07,.03,20.5,M(0xffffff,{emissive:0xffffff,emissiveIntensity:1.3}),x,H-.28,-11.1,false);l.rotation.y=(i-1)*.05;ceil.push(l)});
+[2.6,4.6].forEach(x=>{ceil.push(box(.05,.05,20,dark,x,H-.3,-11,false));for(let z=-2;z>-21;z-=2.6){ceil.push(box(.09,.22,.09,dark,x,H-.44,z,false));ceil.push(box(.07,.07,.12,dark,x,H-.6,z+.05,false))}});
+S.children.slice(n0).forEach(o=>{if(o.position.x<.6)o.position.x+=.25});
+
+// pylon at parking corner (front-right)
+const pyT=tex(256,768,(g,w,h)=>{g.fillStyle='#5f6366';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(w*.3,40,w*.4,w*.4,16):g.rect(w*.3,40,w*.4,w*.4);g.fill();g.strokeStyle='#F26B1D';g.lineWidth=10;g.beginPath();g.arc(w*.5,40+w*.2,w*.11,.25*Math.PI,1.95*Math.PI);g.stroke();g.fillStyle='#fff';g.font='800 64px "Plus Jakarta Sans",sans-serif';g.textAlign='center';g.fillText('GODA',w/2,230);g.font='500 20px "Plus Jakarta Sans",sans-serif';g.fillText('SAFER SMART EV',w/2,262);g.fillStyle='#fff';g.fillRect(20,320,w-40,3);g.font='600 22px "Plus Jakarta Sans",sans-serif';g.fillText('OFFICIAL STORE',w/2,370);g.fillText('& SERVICE CENTER',w/2,402)});
+const py=box(1.6,4.6,.35,M(0x5f6366),W+.2,4.3,6.4);py.material=[M(0x5f6366),M(0x5f6366),M(0x5f6366),M(0x5f6366),M(0xffffff,{map:pyT}),M(0xffffff,{map:pyT})];py.rotation.y=Math.PI/4;box(.18,2.1,.18,M(0x222222),W+.2,1.05,6.4);
+// people for scale
+const person=(x,z)=>{box(.4,1.1,.25,M(0x3b4a6b),x,1.05,z);const h=new THREE.Mesh(new THREE.SphereGeometry(.15,12,8),M(0xc79a7a));h.position.set(x,1.78,z);S.add(h);box(.35,.5,.22,M(0x22252a),x,.25,z)};person(2,3.5);person(W+1.4,-6);
+// views
+const V={corner:[[19,10,15],[3,2.2,-8]],front:[[W/2,3.2,24],[W/2,3,-4]],side:[[30,6,-12],[W,3,-12]],plan:[[W/2+2,78,.01],[W/2+2,0,0]],inside:[[3.4,1.9,-.8],[2.6,1.3,-19]]};
+let anim=null;const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+function go(k,inst){const[p,t]=V[k];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));
+ S.traverse(o=>{if(o.isSprite)o.visible=k!=='inside'});roof.visible=k!=='plan';ceil.forEach(m=>m.visible=k!=='plan');
+ if(inst||matchMedia('(prefers-reduced-motion:reduce)').matches){C.position.set(...p);ctl.target.set(...t);ctl.update();return}
+ anim={t0:performance.now(),p0:C.position.clone(),q0:ctl.target.clone(),p1:new THREE.Vector3(...p),q1:new THREE.Vector3(...t)}}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function opt(o){const a=o==='A';sideA.forEach(m=>m.visible=a);sideB.forEach(m=>m.visible=!a);heroBase.visible=ring.visible=booth.visible=a;hero.position.y=a?.22:0;pods.forEach(m=>m.visible=a);document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o));document.getElementById('optNote').textContent=a?'Kaca penuh depan + seluruh sisi kanan, hero stage putar, 16 podium display, photobooth.':'Opsi B (rekomendasi): kaca depan + 6 m pertama sisi kanan, sisanya folding gate oranye dengan branding; 12 podium display, tanpa hero stage dan photobooth.'}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>opt(b.dataset.o));opt('A');
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w/h<1?64:w/h<1.4?50:40;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);size();go('corner',true);
+function loop(now){if(anim){const k=Math.min(1,(now-anim.t0)/1200),e=ease(k);C.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.q0,anim.q1,e);if(k>=1)anim=null}
+ ring.rotation.y+=.004;hero.rotation.y+=.004;ctl.update();R.render(S,C);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
