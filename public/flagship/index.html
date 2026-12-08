@@ -38,8 +38,9 @@ html{scroll-padding-top:72px}
 .hero h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff40;margin-top:26px;border-radius:14px;overflow:hidden}
 .kpi{background:#e35f14;padding:14px 16px}.kpi span{display:block;font-size:13px;color:#ffe4d3}.kpi b{font-size:clamp(22px,2.6vw,30px);font-weight:800;white-space:nowrap}
-.art{aspect-ratio:16/11;width:100%}.art svg{width:100%;height:100%;display:block}
+.art{margin:0;width:100%}.art img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 18px 40px #7a2e0040}.art figcaption{font-size:13px;color:#fff3ea;margin-top:8px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(max-width:480px){.kpi b{font-size:19px}}
 </style>
 <header class="band top">
  <div class="wrap">
@@ -55,44 +56,7 @@ html{scroll-padding-top:72px}
      <div class="kpi"><span>Grand opening</span><b>Sab, 6 Feb 2027</b></div>
     </div>
    </div>
-   <div class="art" aria-label="Ilustrasi flagship di pojok perempatan">
-    <svg viewBox="0 0 640 440" role="img">
-     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#f26b1d"/></linearGradient>
-      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3ee"/><stop offset="1" stop-color="#8fb0c2"/></linearGradient>
-      <linearGradient id="glassS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9c4d3"/><stop offset="1" stop-color="#6f8fa1"/></linearGradient>
-      <g id="bike"><circle cx="0" cy="0" r="9" fill="#2a2d31"/><circle cx="34" cy="0" r="9" fill="#2a2d31"/><path d="M4 -6 L14 -20 L30 -20 L34 -6 Z" fill="#f26b1d"/><rect x="10" y="-26" width="14" height="6" rx="3" fill="#2a2d31"/></g>
-     </defs>
-     <rect width="640" height="440" rx="18" fill="url(#sky)"/>
-     <circle cx="540" cy="92" r="46" fill="#ffd2b3" opacity=".55"/>
-     <!-- road -->
-     <path d="M0 360 L640 300 L640 440 L0 440 Z" fill="#4a4e52"/>
-     <path d="M40 410 L120 402 M190 396 L270 388 M340 382 L420 374 M490 368 L570 360" stroke="#f4f5f6" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-     <!-- shadow -->
-     <path d="M88 352 L470 316 L600 330 L230 372 Z" fill="#000" opacity=".18"/>
-     <!-- side wall (long side, big road) -->
-     <path d="M210 150 L560 118 L560 318 L210 352 Z" fill="#e9eaeb"/>
-     <path d="M210 150 L560 118 L560 156 L210 190 Z" fill="#f26b1d"/>
-     <path d="M210 190 L560 156 L560 162 L210 196 Z" fill="#ffb27f"/>
-     <path d="M222 202 L330 192 L330 340 L222 350 Z" fill="url(#glassS)"/>
-     <g fill="#777B7E"><path d="M340 191 L550 171 L550 314 L340 336 Z"/></g>
-     <g stroke="#6a6e71" stroke-width="2" opacity=".6"><path d="M340 206 L550 186 M340 222 L550 202 M340 238 L550 218 M340 254 L550 234 M340 270 L550 250 M340 286 L550 266 M340 302 L550 282 M340 318 L550 298"/></g>
-     <text x="270" y="181" fill="#fff" font-size="17" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-5.2 270 181)">OFFICIAL STORE &amp; SERVICE CENTER</text>
-     <!-- front -->
-     <path d="M90 168 L210 150 L210 352 L90 362 Z" fill="#f4f5f6"/>
-     <path d="M90 168 L210 150 L210 190 L90 206 Z" fill="#e35f14"/>
-     <path d="M90 206 L210 190 L210 196 L90 212 Z" fill="#ffb27f"/>
-     <text x="118" y="196" fill="#fff" font-size="26" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-8 118 196)">GODA</text>
-     <path d="M100 216 L200 202 L200 346 L100 354 Z" fill="url(#glass)"/>
-     <path d="M100 216 L130 212 L114 354 L100 354 Z" fill="#fff" opacity=".35"/>
-     <use href="#bike" x="118" y="336"/><use href="#bike" x="158" y="332"/><use href="#bike" x="236" y="330"/><use href="#bike" x="276" y="326"/>
-     <!-- pylon -->
-     <rect x="40" y="120" width="26" height="236" fill="#2a2d31"/>
-     <rect x="30" y="112" width="46" height="96" rx="4" fill="#f26b1d"/>
-     <text x="53" y="168" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90 53 160)">GODA EV</text>
-     <path d="M90 168 L210 150 L560 118" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
-    </svg>
-   </div>
+   <figure class="art"><img src="hero-exterior.webp" width="1564" height="878" alt="Render eksterior GODA Flagship Store: fasad abu dengan logo GODA, kaca penuh dan pylon di parkir depan" fetchpriority="high"><figcaption>Konsep eksterior flagship · render AI untuk gambaran</figcaption></figure>
   </div>
  </div>
 </header>
@@ -130,6 +94,7 @@ html{scroll-padding-top:72px}
  <p class="note">Model konsep untuk arah desain, bukan gambar kerja. Interior di model mengikuti render tim Design di bawah; material dan logo final mengikuti file SketchUp tim Design 3D.</p>
  <h3 style="margin-top:30px">Referensi interior dari tim Design</h3>
  <p class="note" style="margin-top:4px">Pegboard sparepart, service area, wallrack aksesoris dengan TV, lounge krem, dan meja kasir lengkung dengan tulisan backlit SAFER SMART EV.</p>
+ <figure class="ref"><img src="interior-3.webp" width="1570" height="881" alt="Render interior showroom: rak helm dan apparel, hero stage putar, kasir SAFER SMART EV, photobooth" loading="lazy"></figure>
  <figure class="ref"><img src="interior-1.webp" width="1462" height="710" alt="Render interior: showroom, service area, wallrack aksesoris dan lounge" loading="lazy"></figure>
  <figure class="ref"><img src="interior-2.webp" width="1532" height="544" alt="Render meja kasir lengkung backlit SAFER SMART EV" loading="lazy"></figure>
 </div></section>
