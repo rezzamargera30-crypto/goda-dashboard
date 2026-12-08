@@ -372,14 +372,14 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
     <div class="promo" id="sidak-side">
       <b><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#38d6ff"/><path d="m7 12 3 3 7-7" stroke="#0b0b0f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Sidak Desember</b>
       <p>Jawa 1× sebulan, Luar Jawa 1× per 2 bulan. Batas 31 Des.</p>
-      <div class="pbar"><i style="width:36%"></i></div>
-      <div class="row2"><span><b>304</b> / 837 titik</span><span>36%</span></div>
+      <div class="pbar"><i data-lvw="sd"></i></div>
+      <div class="row2"><span><b data-lv="sdDone"></b> / <span data-lv="sdTot"></span> titik</span><span data-lv="sdPct"></span></div>
     </div>
   </aside>
 
   <main class="main" id="overview">
     <div class="top">
-      <h1>Hallo, <b>Capt.</b><span>J.A.R.V.I.S online · SPV Retail GODA · periode 1–8 Desember 2026</span></h1>
+      <h1>Hallo, <b>Capt.</b><span>J.A.R.V.I.S online · SPV Retail GODA · periode 1–<span data-lv="day"></span> Desember 2026</span></h1>
       <a class="chip" href="https://system.goda-resource.cloud/admin/management-dashboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Reports</a>
       <span class="chip clk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><span id="clock">--:--</span></span>
       <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gsearch" type="search" placeholder="Cari store, area, unit…" aria-label="Cari store, area, unit" autocomplete="off"></label>
@@ -413,9 +413,9 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
         <span class="tag">SYSTEM CORE</span>
       </div>
       <div class="stat">
-        <a href="#lightbox"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="40 100" transform="rotate(-90 22 22)"/></svg><span><b id="jlb">134/334</b><small>Lightbox terpasang</small></span><em class="w">40%</em></a>
-        <a href="#sidak-side"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="36 100" transform="rotate(-90 22 22)"/></svg><span><b>304/837</b><small>Titik sidak Desember</small></span><em>36%</em></a>
-        <a href="#saran"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#f5c45133" stroke-width="4"/><path d="M22 12v12M22 30v.5" stroke="#f5c451" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>81</b><small>Deadline alert task</small></span><em class="w">FU</em></a>
+        <a href="#lightbox"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff" stroke-width="4" stroke-linecap="round" pathLength="100" data-lvd="lb" stroke-dasharray="0 100" transform="rotate(-90 22 22)"/></svg><span><b id="jlb"><span data-lv="lbFrac"></span></b><small>Lightbox terpasang</small></span><em class="w"><span data-lv="lbPct"></span></em></a>
+        <a href="#sidak-side"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff" stroke-width="4" stroke-linecap="round" pathLength="100" data-lvd="sd" stroke-dasharray="0 100" transform="rotate(-90 22 22)"/></svg><span><b><span data-lv="sdFrac"></span></b><small>Titik sidak Desember</small></span><em><span data-lv="sdPct"></span></em></a>
+        <a href="#saran"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#f5c45133" stroke-width="4"/><path d="M22 12v12M22 30v.5" stroke="#f5c451" stroke-width="3.4" stroke-linecap="round"/></svg><span><b data-lv="tkAlert"></b><small>Deadline alert task</small></span><em class="w">FU</em></a>
         <a href="#report"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff33" stroke-width="2"/><path d="M22 13v13m0 0-5-5m5 5 5-5M14 31h16" stroke="#38d6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>PNG</b><small>Report harian atasan</small></span><em>READY</em></a>
       </div>
     </section>
@@ -430,7 +430,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
         </div>
         <div class="sub"><span>Store aktif: <b style="color:var(--ink);font-weight:500">392</b></span><span>Komisi invalid: 8</span></div>
         <div class="art">
-          <div class="cap"><b>GODA Insights</b><span>sedang membaca 392 store &amp; 837 titik branding…</span></div>
+          <div class="cap"><b>GODA Insights</b><span>sedang membaca 392 store &amp; <span data-lv="sdTot"></span> titik branding…</span></div>
           <canvas id="holo" role="img" aria-label="Peta hologram Indonesia: sebaran store GODA per wilayah"></canvas>
         </div>
       </article>
@@ -452,14 +452,14 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       <!-- 3 rings -->
       <article class="card">
         <div class="ch"><h2>Sidak Branding</h2><select class="sel" id="ringSel" aria-label="Tampilan sidak"><option value="kat">Kategori</option><option value="wil">Wilayah</option></select></div>
-        <div class="fig art" id="ringFig"><canvas id="ring" role="img" aria-label="Radar hologram sidak branding: 304 dari 837 titik sudah disidak"></canvas></div>
+        <div class="fig art" id="ringFig"><canvas id="ring" role="img" aria-label="Radar hologram sidak branding"></canvas></div>
       </article>
 
       <!-- 4 tracking -->
       <article class="card">
         <div class="ch"><h2>Tracking Task Tim Retail</h2><span class="dots">···</span></div>
         <div class="lab">Task selesai (semua bulan)</div>
-        <div class="mrow" style="align-items:center;margin-top:4px"><div class="big">345 <span style="font-size:.5em;color:var(--mute)">/ 555</span></div><span class="pill r">81 deadline</span></div>
+        <div class="mrow" style="align-items:center;margin-top:4px"><div class="big"><span data-lv="tkDone"></span> <span style="font-size:.5em;color:var(--mute)">/ <span data-lv="tkAll"></span></span></div><span class="pill r"><span data-lv="tkAlert"></span> deadline</span></div>
         <div class="lab" style="margin-top:14px">Status task GOKS</div>
         <div class="seg" id="seg"></div>
         <div class="leg" id="segleg"></div>
@@ -501,10 +501,10 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
           <div class="lab">Capaian pemasangan · tenggat 30 Nov</div>
           <div class="gauge"><svg id="lbGauge"></svg></div>
           <div class="kpis">
-            <div><b>134</b><span class="lab">Sudah pasang</span></div>
-            <div><b style="color:var(--amber)">200</b><span class="lab">Belum pasang</span></div>
-            <div><b style="color:var(--teal)">172</b><span class="lab">Material diterima, belum dipasang</span></div>
-            <div><b>28</b><span class="lab">Masih dalam pengiriman</span></div>
+            <div><b data-lv="lbPasang"></b><span class="lab">Sudah pasang</span></div>
+            <div><b style="color:var(--amber)" data-lv="lbBelum"></b><span class="lab">Belum pasang</span></div>
+            <div><b style="color:var(--teal)" data-lv="lbSiap"></b><span class="lab">Material diterima, belum dipasang</span></div>
+            <div><b data-lv="lbKirim"></b><span class="lab">Masih dalam pengiriman</span></div>
           </div>
           <p class="note" style="max-width:none;margin-top:12px">Total 1.369 kulit lightbox (DX1–DX8) di 329 toko. Pendataan 318/329 toko; belum lengkap: Jatim 5, Sulsel 2, Kalteng 1, Sulteng 1, Sultra 1, Sulut 1.</p>
         </div>
@@ -521,7 +521,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
     </section>
 
     <section class="card" id="saran">
-      <div class="ch"><h2>Saran follow up retail</h2><span class="lab">disusun dari data 7 Des · urut prioritas</span></div>
+      <div class="ch"><h2>Saran follow up retail</h2><span class="lab">disusun dari data <span data-lv="dshort"></span> · urut prioritas</span></div>
       <div class="fus" id="fus"></div>
     </section>
     <section class="band" id="area">
@@ -554,7 +554,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       </div>
     </section>
 
-    <div class="foot"><span>Data 8 Des 2026: lightbox (sheet Data Lightbox), sidak (Goda Branding) &amp; task (GOKS godaworkdesk.com). Komisi, sell out &amp; stok masih snapshot 4 Des.</span><span>GODA Indonesia · Retail Department · internal</span></div>
+    <div class="foot"><span>Data <span data-lv="date"></span>: lightbox (sheet Data Lightbox), sidak (Goda Branding) &amp; task (GOKS godaworkdesk.com). Komisi, sell out &amp; stok masih snapshot 4 Des.</span><span>GODA Indonesia · Retail Department · internal</span></div>
   </main>
 </div>
 
@@ -564,6 +564,35 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => n.toLocaleString('id-ID');
 const rp = n => 'Rp ' + fmt(n);
+
+/* ===== DATA HARIAN lightbox & sidak =====
+   Diperbarui otomatis tiap hari 18:00 WIB oleh goda-tools/update_sore.py (laptop).
+   Semua angka & teks lightbox/sidak di halaman ini dihitung dari LIVE, AM dan SIDAK_AM.
+   Baris LIVE, AM dan SIDAK_AM masing-masing harus tetap SATU baris. */
+const LIVE={date:'2026-12-08',sidak:{done:304,tot:837,kat:[413,347,67,10],wil:[426,411],rapel:58,aksi:8,aktif:138,telat:0,selesai:5,aksiAM:[['SYAIFUDIN NUR AZIZ',4],['NANDA AJI DESTIAWAN',2],['BRAM RATYA SETIADI',2]]},task:{todo:166,jalan:39,review:5,selesai:345,alert:81}};
+const AM=[['DOREZA YUNATA',16,0,16,14],['RADEN ABDUR RAHMAN',16,0,16,14],['JOKO PRIMADI',35,0,35,25],['NANDA AJI DESTIAWAN',25,0,25,17],['YAHYA MARLIADI',9,0,9,6],['AGUSTINUS RICHI',15,0,15,7],['MUFADHAL BARSELI',15,5,10,7],['FAJAR MAULANA SIDIQ',13,0,13,6],['RAMLAN SUKMA GUNADI',7,0,7,3],['MUHAMMAD RIZKI M',8,0,8,3],['PRENDI SAPUTRA',46,19,27,14],['ARIF BUDIMAN',20,0,20,5],['BATARA',17,0,17,4],['ELVAN WIJAYA',24,0,24,4],['SYAIFUDIN NUR AZIZ',14,0,14,2],['EDY KURNIAWAN',9,0,9,1],["M. MA'SUM FARID",21,0,21,2],['BOYSKE BIMA PUTRA',16,3,13,0],['BRAM RATYA SETIADI',2,0,2,0],['LEONARD MARTIN SALOMBA',6,1,5,0]];
+const SIDAK_AM=[['Bram Ratya Setiadi',6,[2, 4, 0, 0],[0, 0, 0, 0]],['Boyske Bima Putra',38,[12, 13, 7, 0],[5, 0, 1, 0]],['Leonard Martin Salomba',18,[4, 9, 0, 1],[2, 2, 0, 0]],['Mufadhal Barseli',33,[10, 10, 3, 0],[3, 5, 2, 0]],['Elvan Wijaya',61,[20, 20, 0, 0],[6, 15, 0, 0]],['Joko Primadi',42,[25, 2, 0, 0],[10, 5, 0, 0]],['Doreza Yunata',39,[5, 10, 3, 1],[9, 6, 5, 0]],['Prendi Saputra',82,[23, 5, 1, 1],[24, 27, 1, 0]],['Muhammad Rizki M',37,[4, 7, 2, 0],[14, 7, 2, 1]],['Arif Budiman',59,[8, 8, 2, 0],[12, 26, 3, 0]],['Batara',38,[3, 2, 1, 2],[12, 17, 1, 0]],['Nanda Aji Destiawan',48,[8, 9, 1, 0],[16, 10, 4, 0]],['Ramlan Sukma Gunadi',43,[2, 4, 5, 0],[6, 20, 6, 0]],['Agustinus Richi',36,[6, 1, 0, 1],[9, 14, 4, 1]],['Raden Abdur Rahman',25,[2, 0, 0, 0],[14, 3, 6, 0]],['Yahya Marliadi',22,[1, 0, 0, 0],[14, 7, 0, 0]],['Syaifudin Nur Aziz',67,[5, 1, 0, 0],[24, 32, 3, 2]],['Fajar Maulana Sidiq',44,[5, 0, 0, 1],[10, 27, 1, 0]],['Edy Kurniawan',42,[0, 0, 0, 0],[12, 27, 2, 1]],["M. Ma'sum Farid",39,[0, 1, 0, 0],[22, 12, 4, 0]]];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const LD=(()=>{const [y,m,d]=LIVE.date.split('-').map(Number);return {y,m,d,short:d+' '+BLN[m-1].slice(0,3)+' '+y};})();
+const short=n=>{const w=n.toLowerCase().split(' ').map(x=>x.replace(/^\S/,c=>c.toUpperCase()));return w[0].endsWith('.')?w[0]+' '+w[1]:w[0];};
+const listN=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' & '+a[a.length-1];
+const pc1=v=>(v*100).toFixed(1).replace('.',',')+'%';
+const LB=(()=>{const S=i=>AM.reduce((t,r)=>t+r[i],0);const tot=S(1),kirim=S(2),terima=S(3),pasang=S(4);
+  const zero=AM.filter(r=>!r[4]),pr=r=>r[4]/r[1],best=Math.max(...AM.map(pr)),top=AM.filter(r=>pr(r)===best);
+  const back=[...AM].sort((a,b)=>(b[1]-b[4])-(a[1]-a[4])).slice(0,6),transit=AM.filter(r=>r[2]).sort((a,b)=>b[2]-a[2]);
+  return {tot,kirim,terima,pasang,belum:tot-pasang,siap:Math.max(terima-pasang,0),p:tot?pasang/tot:0,zero,zeroToko:zero.reduce((t,r)=>t+r[1],0),top,best,back,transit};})();
+const SD=(()=>{const L=LIVE.sidak,t0=new Date(LD.y,LD.m-1,LD.d),left=Math.max(1,Math.round((new Date(2026,11,31)-t0)/864e5)),sisa=L.tot-L.done;
+  const amDone=SIDAK_AM.reduce((t,r)=>t+r[2].reduce((x,y)=>x+y,0),0),amTot=SIDAK_AM.reduce((t,r)=>t+r[1],0),z=SIDAK_AM.filter(r=>!r[2].reduce((x,y)=>x+y,0));
+  return {...L,p:L.done/L.tot,pct:Math.round(L.done/L.tot*100),sisa,left,perDay:Math.ceil(sisa/left),perWeek:Math.round(sisa/left*7),amDone,amTot,amPct:Math.round(amDone/amTot*100),zero:z,
+    aksiTxt:listN(L.aksiAM.map(([n,k])=>short(n)+' '+k))};})();
+window.GODA_LIVE={belum:LB.belum,alert:LIVE.task.alert};
+
+/* fill the data-driven spots in the static markup */
+{const T=LIVE.task,V={day:LD.d,date:LD.short,dshort:LD.d+' Des',sdDone:SD.done,sdTot:fmt(SD.tot),sdPct:SD.pct+'%',sdFrac:SD.done+'/'+SD.tot,lbFrac:LB.pasang+'/'+LB.tot,lbPct:Math.round(LB.p*100)+'%',
+  lbPasang:LB.pasang,lbBelum:LB.belum,lbSiap:LB.siap,lbKirim:LB.kirim,tkAlert:T.alert,tkDone:T.selesai,tkAll:T.todo+T.jalan+T.review+T.selesai};
+ document.querySelectorAll('[data-lv]').forEach(e=>e.textContent=V[e.dataset.lv]);
+ document.querySelectorAll('[data-lvd]').forEach(e=>e.setAttribute('stroke-dasharray',Math.round((e.dataset.lvd==='lb'?LB.p:SD.p)*100)+' 100'));
+ document.querySelectorAll('[data-lvw]').forEach(e=>e.style.width=SD.pct+'%');}
 
 /* clock */
 const days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
@@ -579,8 +608,8 @@ const TEAM=[['IF','Ifan','#38d6ff'],['HI','Hafid','#9d8cff'],['MH','Mufid','#9fe
 document.getElementById('team').innerHTML=TEAM.map(t=>`<span style="background:${t[2]}" title="${esc(t[1])}">${esc(t[0])}</span>`).join('');
 
 /* rings */
-const RING={kat:{title:'837 titik',items:[['Goda Store',413,'#3df07a'],['Papan Nama',347,'#9d8cff'],['Goda Area',67,'#38d6ff'],['Service Center',10,'#f5c451']]},
-            wil:{title:'837 titik',items:[['Jawa · s.d. 31 Des',426,'#3df07a'],['Luar Jawa · s.d. 31 Des',411,'#9d8cff']]}};
+const RING={kat:{title:fmt(LIVE.sidak.tot)+' titik',items:[['Goda Store',LIVE.sidak.kat[0],'#3df07a'],['Papan Nama',LIVE.sidak.kat[1],'#9d8cff'],['Goda Area',LIVE.sidak.kat[2],'#38d6ff'],['Service Center',LIVE.sidak.kat[3],'#f5c451']]},
+            wil:{title:fmt(LIVE.sidak.tot)+' titik',items:[['Jawa · s.d. 31 Des',LIVE.sidak.wil[0],'#3df07a'],['Luar Jawa · s.d. 31 Des',LIVE.sidak.wil[1],'#9d8cff']]}};
 /* hologram canvas helper: sizing, dpr, ~30 fps, paused off-screen; one still frame for reduced motion */
 const holoCanvas=(cv,frame)=>{const g=cv.getContext('2d');let W=0,H=0,run=false,last=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;if(!W||!H)return false;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);return true;};
@@ -596,7 +625,7 @@ const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n
 const fmtID=n=>n.toLocaleString('id-ID');
 
 /* ---- Sidak radar: one dot per titik, the lit sector is the share already inspected ---- */
-const SIDAK_TOT=837,SIDAK_DONE=304;
+const SIDAK_TOT=LIVE.sidak.tot,SIDAK_DONE=LIVE.sidak.done;
 const sidakLeft=(()=>{const t=new Date();t.setHours(0,0,0,0);return Math.max(1,Math.round((new Date(2026,11,31)-t)/864e5));})();
 const ringSel=document.getElementById('ringSel');
 const radarDots={};
@@ -669,7 +698,7 @@ holoCanvas(document.getElementById('soHolo'),(g,W,H,t)=>{
 
 
 /* segmented tracking */
-const SEG=[['To do',166,'#3df07a'],['Sedang berjalan',39,'#9d8cff'],['Review',5,'#f5c451'],['Selesai',345,'#38d6ff'],['Deadline alert',81,'#f1f2f4']];
+const SEG=[['To do',LIVE.task.todo,'#3df07a'],['Sedang berjalan',LIVE.task.jalan,'#9d8cff'],['Review',LIVE.task.review,'#f5c451'],['Selesai',LIVE.task.selesai,'#38d6ff'],['Deadline alert',LIVE.task.alert,'#f1f2f4']];
 const segT=SEG.reduce((a,b)=>a+b[1],0);
 document.getElementById('seg').innerHTML=SEG.map(s=>`<i style="flex:${s[1]};background:${s[2]};box-shadow:0 0 12px ${s[2]}55"></i>`).join('');
 document.getElementById('segleg').innerHTML=SEG.map(s=>`<span><i style="background:${s[2]}"></i>${esc(s[0])} (${s[1]})</span>`).join('');
@@ -791,11 +820,11 @@ document.getElementById('cal').innerHTML=CAL.map(c=>`<div><span class="d">${esc(
 
 /* insights assistant (answers from the snapshot) */
 const ANS={
- prioritas:['Apa yang harus aku prioritaskan minggu ini?',`Fokus minggu ini:<ul><li><b>Lightbox lewat tenggat</b>: 134/334 terpasang, 172 toko materialnya sudah diterima.</li><li><b>8 hasil sidak</b> menunggu persetujuan: 6 rapel November (Syaifudin 4, Nanda 2) dan 2 Goda Area (AM Bram).</li><li><b>533 titik</b> belum disidak, butuh ±24 titik per hari sampai 31 Des.</li><li><b>16 reimburse renovasi</b> tim Ifan jatuh tempo hari ini.</li><li>Susun <b>blok KPI SPV</b> dan samakan target service center (20 vs 50).</li></ul>`],
- sidak:['Bagaimana progres sidak Desember?',`Sidak <b>304 dari 837 titik (36%)</b>, termasuk 58 tunggakan November yang dirapel ke Desember. Jawa 426 titik (1–31 Des), Luar Jawa 411 titik (1 Nov–31 Des). Rekap per AM (toko renovasi dikeluarkan): 283/819 kunjungan (35%). Tugas sidak: 8 perlu aksi, 138 aktif, 0 telat, 5 selesai.`],
+ prioritas:['Apa yang harus aku prioritaskan minggu ini?',`Fokus minggu ini:<ul><li><b>Lightbox lewat tenggat</b>: ${LB.pasang}/${LB.tot} terpasang, ${LB.siap} toko materialnya sudah diterima.</li><li><b>${SD.aksi} hasil sidak</b> menunggu persetujuan: ${SD.aksiTxt}.</li><li><b>${SD.sisa} titik</b> belum disidak, butuh ±${SD.perDay} titik per hari sampai 31 Des.</li><li><b>16 reimburse renovasi</b> tim Ifan jatuh tempo hari ini.</li><li>Susun <b>blok KPI SPV</b> dan samakan target service center (20 vs 50).</li></ul>`],
+ sidak:['Bagaimana progres sidak Desember?',`Sidak <b>${SD.done} dari ${SD.tot} titik (${SD.pct}%)</b>, termasuk ${SD.rapel} tunggakan November yang dirapel ke Desember. Jawa ${SD.wil[0]} titik (1–31 Des), Luar Jawa ${SD.wil[1]} titik (1 Nov–31 Des). Rekap per AM (toko renovasi dikeluarkan): ${SD.amDone}/${SD.amTot} kunjungan (${SD.amPct}%). Tugas sidak: ${SD.aksi} perlu aksi, ${SD.aktif} aktif, ${SD.telat} telat, ${SD.selesai} selesai.`],
  komisi:['Status komisi periode ini?',`Komisi valid <b>Rp 14.050.000</b>, belum ada yang dibayar (Rp 0). Ada <b>353 komisi pending</b> dan 8 invalid. Area tertinggi: Jawa Tengah Rp 8.700.000, Jawa Timur Rp 5.850.000, Sumatera Utara Rp 5.750.000.`],
  handover:['Apa yang masih terbuka dari handover?',`Handover 20/20 poin OK (18 Nov). Yang masih terbuka: KPI SPV, nego 3 vendor, settlement pinjaman dana SC, target SC 20 vs 50, vendor backup Sumut, dan wilayah tambahan Mufid.`],
- lightbox:['Bagaimana progres pemasangan lightbox?',`Baru <b>134 dari 334 store (40,1%)</b>, tenggat 30 Nov sudah lewat. <b>172 toko</b> materialnya sudah diterima tapi belum dipasang, 28 masih dikirim. AM 0%: Boyske, Bram, Leonard. Tertinggi: Doreza & Raden 87,5%.`],
+ lightbox:['Bagaimana progres pemasangan lightbox?',`Baru <b>${LB.pasang} dari ${LB.tot} store (${pc1(LB.p)})</b>, tenggat 30 Nov sudah lewat. <b>${LB.siap} toko</b> materialnya sudah diterima tapi belum dipasang, ${LB.kirim} masih dikirim. AM 0%: ${LB.zero.length?listN(LB.zero.map(r=>short(r[0]))):'tidak ada'}. Tertinggi: ${listN(LB.top.map(r=>short(r[0])))} ${pc1(LB.best)}.`],
  stok:['Bagaimana posisi stok?',`<b>10.604 unit</b> ada di store, sell in 614 dan sell out 442 unit sepanjang 1–4 Des. Stok terbesar: Goda Sky 1.961, Goda Try Lite 1.841, Goda Aura 1.693. Ada 129 alert, mayoritas 124 unit deleted.`],
  vendor:['Bagaimana aturan SLA vendor?',`SLA: Service Center 2 bulan, Goda Store 1 bulan, Papan Nama 2 minggu, Goda Area 10 hari. Telat vendor didenda <b>2%/hari</b>; AM telat feedback didenda <b>Rp50.000/toko/hari</b>.`]};
 const chat=document.getElementById('chat');
@@ -809,7 +838,6 @@ document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();
 drawTable();drawAreas();drawUnits();drawProj();show('prioritas');
 
 /* lightbox */
-const AM=[['DOREZA YUNATA',16,0,16,14],['RADEN ABDUR RAHMAN',16,0,16,14],['JOKO PRIMADI',35,0,35,25],['NANDA AJI DESTIAWAN',25,0,25,17],['YAHYA MARLIADI',9,0,9,6],['AGUSTINUS RICHI',15,0,15,7],['MUFADHAL BARSELI',15,5,10,7],['FAJAR MAULANA SIDIQ',13,0,13,6],['RAMLAN SUKMA GUNADI',7,0,7,3],['MUHAMMAD RIZKI M',8,0,8,3],['PRENDI SAPUTRA',46,19,27,14],['ARIF BUDIMAN',20,0,20,5],['BATARA',17,0,17,4],['ELVAN WIJAYA',24,0,24,4],['SYAIFUDIN NUR AZIZ',14,0,14,2],['EDY KURNIAWAN',9,0,9,1],["M. MA'SUM FARID",21,0,21,2],['BOYSKE BIMA PUTRA',16,3,13,0],['BRAM RATYA SETIADI',2,0,2,0],['LEONARD MARTIN SALOMBA',6,1,5,0]];
 const title=n=>n.toLowerCase().replace(/(^|[\s.'])\S/g,m=>m.toUpperCase());
 const today=new Date();today.setHours(0,0,0,0);
 const lateDays=Math.round((today-new Date(2026,10,30))/864e5);
@@ -834,24 +862,24 @@ lbDate.addEventListener('change',()=>{drawAM();drawFU();});
 const copyText=async(btn,text)=>{const old=btn.innerHTML,sm=matchMedia('(max-width:640px)').matches&&btn.dataset.am;try{await navigator.clipboard.writeText(text);btn.textContent=sm?'✓':'Tersalin ✓';}catch(e){btn.textContent=sm?'!':'Gagal menyalin';}btn.classList.add('ok');setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1800);};
 document.getElementById('amlist').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;copyText(b,amMsg(AM.find(a=>a[0]===b.dataset.am)));});
 const lbG=document.getElementById('lbGauge');
-const drawGauge=()=>{const W=lbG.clientWidth,H=lbG.clientHeight;if(!W)return;const cx=W/2,cy=H-8,R=Math.min(W/2-12,H-20),p=134/334;
+const drawGauge=()=>{const W=lbG.clientWidth,H=lbG.clientHeight;if(!W)return;const cx=W/2,cy=H-8,R=Math.min(W/2-12,H-20),p=LB.p;
   const a=t=>Math.PI+t*Math.PI,pt=t=>[cx+R*Math.cos(a(t)),cy+R*Math.sin(a(t))];
   const [x0,y0]=pt(0),[x1,y1]=pt(1),[xp,yp]=pt(p);
   lbG.innerHTML=`<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#38d6ff"/><stop offset="1" stop-color="#9d8cff"/></linearGradient><filter id="g2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="#ffffff10" stroke-width="16" stroke-linecap="round"/>
   <path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${xp} ${yp}" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" filter="url(#g2)"/>
-  <text x="${cx}" y="${cy-18}" text-anchor="middle" fill="#f1f2f4" font-size="34" font-weight="300">40,1%</text><text x="${cx}" y="${cy}" text-anchor="middle" fill="#8d909b" font-size="12">134 dari 334 store</text>`;};
+  <text x="${cx}" y="${cy-18}" text-anchor="middle" fill="#f1f2f4" font-size="34" font-weight="300">${pc1(LB.p)}</text><text x="${cx}" y="${cy}" text-anchor="middle" fill="#8d909b" font-size="12">${LB.pasang} dari ${LB.tot} store</text>`;};
 const gRO=new ResizeObserver(drawGauge);gRO.observe(lbG);
 drawAM();
 
 /* follow-up suggestions */
 const FUS=[
- {p:'r',pl:'Hari ini',t:'Kejar pemasangan lightbox yang materialnya sudah di toko',why:'Tenggat 30 Nov lewat; 172 toko materialnya sudah diterima tapi belum dipasang. Ini masalah eksekusi, bukan logistik.',
-  todo:['Kirim pesan WA ke tiap AM dari daftar Lightbox di atas (tombol "Salin pesan WA").','Prioritas 3 AM yang masih 0%: Boyske, Bram, Leonard (24 toko).','Backlog terbesar: Prendi 32 (19 masih dikirim), Elvan 20, M. Ma\'sum 19, Arif 15, Batara 13, Syaifudin 12.','Minta laporan harian jam 17.00: jumlah terpasang + foto sebelum–sesudah.'],pic:'Reza → AM, cc RM',msg:()=>`Selamat pagi rekan-rekan AM,\n\nPemasangan kulit lightbox (tenggat 30 Nov) baru 134 dari 334 Goda Store (40,1%). 172 toko materialnya SUDAH diterima tapi belum dipasang.\n\nMohon:\n1. Selesaikan pemasangan paling lambat ${tgl()}.\n2. Upload foto sebelum–sesudah per toko.\n3. Laporan progres tiap hari jam 17.00 di grup ini.\n4. Kendala (toko tutup, ukuran tidak cocok, tukang) kabari hari ini.\n\nTerima kasih.`},
- {p:'a',pl:'Hari ini',t:'Cek 28 kiriman lightbox yang belum sampai',why:'Prendi 19, Mufadhal 5, Boyske 3, Leonard 1 masih berstatus "Dikirim".',
-  todo:['Minta Intan cek resi/ekspedisi per toko dan tanggal estimasi tiba.','Untuk Prendi (19 toko, jalur vendor): konfirmasi langsung ke vendor pengirim.'],pic:'Intan + vendor',msg:()=>`Halo Intan, tolong bantu cek status 28 kiriman kulit lightbox yang masih "Dikirim": Prendi 19, Mufadhal 5, Boyske 3, Leonard 1. Butuh nomor resi dan estimasi tiba per toko hari ini, terutama 19 toko Prendi lewat vendor. Terima kasih.`},
- {p:'a',pl:'Hari ini',t:'Approve 8 hasil sidak & jaga ritme 24 titik/hari',why:'Sidak baru 304/837 (36%) dengan sisa 23 hari; 8 hasil sidak menunggu aksi di Tugas Sidak (6 rapel November Syaifudin & Nanda, 2 Goda Area AM Bram).',
-  todo:['Approve/revisi 8 hasil sidak di tab Tugas Sidak (Goda Branding).','Bagi kuota sidak mingguan per RM/AM (±162 titik/minggu).','Mulai dari Jawa (batas 31 Des, 426 titik) dan 58 tunggakan November.','Rekap per AM: 283/819 kunjungan (35%), toko renovasi tidak dihitung. AM 0%: Edy (42 target).'],pic:'Reza, RM',msg:()=>`Rekan RM & AM, progres sidak branding Desember baru 304 dari 837 titik (36%), sisa 23 hari. Supaya selesai 31 Des kita butuh ±24 titik per hari (±162 per minggu). Mohon tiap AM kirim jadwal sidak minggu ini hari ini, prioritas titik Jawa (batas 31 Des). Terima kasih.`},
+ {p:'r',pl:'Hari ini',t:'Kejar pemasangan lightbox yang materialnya sudah di toko',why:`Tenggat 30 Nov lewat; ${LB.siap} toko materialnya sudah diterima tapi belum dipasang. Ini masalah eksekusi, bukan logistik.`,
+  todo:['Kirim pesan WA ke tiap AM dari daftar Lightbox di atas (tombol "Salin pesan WA").',LB.zero.length?`Prioritas ${LB.zero.length} AM yang masih 0%: ${listN(LB.zero.map(r=>short(r[0])))} (${LB.zeroToko} toko).`:'Semua AM sudah mulai memasang.',`Backlog terbesar: ${LB.back.map(r=>short(r[0])+' '+(r[1]-r[4])+(r[2]?` (${r[2]} masih dikirim)`:'')).join(', ')}.`,'Minta laporan harian jam 17.00: jumlah terpasang + foto sebelum–sesudah.'],pic:'Reza → AM, cc RM',msg:()=>`Selamat pagi rekan-rekan AM,\n\nPemasangan kulit lightbox (tenggat 30 Nov) baru ${LB.pasang} dari ${LB.tot} Goda Store (${pc1(LB.p)}). ${LB.siap} toko materialnya SUDAH diterima tapi belum dipasang.\n\nMohon:\n1. Selesaikan pemasangan paling lambat ${tgl()}.\n2. Upload foto sebelum–sesudah per toko.\n3. Laporan progres tiap hari jam 17.00 di grup ini.\n4. Kendala (toko tutup, ukuran tidak cocok, tukang) kabari hari ini.\n\nTerima kasih.`},
+ {p:'a',pl:'Hari ini',t:`Cek ${LB.kirim} kiriman lightbox yang belum sampai`,why:`${LB.transit.map(r=>short(r[0])+' '+r[2]).join(', ')} masih berstatus "Dikirim".`,
+  todo:['Minta Intan cek resi/ekspedisi per toko dan tanggal estimasi tiba.','Untuk Prendi (19 toko, jalur vendor): konfirmasi langsung ke vendor pengirim.'],pic:'Intan + vendor',msg:()=>`Halo Intan, tolong bantu cek status ${LB.kirim} kiriman kulit lightbox yang masih "Dikirim": ${LB.transit.map(r=>short(r[0])+' '+r[2]).join(', ')}. Butuh nomor resi dan estimasi tiba per toko hari ini, terutama 19 toko Prendi lewat vendor. Terima kasih.`},
+ {p:'a',pl:'Hari ini',t:`Approve ${SD.aksi} hasil sidak & jaga ritme ${SD.perDay} titik/hari`,why:`Sidak baru ${SD.done}/${SD.tot} (${SD.pct}%) dengan sisa ${SD.left} hari; ${SD.aksi} hasil sidak menunggu aksi di Tugas Sidak (${SD.aksiTxt}).`,
+  todo:[`Approve/revisi ${SD.aksi} hasil sidak di tab Tugas Sidak (Goda Branding).`,`Bagi kuota sidak mingguan per RM/AM (±${SD.perWeek} titik/minggu).`,`Mulai dari Jawa (batas 31 Des, ${SD.wil[0]} titik) dan ${SD.rapel} tunggakan November.`,`Rekap per AM: ${SD.amDone}/${SD.amTot} kunjungan (${SD.amPct}%), toko renovasi tidak dihitung.${SD.zero.length?' AM 0%: '+listN(SD.zero.map(r=>short(r[0])))+' ('+SD.zero.reduce((t,r)=>t+r[1],0)+' target).':''}`],pic:'Reza, RM',msg:()=>`Rekan RM & AM, progres sidak branding Desember baru ${SD.done} dari ${SD.tot} titik (${SD.pct}%), sisa ${SD.left} hari. Supaya selesai 31 Des kita butuh ±${SD.perDay} titik per hari (±${SD.perWeek} per minggu). Mohon tiap AM kirim jadwal sidak minggu ini hari ini, prioritas titik Jawa (batas 31 Des). Terima kasih.`},
  {p:'a',pl:'Minggu ini',t:'Komisi: 353 pending, belum ada yang dibayar',why:'Komisi valid Rp 14.050.000 periode 1–4 Des, paid Rp 0; 8 komisi invalid.',
   todo:['Minta Intan & Finance jadwal verifikasi dan pencairan.','Kirim daftar 8 komisi invalid ke AM terkait untuk diperbaiki.'],pic:'Intan, Finance',msg:()=>`Halo Intan, di GODA-PRODUCTION ada 353 komisi pending dan 8 invalid (valid Rp 14.050.000, belum ada yang dibayar). Bisa dibantu jadwal verifikasi & pencairannya minggu ini, dan daftar 8 komisi invalid untuk diteruskan ke AM? Terima kasih.`},
  {p:'r',pl:'Hari ini',t:'16 reimburse renovasi Ifan jatuh tempo hari ini',why:'Task GOKS: reimburse Hallo Permai, EV Megu, Juragan 88, Laris Imam Jaya, dll. masih To Do.',
@@ -879,7 +907,6 @@ const fileDate=DATA_YEAR+'-'+p2(DATA_MON)+'-'+p2(DATA_DAY);
 const SIDAK_DAY=8;const sidakNum=p2(SIDAK_DAY)+'/'+p2(DATA_MON)+'/'+DATA_YEAR,sidakCN=String(DATA_YEAR).slice(2)+'年'+p2(DATA_MON)+'月'+p2(SIDAK_DAY)+'日更新',sidakFile=DATA_YEAR+'-'+p2(DATA_MON)+'-'+p2(SIDAK_DAY);
 document.getElementById('repDate').textContent='Data '+dataDateLong;
 /* name, aktif, sudah[OS,PN,GA,SC], belum[OS,PN,GA,SC] */
-const SIDAK_AM=[['Bram Ratya Setiadi',6,[2, 4, 0, 0],[0, 0, 0, 0]],['Boyske Bima Putra',38,[12, 13, 7, 0],[5, 0, 1, 0]],['Leonard Martin Salomba',18,[4, 9, 0, 1],[2, 2, 0, 0]],['Mufadhal Barseli',33,[10, 10, 3, 0],[3, 5, 2, 0]],['Elvan Wijaya',61,[20, 20, 0, 0],[6, 15, 0, 0]],['Joko Primadi',42,[25, 2, 0, 0],[10, 5, 0, 0]],['Doreza Yunata',39,[5, 10, 3, 1],[9, 6, 5, 0]],['Prendi Saputra',82,[23, 5, 1, 1],[24, 27, 1, 0]],['Muhammad Rizki M',37,[4, 7, 2, 0],[14, 7, 2, 1]],['Arif Budiman',59,[8, 8, 2, 0],[12, 26, 3, 0]],['Batara',38,[3, 2, 1, 2],[12, 17, 1, 0]],['Nanda Aji Destiawan',48,[8, 9, 1, 0],[16, 10, 4, 0]],['Ramlan Sukma Gunadi',43,[2, 4, 5, 0],[6, 20, 6, 0]],['Agustinus Richi',36,[6, 1, 0, 1],[9, 14, 4, 1]],['Raden Abdur Rahman',25,[2, 0, 0, 0],[14, 3, 6, 0]],['Yahya Marliadi',22,[1, 0, 0, 0],[14, 7, 0, 0]],['Syaifudin Nur Aziz',67,[5, 1, 0, 0],[24, 32, 3, 2]],['Fajar Maulana Sidiq',44,[5, 0, 0, 1],[10, 27, 1, 0]],['Edy Kurniawan',42,[0, 0, 0, 0],[12, 27, 2, 1]],["M. Ma'sum Farid",39,[0, 1, 0, 0],[22, 12, 4, 0]]];
 const sum=a=>a.reduce((x,y)=>x+y,0);
 /* Excel-like 3-colour scale: red -> yellow -> green */
 const scale=t=>{t=Math.max(0,Math.min(1,t));const c1=[248,105,107],c2=[255,235,132],c3=[99,190,123];const [a,b,u]=t<.5?[c1,c2,t*2]:[c2,c3,(t-.5)*2];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')})`;};
@@ -977,7 +1004,7 @@ window.addEventListener('appinstalled',()=>inst.classList.remove('show'));
 <script>
 (()=>{const w=document.getElementById('jwave');if(w)for(let i=0;i<28;i++){const b=document.createElement('i');b.style.animationDelay=(-(i*0.13)%1.2).toFixed(2)+'s';b.style.animationDuration=(0.9+((i*7)%5)/10)+'s';w.appendChild(b)}
 const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam';
-const lines=[sal+', Capt. Semua sistem GODA terhubung.','Prioritas hari ini: 200 lightbox belum terpasang dan 81 deadline alert.','Report PNG harian siap diunduh untuk atasan.'];
+const lines=[sal+', Capt. Semua sistem GODA terhubung.',`Prioritas hari ini: ${window.GODA_LIVE.belum} lightbox belum terpasang dan ${window.GODA_LIVE.alert} deadline alert.`,'Report PNG harian siap diunduh untuk atasan.'];
 const el=document.getElementById('jtype');let li=0,ci=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){if(!el)return;if(red){el.textContent=lines[0];return}const t=lines[li];el.textContent=t.slice(0,++ci);if(ci<t.length)setTimeout(tick,32);else setTimeout(()=>{li=(li+1)%lines.length;ci=0;tick()},3200)}tick();
 const v=document.getElementById('jvid');if(v){v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});}
