@@ -6,13 +6,9 @@ const path = require('path');
 const { ROOT, currentUser, isAdmin, loadUsers } = require('../lib/auth');
 const { AGENTS, BY_ROLE, agentFor, theme } = require('../lib/agents');
 const { canView } = require('../lib/deck');
+const { getBlocks, inject } = require('../lib/live');
 
 const read = f => fs.readFileSync(path.join(ROOT, 'app', f), 'utf8');
-const lit = (src, name) => {
-  const m = src.match(new RegExp('const ' + name + '=(\\[.*?\\]);\\n'));
-  if (!m) throw new Error('data block not found: ' + name);
-  return Function('"use strict";return ' + m[1])();
-};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => String(s).toUpperCase().replace(/\s+/g, ' ').trim();
 
@@ -55,7 +51,8 @@ module.exports = async (req, res) => {
   if (!user) return go(res, '/login');
   if (user.mustSet) return go(res, '/password?baru=1');
 
-  const dash = read('dashboard.html');
+  const B = await getBlocks();
+  const dash = inject(read('dashboard.html'), B);
   const greet = esc(user.greet || user.name);
   const agent = agentFor(user);
 
@@ -70,8 +67,8 @@ module.exports = async (req, res) => {
 
   // team view
   const allow = new Set((user.ams || []).map(norm));
-  const AM = lit(dash, 'AM').filter(a => allow.has(norm(a[0])));
-  const SIDAK = lit(dash, 'SIDAK_AM').filter(a => allow.has(norm(a[0])));
+  const AM = (B.AM || []).filter(a => allow.has(norm(a[0])));
+  const SIDAK = (B.SIDAK_AM || []).filter(a => allow.has(norm(a[0])));
   const d = dash.match(/const DATA_DAY=(\d+),DATA_MON=(\d+),DATA_YEAR=(\d+)/);
   const style = dash.slice(dash.indexOf('<style>') + 7, dash.indexOf('</style>'));
   const D = {
@@ -84,6 +81,7 @@ module.exports = async (req, res) => {
     .replace('<!--AGENT-->', agentBlock(agent, D.sections))
     .replace('<!--DECKCHIP-->', canView(user) ? '<a class="chip" href="/deck" target="_blank" rel="noopener">Deck</a>' : '')
     .replace('<!--AGENTFOOT-->', esc(agent.name) + ' · sub-agen J.A.R.V.I.S')
+    .replace('/*__LIVEV__*/', 'window.LIVE_V=' + JSON.stringify(B.v || '') + ';')
     .replace('/*__DATA__*/', 'const D=' + JSON.stringify(D).replace(/</g, '\\u003c') + ';');
   send(res, theme(brand(html, agent), agent));
 };

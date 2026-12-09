@@ -37,6 +37,9 @@
     "api/deck-api.js": {
       "includeFiles": "{app,data}/**",
       "maxDuration": 30
+    },
+    "api/live.js": {
+      "includeFiles": "{app,data}/**"
     }
   },
   "headers": [

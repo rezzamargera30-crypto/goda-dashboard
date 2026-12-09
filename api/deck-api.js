@@ -84,7 +84,7 @@ module.exports = async (req, res) => {
       if (text.length < 3 || text.length > 600) return json(res, 400, { error: 'Tulis permintaan 3–600 karakter.' });
       const open = await store.sb(`deck_request?select=id&u=eq.${q(user.u)}&status=in.(antre,proses)`);
       if (open.length >= 5) return json(res, 429, { error: 'Masih ada 5 permintaan dalam antrean. Tunggu sampai selesai dulu.' });
-      const [row] = await store.sb('deck_request', { method: 'POST', prefer: 'return=representation', body: { u: user.u, div, text, files, data: snapshot(user) } });
+      const [row] = await store.sb('deck_request', { method: 'POST', prefer: 'return=representation', body: { u: user.u, div, text, files, data: await snapshot(user) } });
       return json(res, 200, { ok: true, id: row.id, queued: true });
     }
     if (a === 'import') { // slides built in the browser (PPTX import, image slides): saved immediately
@@ -109,7 +109,7 @@ module.exports = async (req, res) => {
       }
       // Canva and other app-rendered pages cannot be read directly: hand it to the queue.
       const [row] = await store.sb('deck_request', { method: 'POST', prefer: 'return=representation', body: {
-        u: user.u, div, kind: 'impor-link', link, files, data: snapshot(user),
+        u: user.u, div, kind: 'impor-link', link, files, data: await snapshot(user),
         text: `Impor materi dari link ini tanpa mengubah isinya, tata ulang dengan tema GODA: ${link}`.slice(0, 600) } });
       return json(res, 200, { ok: true, queued: true, id: row.id, note: err || 'Isi link tidak bisa dibaca langsung (mis. Canva). Masuk antrean.' });
     }
