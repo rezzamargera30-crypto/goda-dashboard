@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050a14">
+<title>Deck Bersama | GODA Retail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/deck-assets/slides.css">
+<style>
+:root{--bg:#050a14;--card:#0b1322;--line:#ffffff14;--ink:#e9eef6;--mute:#8d9ab0;--teal:#38d6ff;--ac:#4a8cff;--red:#ff3d55}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0d2546 0,transparent 60%),var(--bg);color:var(--ink);font:400 15px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:700 15px Orbitron,sans-serif;letter-spacing:.22em}
+.brand small{display:block;font:600 11px Rajdhani,sans-serif;letter-spacing:.3em;color:var(--teal)}
+header .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#0e1828;color:var(--ink);text-decoration:none;font:600 13.5px Manrope,sans-serif;cursor:pointer}
+.btn:hover{border-color:#ffffff30}
+.btn.pri{background:linear-gradient(135deg,#1f6fe0,#38d6ff);border:0;color:#04101f}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.who{color:var(--mute);font-size:13px}
+h1{font:700 44px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:26px 0 6px;letter-spacing:.01em}
+.lead{color:var(--mute);margin:0 0 20px;max-width:760px}
+.folders{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fold{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 16px 14px;cursor:pointer;color:var(--ink);font:inherit;overflow:hidden}
+.fold::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.fold.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 26px color-mix(in srgb,var(--c) 25%,transparent)}
+.fold b{display:block;font:700 22px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.fold .ag{font:700 12px Orbitron,sans-serif;color:var(--c);letter-spacing:.08em}
+.fold .m{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.tag{font:700 11px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid #ffffff22}
+.tag.ed{color:#04101f;background:var(--c);border-color:transparent}
+.main{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{font:700 13px Rajdhani,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin:0 0 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 75% 20%,#0d2546,#03060c 70%);cursor:pointer}
+.th .in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.th .no{position:absolute;left:8px;top:6px;font:700 11px Orbitron,sans-serif;color:#fff;background:#000a;padding:2px 7px;border-radius:6px;z-index:2}
+.th.title{display:flex;flex-direction:column;justify-content:center;padding:0 22px;cursor:default}
+.th.title b{font:700 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.th.title span{font:700 11px Orbitron,sans-serif;color:var(--c);letter-spacing:.08em;margin-top:8px}
+.empty{color:var(--mute);border:1px dashed #ffffff22;border-radius:12px;padding:22px;text-align:center}
+textarea{width:100%;min-height:110px;resize:vertical;background:#060d18;border:1px solid #ffffff22;border-radius:12px;color:var(--ink);font:500 14.5px/1.5 Manrope,sans-serif;padding:12px}
+textarea:focus{outline:none;border-color:var(--c,var(--teal))}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ex button{font:500 12px Manrope,sans-serif;color:#c9d6ea;background:#0e1828;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.q{font-size:12.5px;color:var(--mute)}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.msg.err{color:#ff8a9a}.msg.ok{color:#7dffb5}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reqs li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#08101d}
+.reqs .t{font-size:13.5px}
+.reqs .s{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mute);margin-top:6px}
+.reqs .r{font-size:12.5px;color:#b9c6da;margin-top:6px;border-left:2px solid var(--teal);padding-left:8px}
+.st{font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.st.antre{color:#ffd166}.st.proses{color:var(--teal)}.st.selesai{color:#7dffb5}.st.gagal{color:#ff8a9a}
+.note{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.5}
+.view{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#0e1828;border:1px solid var(--line);color:var(--mute);font-size:13.5px}
+dialog{border:0;padding:0;background:transparent;max-width:min(1280px,96vw);width:96vw}
+dialog::backdrop{background:#000c}
+dialog .th{cursor:default}
+@media(max-width:980px){.main{grid-template-columns:1fr}#side{order:-1}.folders{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
+@media(max-width:520px){.wrap{padding:16px 12px 40px}.thumbs{grid-template-columns:1fr}.fold b{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">DECK BERSAMA<small>SUMMARY 2026 · GODA RETAIL</small></div>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="btn pri" href="/deck/tampil" target="_blank" rel="noopener">▶ Tampilkan Deck</a>
+    <a class="btn" href="/">Dashboard</a>
+  </header>
+  <h1>Ruang kerja divisi</h1>
+  <p class="lead">Ketik saja slide yang kamu butuhkan. Agen divisimu menyusunnya dengan data dashboard terbaru dan tema Capt. Bagian divisi lain bisa dilihat sebagai contoh.</p>
+  <div class="folders" id="folders"></div>
+  <div class="main">
+    <section class="card"><h2><span id="secTitle">Slide</span><span id="secMeta"></span></h2><div class="thumbs" id="thumbs"></div></section>
+    <aside class="card" id="side"></aside>
+  </div>
+</div>
+<dialog id="big"><div class="th" id="bigIn"><div class="in"></div></div></dialog>
+<script src="/deck-assets/render.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EX={
+ 'retail-specialist':['Slide angka komisi valid, sell out, sell-through dan store aktif periode ini','Grafik batang sell out per area, 8 area teratas','Tabel 8 AM dengan lightbox terpasang paling rendah'],
+ 'trainer-area':['Ringkas progres sidak AM di area kami dalam 4 poin','Tabel lightbox per AM area kami','Dua kolom: capaian vs kendala training Desember'],
+ 'admin-retail':['Slide angka komisi valid, dibayar, pending dan invalid','Tabel status task GOKS: to do, berjalan, review, alert','Grafik donut kategori titik sidak yang sudah selesai'],
+ 'design-3d':['Progres sidak branding per kategori dalam grafik donut','Tabel AM area kami: target sidak vs sudah disidak','Poin rencana standarisasi display 2027']};
+let S=null,cur=null,timer=null;
+const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})};
+const ST={antre:'⏳ Antre',proses:'⚙️ Dikerjakan',selesai:'✅ Jadi',gagal:'⚠️ Gagal'};
+async function load(){
+  const r=await fetch('/api/deck-api?a=state',{cache:'no-store'});
+  if(r.status===401){location.href='/login';return;}
+  const j=await r.json();if(!r.ok){$('thumbs').innerHTML=`<div class="empty">${esc(j.error||'Gagal memuat')}</div>`;return;}
+  S=j;if(!cur)cur=(location.hash.slice(1)in S.divs)?location.hash.slice(1):(S.me.div||'retail-specialist');
+  $('who').textContent=S.me.name;draw();
+  clearTimeout(timer);if(S.requests.some(x=>x.status==='antre'||x.status==='proses'))timer=setTimeout(load,60000);
+}
+const canEdit=d=>S.me.capt||S.me.div===d;
+const sec=d=>S.sections.find(x=>x.div===d)||{slides:[]};
+function fit(){document.querySelectorAll('.th .in').forEach(el=>{el.style.transform=`scale(${el.parentElement.clientWidth/1920})`;});}
+function draw(){
+  $('folders').innerHTML=Object.entries(S.divs).map(([k,d])=>`<button class="fold${k===cur?' on':''}" style="--c:#${d.color}" data-d="${k}"><span class="ag">${esc(d.agent)}</span><b>${esc(d.name)}</b><div class="m"><span>${sec(k).slides.length} slide</span><span class="tag${canEdit(k)?' ed':''}">${canEdit(k)?'Bisa diedit':'Lihat saja'}</span></div></button>`).join('');
+  document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{cur=b.dataset.d;history.replaceState(null,'','#'+cur);draw();});
+  const D=S.divs[cur],s=sec(cur);document.documentElement.style.setProperty('--c','#'+D.color);
+  $('secTitle').textContent='Slide '+D.name;
+  $('secMeta').textContent=s.updated_by&&s.version?`diubah ${ago(s.updated_at)}`:'';
+  $('thumbs').innerHTML=`<div class="th title" style="--c:#${D.color}"><span class="no">01</span><b>${esc(D.name)}</b><span>${esc(D.agent)} · slide judul otomatis</span></div>`+
+    (s.slides.length?s.slides.map((x,i)=>`<div class="th" data-i="${i}"><span class="no">${String(i+2).padStart(2,'0')}</span><div class="in">${DeckRender(x,{kick:D.name+' · '+D.agent})}</div></div>`).join('')
+    :`<div class="empty">Belum ada slide.${canEdit(cur)?' Ketik permintaan di samping untuk membuat slide pertama.':''}</div>`);
+  document.querySelectorAll('.th[data-i]').forEach(el=>el.onclick=()=>{$('bigIn').querySelector('.in').innerHTML=DeckRender(s.slides[+el.dataset.i],{kick:D.name+' · '+D.agent});$('big').showModal();fit();});
+  side(D);fit();
+}
+function side(D){
+  const reqs=S.requests.filter(x=>x.div===cur);
+  const list=reqs.length?'<ul class="reqs">'+reqs.map(x=>`<li><div class="t">${esc(x.text)}</div>${x.reply?`<div class="r">${esc(x.reply)}</div>`:''}<div class="s"><span class="st ${x.status}">${ST[x.status]}</span><span>${S.me.capt?esc(x.u)+' · ':''}${ago(x.created_at)}</span></div></li>`).join('')+'</ul>':'<div class="q">Belum ada permintaan.</div>';
+  if(!canEdit(cur)){$('side').innerHTML=`<h2>Permintaan</h2><div class="view">👁 Bagian ${esc(D.name)} hanya bisa dilihat. Kamu bisa mengedit bagian divisimu sendiri.</div>`;return;}
+  const q=S.quota?`Sisa kuota hari ini: <b>${Math.max(0,S.quota.limit-S.quota.used)}</b> dari ${S.quota.limit}`:'Kuota: tanpa batas';
+  $('side').innerHTML=`<h2>Minta ke ${esc(D.agent)}</h2>
+   <textarea id="txt" maxlength="600" placeholder="Contoh: buat slide grafik sell out per area, 8 area teratas"></textarea>
+   <div class="ex">${(EX[cur]||[]).map(e=>`<button type="button">${esc(e)}</button>`).join('')}</div>
+   <div class="row"><button class="btn pri" id="send">Kirim permintaan</button><span class="q">${q}</span></div>
+   <div class="msg" id="msg"></div>
+   <h2 style="margin-top:18px">Riwayat <button class="btn" id="undo" style="padding:5px 10px;font-size:12px"${sec(cur).version?'':' disabled'}>↶ Batalkan perubahan terakhir</button></h2>${list}
+   <p class="note">Permintaan masuk antrean dan dikerjakan otomatis oleh J.A.R.V.I.S paling lama ±1 jam. Angka hanya diambil dari data dashboard. Kalau datanya tidak ada, agen akan bilang.</p>`;
+  document.querySelectorAll('.ex button').forEach(b=>b.onclick=()=>{$('txt').value=b.textContent;$('txt').focus();});
+  $('send').onclick=send;$('undo').onclick=undo;
+}
+async function post(a,body){const r=await fetch('/api/deck-api?a='+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return {ok:r.ok,j};}
+async function send(){
+  const t=$('txt').value.trim(),m=$('msg');if(t.length<3){m.className='msg err';m.textContent='Tulis permintaanmu dulu.';return;}
+  $('send').disabled=true;m.className='msg';m.textContent='Mengirim…';
+  const {ok,j}=await post('request',{div:cur,text:t});
+  if(!ok){m.className='msg err';m.textContent=j.error||'Gagal mengirim.';$('send').disabled=false;return;}
+  await load();const m2=$('msg');m2.className='msg ok';m2.textContent='Masuk antrean ✓ Status akan berubah otomatis.';
+}
+async function undo(){
+  if(!confirm('Kembalikan slide '+S.divs[cur].name+' ke versi sebelumnya?'))return;
+  const {ok,j}=await post('undo',{div:cur});if(!ok)alert(j.error||'Gagal');await load();
+}
+$('big').onclick=()=>$('big').close();
+addEventListener('resize',fit);load();
+</script>
+</body>
+</html>

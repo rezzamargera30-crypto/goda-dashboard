@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, currentUser, isAdmin, loadUsers } = require('../lib/auth');
 const { AGENTS, BY_ROLE, agentFor, theme } = require('../lib/agents');
+const { canView } = require('../lib/deck');
 
 const read = f => fs.readFileSync(path.join(ROOT, 'app', f), 'utf8');
 const lit = (src, name) => {
@@ -62,8 +63,8 @@ module.exports = async (req, res) => {
     let html = dash.replace('<!--AGENT-->', agentBlock(agent, ['agents', 'lightbox', 'sidak-side', 'report', 'saran']))
       .replace('<!--AGENTNET-->', agent.id === 'jarvis' ? agentNet() : '');
     if (user.role !== 'superadmin') html = html.split('Capt.').join(greet).split('>C<').join('>' + esc((user.name || 'A')[0]) + '<');
-    html = html.replace('<!--USERBAR-->', (user.role === 'superadmin' ? '<a class="chip" href="/deck" target="_blank" rel="noopener" title="Pratinjau Deck Summary 2026">Deck</a>' : '') + `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
-    html = html.replace('<!--DECKLINK-->', user.role === 'superadmin' ? '<li><a href="/deck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Deck Summary 2026</a></li>' : '');
+    html = html.replace('<!--USERBAR-->', (canView(user) ? '<a class="chip" href="/deck" target="_blank" rel="noopener" title="Deck Bersama Summary 2026">Deck</a>' : '') + `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
+    html = html.replace('<!--DECKLINK-->', canView(user) ? '<li><a href="/deck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Deck Bersama</a></li>' : '');
     return send(res, theme(brand(html, agent), agent));
   }
 
@@ -81,6 +82,7 @@ module.exports = async (req, res) => {
   const html = read('team.html')
     .replace('/*__STYLE__*/', style)
     .replace('<!--AGENT-->', agentBlock(agent, D.sections))
+    .replace('<!--DECKCHIP-->', canView(user) ? '<a class="chip" href="/deck" target="_blank" rel="noopener">Deck</a>' : '')
     .replace('<!--AGENTFOOT-->', esc(agent.name) + ' · sub-agen J.A.R.V.I.S')
     .replace('/*__DATA__*/', 'const D=' + JSON.stringify(D).replace(/</g, '\\u003c') + ';');
   send(res, theme(brand(html, agent), agent));

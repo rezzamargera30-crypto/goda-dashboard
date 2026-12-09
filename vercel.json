@@ -12,6 +12,10 @@
     {
       "source": "/deck",
       "destination": "/api/deck"
+    },
+    {
+      "source": "/deck/tampil",
+      "destination": "/api/deck?v=tampil"
     }
   ],
   "functions": {
@@ -28,6 +32,9 @@
       "includeFiles": "data/**"
     },
     "api/deck.js": {
+      "includeFiles": "{app,data,public/deck-assets}/**"
+    },
+    "api/deck-api.js": {
       "includeFiles": "{app,data}/**"
     }
   },
