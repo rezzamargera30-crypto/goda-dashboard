@@ -194,10 +194,10 @@ function side(){
    <div class="row"><button class="btn pri" id="send">Kirim permintaan</button><label class="btn sm" title="Gambar/file referensi, maks 35 MB">📎 Lampirkan file<input type="file" id="attIn" multiple hidden accept="image/*,.pdf,.pptx,.docx,.xlsx,.csv,.txt"></label></div>
    <div class="q" style="margin-top:8px">${q}</div><div class="msg" id="msg"></div>
    <div class="blk"><h3>⚡ Impor cepat (tanpa antrean)</h3>
-     <p>Punya materi sendiri? Isinya tidak diubah, hanya ditata ulang dengan tema GODA.</p>
+     <p>Punya materi sendiri? Isinya tidak diubah, hanya ditata ulang dengan tema GODA. Excel/CSV jadi slide tabel (5 kolom × 8 baris per slide).</p>
      <div class="row" style="flex-wrap:nowrap"><input type="url" id="link" placeholder="Tempel link presentasi / halaman HTML"><button class="btn sm" id="impLink">Impor</button></div>
-     <div class="row" style="margin-top:8px"><label class="btn sm">📄 Impor file PPTX<input type="file" id="pptIn" accept=".pptx" hidden></label></div>
-     <p style="margin-top:8px">Dari Canva: <b>Bagikan → Unduh → PowerPoint</b>, lalu pakai Impor file PPTX. Link Canva biasa tidak bisa dibaca langsung, jadi masuk antrean.</p>
+     <div class="row" style="margin-top:8px"><label class="btn sm">📄 Impor PPTX / Excel / CSV<input type="file" id="pptIn" accept=".pptx,.xlsx,.csv" hidden></label></div>
+     <p style="margin-top:8px">Dari Canva: <b>Bagikan → Unduh → PowerPoint</b>, lalu pakai Impor PPTX. Link Canva biasa tidak bisa dibaca langsung, jadi masuk antrean.</p>
      <div class="msg" id="msg2"></div></div>
    <div class="blk"><h3>🖼 Gambar jadi slide</h3>
      <p>Upload 1–4 gambar (maks 35 MB per file), langsung jadi satu slide.</p>
@@ -254,8 +254,29 @@ function pptToSlides(pages){
   });
   return out.filter(s=>s.type!=='poin'||s.poin.length).slice(0,30);
 }
+// Excel/CSV → table slides: first column kept on every slide, 4 more columns and 8 rows per slide
+function sheetToSlides(sheets){
+  const out=[];let cut=false;
+  for(const sh of sheets){
+    const rows=sh.rows,head=rows[0].map(x=>String(x)),body=rows.slice(1),w=Math.max(...rows.map(r=>r.length));
+    const title=(sheets.length>1?sh.name:sh.name||'Data').slice(0,120);
+    for(let c=1;c<Math.max(w,2);c+=4){const cols=[0,...Array.from({length:4},(_,k)=>c+k).filter(k=>k<w)];
+      for(let r=0;r<Math.max(body.length,1);r+=8){
+        if(out.length>=30){cut=true;break;}
+        out.push({type:'tabel',judul:title+(c>1||r?' (lanjutan)':''),kolom:cols.map(k=>head[k]??''),baris:body.slice(r,r+8).map(x=>cols.map(k=>x[k]??''))});}}
+  }
+  return {slides:out,cut};
+}
 async function impPPT(file){
   if(!file)return;if(!window.DeckReadPPTX){say('msg2','Alat impor masih dimuat, coba lagi.','err');return;}
+  if(/\.(xlsx|csv)$/i.test(file.name)){
+    try{say('msg2','Membaca '+file.name+'…');const sh=await DeckReadSheet(file);if(!sh.length)throw new Error('Sheet kosong.');
+      const {slides,cut}=sheetToSlides(sh);
+      if(cut&&!confirm('Data ini lebih dari 30 slide tabel. Hanya 30 slide pertama yang dimasukkan. Lanjut? (Saran: ringkas atau saring datanya dulu di Excel.)'))return say('msg2','');
+      const {ok,j}=await post('import',{div:cur,kind:'impor-file',label:file.name,slides});
+      if(!ok)throw new Error(j.error||'Gagal impor.');await load();say('msg2',`${j.added} slide tabel dari ${file.name} masuk mulai slide ${j.from} ✓`,'ok');
+    }catch(e){say('msg2',/xls$/i.test(file.name)?'Format .xls lama belum didukung. Simpan ulang sebagai .xlsx.':e.message,'err');}
+    return;}
   try{say('msg2','Membaca '+file.name+'…');const slides=pptToSlides(await DeckReadPPTX(file));
     if(!slides.length)throw new Error('Tidak ada teks yang bisa dibaca di file ini.');
     const {ok,j}=await post('import',{div:cur,kind:'impor-file',label:file.name,slides});
