@@ -1,11 +1,12 @@
 # Deck Bersama + Edit lewat AI — Rancangan
 
-Tanggal: 9 Des 2026 · Pemilik: Capt (SPV Retail) · Status: menunggu persetujuan
+Tanggal: 9 Des 2026 · Pemilik: Capt (SPV Retail) · Status: diperbarui dengan jawaban Capt, menunggu persetujuan
 
 ## Tujuan dan alasannya
 
 Saat ada briefing mendadak, tim butuh deck berisi data terbaru tanpa menunggu Capt mengumpulkan
-dan menyusun bahan dari tiap orang. Deck Bersama adalah satu presentasi di dashboard (menu **Deck**).
+dan menyusun bahan dari tiap orang. Deck Bersama adalah satu presentasi bersama di ruang kerja
+terpisah dari dashboard data. Menu **Deck** di dashboard hanya berupa tautan ke ruang kerja itu.
 Setiap divisi mengisi bagiannya sendiri cukup dengan mengetik perintah ke agennya. Tim tidak perlu
 mengedit manual.
 
@@ -14,7 +15,13 @@ cukup membuka atau mengunduh deck yang sudah jadi.
 
 ## Sasaran
 
-- Satu deck bersama, dibuka dari menu **Deck** setelah login dengan akun masing-masing.
+- Satu deck bersama di **ruang kerja Deck** (`/deck`), terpisah dari tampilan data supaya tidak
+  bercampur. Menu **Deck** di dashboard Capt dan di halaman tim hanya tautan ke sana.
+- Ruang kerja Deck berisi **folder per divisi**. Masing-masing folder adalah ruang agen divisinya
+  (`/deck/retail-specialist`, `/deck/trainer-area`, `/deck/admin-retail`, `/deck/design-3d`),
+  ditambah tampilan **Deck lengkap** yang menggabungkan semua bagian berurutan.
+  - Saat login, anggota tim langsung masuk ke folder divisinya.
+  - Folder divisi lain bisa dibuka dalam mode lihat saja.
 - Isi deck:
   - Slide pembuka milik Capt (J.A.R.V.I.S).
   - Empat bagian divisi, masing-masing diawali slide judul divisi lalu slide isi:
@@ -31,12 +38,13 @@ cukup membuka atau mengunduh deck yang sudah jadi.
 - **Tema dari Capt.** Apa pun perintahnya, semua slide tetap satu tema dan satu warna. Tema hanya
   bisa diubah Capt.
 - **Hak edit per divisi.**
-  - Tiap divisi hanya bisa mengubah bagiannya sendiri.
+  - Tiap divisi hanya bisa mengubah bagiannya sendiri. Ini berlaku juga untuk Intan: ia hanya
+    mengedit Admin Retail, supaya fokus ke tugas masing-masing.
   - Bagian divisi lain tetap terlihat (lihat saja) sebagai contoh.
   - Capt bisa mengedit semua bagian dan mengatur di halaman Deck siapa yang boleh mengedit tiap
     divisi (nyala/mati per akun).
 - **Kuota AI per orang per hari.**
-  - Default 15 perintah/hari; Capt tidak dibatasi.
+  - Default 25 perintah/hari per orang; Capt tidak dibatasi.
   - Capt bisa menaikkan atau menurunkan kuota per orang dan melihat pemakaian.
 - **Tampil dan unduh.** Deck bisa dibuka layar penuh di dashboard dan diunduh sebagai file PPT
   dengan tema yang sama.
@@ -97,7 +105,7 @@ AI memilih salah satu jenis ini dan hanya mengisi kontennya. Tampilan ditentukan
 | `grafik` | Judul + grafik batang/donut/garis dari data (maks 12 titik) |
 | `dua_kolom` | Judul + dua kolom poin (mis. capaian vs kendala) |
 
-Batas per divisi: slide judul + maksimal 6 slide isi.
+Jumlah slide per divisi tidak dibatasi.
 
 ### Tema
 
@@ -105,7 +113,9 @@ Batas per divisi: slide judul + maksimal 6 slide isi.
   teks kaki.
 - Panel **Tema** di halaman Deck hanya muncul untuk Capt.
 - Default: gaya J.A.R.V.I.S (latar gelap, aksen #38d6ff).
-- Kalau Capt punya template PPT GODA, tema disesuaikan dengan template itu.
+- Capt sedang mencari ide tema untuk **Summary 2026 / meeting tahunan** yang sesuai dengan pekerjaan
+  Retail. Tema tidak menghalangi pembangunan: deck dibangun dengan tema default, lalu tema pilihan
+  Capt dipasang lewat panel Tema tanpa mengubah slide.
 
 ### Data yang boleh dibaca AI
 
@@ -115,9 +125,10 @@ lalu disaring per akun sama seperti tampilan dashboard sekarang:
 | Akun | Data yang boleh dibaca |
 |---|---|
 | Capt, intan (admin) | Semua data dashboard |
-| `rs` / `trainer` / `design` | AM & sidak hanya AM di daftar `ams` miliknya; angka nasional ringkas (komisi, sell out, stok, task) |
+| Retail Specialist (`rs`) | Semua data dashboard (bebas) |
+| `trainer` / `design` | AM & sidak hanya AM di daftar `ams` miliknya; angka nasional ringkas (komisi, sell out, stok, task) |
 
-Pengecualian di baris kedua belum pasti, lihat Pertanyaan terbuka no. 3.
+Baris `trainer` / `design` adalah keputusan saya, bisa dikoreksi.
 
 Server yang menyiapkan data tersaring ini. AI tidak pernah mengakses data mentah langsung.
 
@@ -152,13 +163,16 @@ sama seperti tabel akun.
 | `deck_version` | riwayat isi bagian per perubahan (untuk Batalkan) |
 | `deck_access` | akun → divisi yang boleh diedit (diatur Capt) |
 | `ai_usage` | akun, tanggal, jumlah perintah, token terpakai |
-| `ai_quota` | akun → kuota harian (default 15) |
+| `ai_quota` | akun → kuota harian (default 25) |
 
 ### Tampilan
 
-- **Menu Deck** di dashboard Capt/admin dan di halaman tim.
-- **Halaman Deck:**
-  - daftar slide berurutan per divisi;
+- **Menu Deck** di dashboard Capt/admin dan di halaman tim: tautan ke ruang kerja `/deck`.
+- **Ruang kerja Deck:** layar beranda berisi 4 folder divisi dan Deck lengkap.
+  - Tiap folder memakai warna dan nama agennya.
+  - Halaman ini tidak memuat tampilan data dashboard.
+- **Folder divisi:**
+  - daftar slide bagian divisi itu;
   - bagian sendiri diberi tanda "Bisa diedit" dan kotak perintah agen;
   - bagian lain diberi tanda "Lihat saja".
 - **Tombol:**
@@ -189,20 +203,22 @@ yang sama, sehingga file PPT terlihat sama dengan di dashboard.
 - Penanganan error dan pesan dalam Bahasa Indonesia.
 - Pengujian: aturan hak edit, kuota, validasi hasil AI, ekspor PPT.
 
+## Keputusan (sudah dijawab Capt)
+
+- Jumlah slide per divisi tidak dibatasi.
+- Kuota 25 perintah per orang per hari; Capt tanpa batas.
+- Intan hanya mengedit Admin Retail.
+- Deck berada di ruang kerja terpisah dengan folder per divisi; menu di dashboard hanya tautan.
+- Retail Specialist bebas memakai semua data dashboard.
+
 ## Keputusan yang saya ambil (silakan koreksi)
 
 - Satu deck aktif, arsip saat dikosongkan.
-- Maksimal 6 slide isi per divisi.
-- Kuota default 15 perintah/hari per orang; Capt tanpa batas.
+- Trainer Area dan Design 3D memakai data AM areanya ditambah angka nasional ringkas.
 - Model Claude Sonnet terbaru.
-- Divisi lain melihat perubahan saat membuka/menyegarkan, bukan real-time.
+- Perubahan divisi lain terlihat saat membuka/menyegarkan, bukan real-time.
 - Excel dan tombol export siap pakai ditunda ke tahap berikutnya.
 
-## Pertanyaan terbuka untuk Capt
+## Masih terbuka
 
-1. Apakah Capt punya file template PPT GODA (logo, warna, font) untuk dijadikan tema? Kalau tidak,
-   tema default gaya J.A.R.V.I.S.
-2. Intan (Admin Retail) saat ini akunnya level admin dan melihat semua data. Apakah di Deck ia juga
-   boleh mengedit bagian divisi lain, atau hanya Admin Retail?
-3. Untuk akun `rs` dan `trainer`: apakah AI boleh memakai angka nasional (komisi, sell out, stok), atau
-   hanya data AM area masing-masing?
+- Tema Summary 2026 (Capt sedang mencari ide). Tidak menghalangi pembangunan.
