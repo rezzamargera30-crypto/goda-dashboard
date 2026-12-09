@@ -383,7 +383,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       <a class="chip" href="https://system.goda-resource.cloud/admin/management-dashboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Reports</a>
       <span class="chip clk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><span id="clock">--:--</span></span>
       <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gsearch" type="search" placeholder="Cari store, area, unit…" aria-label="Cari store, area, unit" autocomplete="off"></label>
-      <span class="chip bell" aria-label="423 alert operasional"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>423</span>
+      <span class="chip bell" aria-label="Alert operasional GODA-PRODUCTION"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><span data-lv="pAlert"></span></span>
       <button class="inst" id="inst" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Pasang di HP</button>
       <!--USERBAR-->
       <span class="ava" title="Capt" aria-label="Capt">C</span>
@@ -425,12 +425,12 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       <!-- 1 hero -->
       <article class="card hero">
         <div class="tops">
-          <div><div class="big"><em>Rp</em> 14.050.000</div><div class="lab" style="margin-top:6px">Komisi valid · 1–4 Des</div></div>
-          <div class="cmp">Komisi dibayar<b>Rp 0</b>353 pending</div>
+          <div><div class="big"><em>Rp</em> <span data-lv="pValid"></span></div><div class="lab" style="margin-top:6px">Komisi valid · <span data-lv="pPer"></span></div></div>
+          <div class="cmp">Komisi dibayar<b data-lv="pPaid"></b><span data-lv="pPending"></span> pending</div>
         </div>
-        <div class="sub"><span>Store aktif: <b style="color:var(--ink);font-weight:500">392</b></span><span>Komisi invalid: 8</span></div>
+        <div class="sub"><span>Store aktif: <b style="color:var(--ink);font-weight:500" data-lv="pStore"></b></span><span>Komisi invalid: <span data-lv="pInvalid"></span></span></div>
         <div class="art">
-          <div class="cap"><b>GODA Insights</b><span>sedang membaca 392 store &amp; <span data-lv="sdTot"></span> titik branding…</span></div>
+          <div class="cap"><b>GODA Insights</b><span>sedang membaca <span data-lv="pStore"></span> store &amp; <span data-lv="sdTot"></span> titik branding…</span></div>
           <canvas id="holo" role="img" aria-label="Peta hologram Indonesia: sebaran store GODA per wilayah"></canvas>
         </div>
       </article>
@@ -438,14 +438,14 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       <!-- 2 metrics -->
       <article class="card">
         <div class="ch"><h2>Sell Out &amp; Stok Nasional</h2><span class="dots">···</span></div>
-        <div class="mrow"><div><div class="big">442 <span style="font-size:.5em;color:var(--mute)">unit</span></div><div class="lab">Sell out 1–4 Des</div></div><span class="pill t">72% sell-through</span></div>
-        <div class="note">Sell in 614 unit · GPS valid 1.051 scan, rata-rata 36 m</div>
+        <div class="mrow"><div><div class="big"><span data-lv="pOut"></span> <span style="font-size:.5em;color:var(--mute)">unit</span></div><div class="lab">Sell out <span data-lv="pPer"></span></div></div><span class="pill t"><span data-lv="pST"></span> sell-through</span></div>
+        <div class="note">Sell in <span data-lv="pIn"></span> unit · GPS valid <span data-lv="pGps"></span> scan, rata-rata <span data-lv="pGpsAvg"></span> m</div>
         <div class="art flow"><canvas id="soHolo" role="img" aria-label="Aliran stok hologram: sell in, stok di store, sell out"></canvas></div>
         <div class="split">
-          <div><div class="big" style="font-size:26px">10.604</div><div class="lab">Unit di store</div>
+          <div><div class="big" style="font-size:26px" data-lv="pStok"></div><div class="lab">Unit di store</div>
             <div class="avs" id="team"></div></div>
-          <div><div class="mini"><div><div class="big" style="font-size:26px">129</div><div class="lab">Alert stok &amp; scan</div></div><span class="pill a">124 deleted</span></div>
-            <div class="mini"><div class="lnk">5 GPS invalid<br>0 waiting receive</div></div></div>
+          <div><div class="mini"><div><div class="big" style="font-size:26px" data-lv="pScanAlert"></div><div class="lab">Alert stok &amp; scan</div></div><span class="pill a"><span data-lv="pDelTot"></span> deleted</span></div>
+            <div class="mini"><div class="lnk"><span data-lv="pGpsInv"></span> GPS invalid<br><span data-lv="pWait"></span> waiting receive</div></div></div>
         </div>
       </article>
 
@@ -554,7 +554,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
       </div>
     </section>
 
-    <div class="foot"><span>Data <span data-lv="date"></span>: lightbox (sheet Data Lightbox), sidak (Goda Branding) &amp; task (GOKS godaworkdesk.com). Komisi, sell out &amp; stok masih snapshot 4 Des.</span><span>GODA Indonesia · Retail Department · internal</span></div>
+    <div class="foot"><span>Data <span data-lv="date"></span>: lightbox (sheet Data Lightbox), sidak (Goda Branding) &amp; task (GOKS godaworkdesk.com); komisi, sell in, sell out &amp; stok (GODA-PRODUCTION, <span data-lv="pPer"></span>).</span><span>GODA Indonesia · Retail Department · internal</span></div>
   </main>
 </div>
 
@@ -572,6 +572,7 @@ const rp = n => 'Rp ' + fmt(n);
 const LIVE={date:'2026-12-08',sidak:{done:304,tot:837,kat:[413,347,67,10],wil:[426,411],rapel:58,aksi:8,aktif:138,telat:0,selesai:5,aksiAM:[['SYAIFUDIN NUR AZIZ',4],['NANDA AJI DESTIAWAN',2],['BRAM RATYA SETIADI',2]]},task:{todo:166,jalan:39,review:5,selesai:345,alert:81}};
 const AM=[['DOREZA YUNATA',16,0,16,14],['RADEN ABDUR RAHMAN',16,0,16,14],['JOKO PRIMADI',35,0,35,25],['NANDA AJI DESTIAWAN',25,0,25,17],['YAHYA MARLIADI',9,0,9,6],['AGUSTINUS RICHI',15,0,15,7],['MUFADHAL BARSELI',15,5,10,7],['FAJAR MAULANA SIDIQ',13,0,13,6],['RAMLAN SUKMA GUNADI',7,0,7,3],['MUHAMMAD RIZKI M',8,0,8,3],['PRENDI SAPUTRA',46,19,27,14],['ARIF BUDIMAN',20,0,20,5],['BATARA',17,0,17,4],['ELVAN WIJAYA',24,0,24,4],['SYAIFUDIN NUR AZIZ',14,0,14,2],['EDY KURNIAWAN',9,0,9,1],["M. MA'SUM FARID",21,0,21,2],['BOYSKE BIMA PUTRA',16,3,13,0],['BRAM RATYA SETIADI',2,0,2,0],['LEONARD MARTIN SALOMBA',6,1,5,0]];
 const SIDAK_AM=[['Bram Ratya Setiadi',6,[2, 4, 0, 0],[0, 0, 0, 0]],['Boyske Bima Putra',38,[12, 13, 7, 0],[5, 0, 1, 0]],['Leonard Martin Salomba',18,[4, 9, 0, 1],[2, 2, 0, 0]],['Mufadhal Barseli',33,[10, 10, 3, 0],[3, 5, 2, 0]],['Elvan Wijaya',61,[20, 20, 0, 0],[6, 15, 0, 0]],['Joko Primadi',42,[25, 2, 0, 0],[10, 5, 0, 0]],['Doreza Yunata',39,[5, 10, 3, 1],[9, 6, 5, 0]],['Prendi Saputra',82,[23, 5, 1, 1],[24, 27, 1, 0]],['Muhammad Rizki M',37,[4, 7, 2, 0],[14, 7, 2, 1]],['Arif Budiman',59,[8, 8, 2, 0],[12, 26, 3, 0]],['Batara',38,[3, 2, 1, 2],[12, 17, 1, 0]],['Nanda Aji Destiawan',48,[8, 9, 1, 0],[16, 10, 4, 0]],['Ramlan Sukma Gunadi',43,[2, 4, 5, 0],[6, 20, 6, 0]],['Agustinus Richi',36,[6, 1, 0, 1],[9, 14, 4, 1]],['Raden Abdur Rahman',25,[2, 0, 0, 0],[14, 3, 6, 0]],['Yahya Marliadi',22,[1, 0, 0, 0],[14, 7, 0, 0]],['Syaifudin Nur Aziz',67,[5, 1, 0, 0],[24, 32, 3, 2]],['Fajar Maulana Sidiq',44,[5, 0, 0, 1],[10, 27, 1, 0]],['Edy Kurniawan',42,[0, 0, 0, 0],[12, 27, 2, 1]],["M. Ma'sum Farid",39,[0, 1, 0, 0],[22, 12, 4, 0]]];
+const PROD={"date":"2026-12-09","from":1,"to":9,"store":390,"stok":10522,"waiting":0,"out":953,"in":1114,"valid":56850000,"paid":0,"alertOps":658,"dok":106,"reset":0,"pending":519,"invalid":33,"grade":[3,1,383,3],"stores":[["PATROL","GD03-240001","Billy Jaya","Jawa Barat",26,103,4150000],["RANGGA SANTREK, PANGKALAN BUN","GD11-240003","Fells Collection","Kalimantan Tengah",24,57,2450000],["SEI RAMPAH - MEDAN","GD12-240008","PT Goda Sumatera Jaya","Sumatera Utara",21,73,2450000],["GARUDA E BIKE DEMAK","GD05-250097","Garuda E-Bike","Jawa Tengah",19,58,2450000],["POLEWALI MANDAR, SULAWESI BARAT","GD10-240006","CV Visi Maju Teknologi","Sulawesi Barat",19,99,3100000],["GODA PANTON LABU","GD12-250173","PT Goda Sumatera Jaya","Aceh",18,43,2150000],["FARIZ MOBIL","GD06-260100","PO E BIKE","Jawa Timur",16,24,2400000],["MENTAWA BARU 2, KALIMANTAN TENGAH","GD11-240011","Fells Collection","Kalimantan Tengah",16,47,2100000],["MEGA ELEKTRONIK","GD06-260104","Anton Wijaya","-",14,97,650000],["PEKANBARU","GD12-240007","PT Bangun Elektrik Sejahtera","Riau",14,49,2300000]],"areas":[["Jawa Tengah",53,124,15900000],["Jawa Timur",37,112,13700000],["Sumatera Utara",26,103,12100000],["Lampung",35,79,9000000],["Tanpa area",45,72,8350000],["DKI Jakarta",11,61,8900000],["Jawa Barat",26,60,9100000],["Sumatera Selatan",23,56,7650000],["Kalimantan Tengah",11,56,6050000],["Aceh",13,54,7250000],["Sulawesi Barat",3,29,4750000],["Sulawesi Selatan",8,22,2450000],["Riau",5,19,2950000],["Gorontalo",3,18,2200000],["Kalimantan Selatan",16,16,2100000],["Banten",24,15,1500000],["Bangka Belitung",5,12,2000000],["Bengkulu",10,11,1000000],["Sulawesi Tenggara",3,10,1050000],["Kalimantan Barat",3,8,900000],["Jambi",3,4,600000],["Kalimantan Utara",1,4,500000],["Sulawesi Utara",1,3,200000],["Sulawesi Tengah",2,2,300000],["Sumatera Barat",9,1,200000],["Bali",2,1,150000],["Jateng Timur",2,1,0],["Madura",1,0,0],["Kalimantan Timur",4,0,0],["Daerah Istimewa Yogyakarta",5,0,0]],"gpsAvg":29,"gpsValid":2057,"gpsInvalid":10,"gpsMissing":0,"deleted":42,"sold":23199,"deletedTot":122,"scanAlert":132,"units":[["Goda Sky",7599,1950,5616,29],["Goda Try Lite",6093,1809,4260,15],["Goda Aura",5555,1677,3863,12],["Goda Lemon",5470,1339,4064,47],["Goda Try Lite - NEW",2936,1199,1736,0],["Apollo Lite",1252,468,784,0],["G16 Sunray",1021,352,667,0],["GD002X",604,236,363,0],["Goda Cyber",577,215,350,7],["G11 Obelisk",504,264,240,0]]};
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const LD=(()=>{const [y,m,d]=LIVE.date.split('-').map(Number);return {y,m,d,short:d+' '+BLN[m-1].slice(0,3)+' '+y};})();
 const short=n=>{const w=n.toLowerCase().split(' ').map(x=>x.replace(/^\S/,c=>c.toUpperCase()));return w[0].endsWith('.')?w[0]+' '+w[1]:w[0];};
@@ -585,11 +586,13 @@ const SD=(()=>{const L=LIVE.sidak,t0=new Date(LD.y,LD.m-1,LD.d),left=Math.max(1,
   const amDone=SIDAK_AM.reduce((t,r)=>t+r[2].reduce((x,y)=>x+y,0),0),amTot=SIDAK_AM.reduce((t,r)=>t+r[1],0),z=SIDAK_AM.filter(r=>!r[2].reduce((x,y)=>x+y,0));
   return {...L,p:L.done/L.tot,pct:Math.round(L.done/L.tot*100),sisa,left,perDay:Math.ceil(sisa/left),perWeek:Math.round(sisa/left*7),amDone,amTot,amPct:Math.round(amDone/amTot*100),zero:z,
     aksiTxt:listN(L.aksiAM.map(([n,k])=>short(n)+' '+k))};})();
+const PR={...PROD,per:`${PROD.from}–${PROD.to} ${BLN[+PROD.date.slice(5,7)-1].slice(0,3)}`,st:Math.round(PROD.out/Math.max(PROD.in,1)*100),gradeC:PROD.grade[2]};
 window.GODA_LIVE={belum:LB.belum,alert:LIVE.task.alert};
 
 /* fill the data-driven spots in the static markup */
 {const T=LIVE.task,V={day:LD.d,date:LD.short,dshort:LD.d+' Des',sdDone:SD.done,sdTot:fmt(SD.tot),sdPct:SD.pct+'%',sdFrac:SD.done+'/'+SD.tot,lbFrac:LB.pasang+'/'+LB.tot,lbPct:Math.round(LB.p*100)+'%',
-  lbPasang:LB.pasang,lbBelum:LB.belum,lbSiap:LB.siap,lbKirim:LB.kirim,tkAlert:T.alert,tkDone:T.selesai,tkAll:T.todo+T.jalan+T.review+T.selesai};
+  lbPasang:LB.pasang,lbBelum:LB.belum,lbSiap:LB.siap,lbKirim:LB.kirim,tkAlert:T.alert,tkDone:T.selesai,tkAll:T.todo+T.jalan+T.review+T.selesai,
+  pAlert:fmt(PR.alertOps),pValid:fmt(PR.valid),pPer:PR.per,pPaid:rp(PR.paid),pPending:fmt(PR.pending),pStore:fmt(PR.store),pInvalid:fmt(PR.invalid),pOut:fmt(PR.out),pST:PR.st+'%',pIn:fmt(PR.in),pGps:fmt(PR.gpsValid),pGpsAvg:PR.gpsAvg,pStok:fmt(PR.stok),pScanAlert:fmt(PR.scanAlert),pDelTot:fmt(PR.deletedTot),pGpsInv:fmt(PR.gpsInvalid),pWait:fmt(PR.waiting)};
  document.querySelectorAll('[data-lv]').forEach(e=>e.textContent=V[e.dataset.lv]);
  document.querySelectorAll('[data-lvd]').forEach(e=>e.setAttribute('stroke-dasharray',Math.round((e.dataset.lvd==='lb'?LB.p:SD.p)*100)+' 100'));
  document.querySelectorAll('[data-lvw]').forEach(e=>e.style.width=SD.pct+'%');}
@@ -669,7 +672,7 @@ const radar=holoCanvas(document.getElementById('ring'),(g,W,H,t)=>{
 ringSel.addEventListener('change',radar.redraw);
 
 /* ---- Sell out & stok: sell in -> stok di store -> sell out, particles scaled to the volumes ---- */
-const FLOW={in:614,stok:10604,out:442,alert:129};
+const FLOW={in:PR.in,stok:PR.stok,out:PR.out,alert:PR.scanAlert};
 holoCanvas(document.getElementById('soHolo'),(g,W,H,t)=>{
   const C='#38d6ff',V='#9d8cff',G='#3df07a',y=H*.56,A=[W*.11,y],B=[W*.5,y],D=[W*.89,y],nr=Math.min(H*.2,W*.07);
   const q=(p0,p1,k)=>{const cxp=(p0[0]+p1[0])/2,cyp=y-H*.32,u=1-k;return [u*u*p0[0]+2*u*k*cxp+k*k*p1[0],u*u*p0[1]+2*u*k*cyp+k*k*p1[1]];};
@@ -705,7 +708,7 @@ document.getElementById('segleg').innerHTML=SEG.map(s=>`<span><i style="backgrou
 
 /* stores */
 const JAWA=['Jawa Barat','Jawa Tengah','Jawa Timur','DKI Jakarta','Banten','Daerah Istimewa Yogyakarta'];
-const STORES=[['PATROL','GD03-240001','Billy Jaya','Jawa Barat',18,102,2950000],['GARUDA E BIKE DEMAK','GD05-250097','Garuda E-Bike','Jawa Tengah',12,47,1750000],['PEKANBARU','GD12-240007','PT Bangun Elektrik Sejahtera','Riau',11,50,1800000],['MENTAWA BARU 2','GD11-240011','Fells Collection','Kalimantan Tengah',10,50,1250000],['SEI RAMPAH - MEDAN','GD12-240008','PT Goda Sumatera Jaya','Sumatera Utara',9,77,950000],['KENDARI 3 - MANADO CELL','GD10-240015','CV Langkah Baru Sukses','Sulawesi Tenggara',8,70,900000],['MEGA ELEKTRONIK','GD06-260104','Anton Wijaya','-',8,97,300000],['POLEWALI MANDAR','GD10-240006','CV Visi Maju Teknologi','Sulawesi Barat',8,100,1250000],['BINJAI - MEDAN','GD12-240012','PT Goda Sumatera Jaya','Aceh',7,60,950000],['MINDAKA TEGAL','GD05-250058','CV Goda Gemilang','Jawa Tengah',7,20,600000]];
+const STORES=PR.stores;
 let tf='all';const tsearch=document.getElementById('tsearch'),gsearch=document.getElementById('gsearch');
 const drawTable=()=>{const q=(tsearch.value||gsearch.value).trim().toLowerCase();
   const rows=STORES.filter(s=>(tf==='all'||(tf==='jawa')===JAWA.includes(s[3]))&&(!q||s.join(' ').toLowerCase().includes(q)));
@@ -714,7 +717,7 @@ document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.c
 tsearch.addEventListener('input',drawTable);
 
 /* areas */
-const AREAS=[['Jawa Tengah',51,64,8700000],['Jawa Timur',38,51,5850000],['Sumatera Utara',20,47,5750000],['Lampung',33,37,4150000],['Jawa Barat',22,33,5150000],['Tanpa area',45,29,2850000],['Aceh',13,26,3550000],['Kalimantan Tengah',11,21,2150000],['DKI Jakarta',10,21,3000000],['Sumatera Selatan',17,19,2800000],['Riau',4,12,1800000],['Sulawesi Selatan',8,9,1050000],['Sulawesi Barat',3,9,1400000],['Bangka Belitung',5,8,1300000]];
+const AREAS=PR.areas;
 /* GODA Insights: hologram map of Indonesia with GODA store regions (from AREAS) */
 {const cv=document.getElementById('holo');if(cv){
 const M=IDMAP,ctx=cv.getContext('2d');
@@ -790,13 +793,13 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>e[0].isIntersect
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{base=null;if(layout())frame(performance.now());});
 }}
-const amax=Math.max(...AREAS.map(a=>a[2]));
-const drawAreas=()=>{const q=gsearch.value.trim().toLowerCase();const list=AREAS.filter(a=>!q||a[0].toLowerCase().includes(q));
+const amax=Math.max(1,...AREAS.map(a=>a[2]));
+const drawAreas=()=>{const q=gsearch.value.trim().toLowerCase();const list=q?AREAS.filter(a=>a[0].toLowerCase().includes(q)):AREAS.slice(0,14);
   document.getElementById('bars').innerHTML=list.length?list.map(a=>`<div class="bar"><span class="nm" title="${esc(a[0])} · ${a[1]} store">${esc(a[0])}</span><span class="tr"><i style="width:${a[2]/amax*100}%"></i></span><span class="n">${a[2]}</span><span class="k">${rp(a[3])}</span></div>`).join(''):'<p class="lab">Tidak ada area yang cocok.</p>';};
 
 /* units */
-const UNITS=[['Goda Sky',7502,1961,5508,29],['Goda Try Lite',6111,1841,4244,17],['Goda Aura',5516,1693,3808,12],['Goda Lemon',5424,1363,3994,47],['Try Lite NEW',2855,1201,1653,0],['Apollo Lite',1223,462,761,0],['G16 Sunray',1011,360,649,0],['Goda Cyber',597,226,359,7],['GD002X',593,234,354,0],['G11 Obelisk',452,256,196,0]];
-const umax=UNITS[0][1];
+const UNITS=PR.units;
+const umax=Math.max(1,...UNITS.map(u=>u[1]));
 const drawUnits=()=>{const q=gsearch.value.trim().toLowerCase();const list=UNITS.filter(u=>!q||u[0].toLowerCase().includes(q));
   document.getElementById('units').innerHTML=list.length?list.map(u=>`<div class="u"><span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u[0])}</span><span class="tr" style="width:${Math.max(u[1]/umax*100,8)}%" title="In stock ${fmt(u[2])} · sold out ${fmt(u[3])} · deleted ${u[4]}"><i style="flex:${u[2]};background:var(--teal)"></i><i style="flex:${u[3]};background:#3a3a46"></i><i style="flex:${u[4]};background:var(--amber)"></i></span><span class="n" style="text-align:right;font-variant-numeric:tabular-nums">${fmt(u[1])}</span></div>`).join(''):'<p class="lab">Tidak ada unit yang cocok.</p>';};
 gsearch.addEventListener('input',()=>{drawTable();drawAreas();drawUnits();});
@@ -822,10 +825,10 @@ document.getElementById('cal').innerHTML=CAL.map(c=>`<div><span class="d">${esc(
 const ANS={
  prioritas:['Apa yang harus aku prioritaskan minggu ini?',`Fokus minggu ini:<ul><li><b>Lightbox lewat tenggat</b>: ${LB.pasang}/${LB.tot} terpasang, ${LB.siap} toko materialnya sudah diterima.</li><li><b>${SD.aksi} hasil sidak</b> menunggu persetujuan: ${SD.aksiTxt}.</li><li><b>${SD.sisa} titik</b> belum disidak, butuh ±${SD.perDay} titik per hari sampai 31 Des.</li><li><b>16 reimburse renovasi</b> tim Ifan jatuh tempo hari ini.</li><li>Susun <b>blok KPI SPV</b> dan samakan target service center (20 vs 50).</li></ul>`],
  sidak:['Bagaimana progres sidak Desember?',`Sidak <b>${SD.done} dari ${SD.tot} titik (${SD.pct}%)</b>, termasuk ${SD.rapel} tunggakan November yang dirapel ke Desember. Jawa ${SD.wil[0]} titik (1–31 Des), Luar Jawa ${SD.wil[1]} titik (1 Nov–31 Des). Rekap per AM (toko renovasi dikeluarkan): ${SD.amDone}/${SD.amTot} kunjungan (${SD.amPct}%). Tugas sidak: ${SD.aksi} perlu aksi, ${SD.aktif} aktif, ${SD.telat} telat, ${SD.selesai} selesai.`],
- komisi:['Status komisi periode ini?',`Komisi valid <b>Rp 14.050.000</b>, belum ada yang dibayar (Rp 0). Ada <b>353 komisi pending</b> dan 8 invalid. Area tertinggi: Jawa Tengah Rp 8.700.000, Jawa Timur Rp 5.850.000, Sumatera Utara Rp 5.750.000.`],
+ komisi:['Status komisi periode ini?',`Komisi valid <b>${rp(PR.valid)}</b> (${PR.per}), dibayar ${rp(PR.paid)}. Ada <b>${fmt(PR.pending)} komisi pending</b> dan ${fmt(PR.invalid)} invalid. Area tertinggi: ${[...AREAS].sort((a,b)=>b[3]-a[3]).slice(0,3).map(a=>a[0]+' '+rp(a[3])).join(', ')}.`],
  handover:['Apa yang masih terbuka dari handover?',`Handover 20/20 poin OK (18 Nov). Yang masih terbuka: KPI SPV, nego 3 vendor, settlement pinjaman dana SC, target SC 20 vs 50, vendor backup Sumut, dan wilayah tambahan Mufid.`],
  lightbox:['Bagaimana progres pemasangan lightbox?',`Baru <b>${LB.pasang} dari ${LB.tot} store (${pc1(LB.p)})</b>, tenggat 30 Nov sudah lewat. <b>${LB.siap} toko</b> materialnya sudah diterima tapi belum dipasang, ${LB.kirim} masih dikirim. AM 0%: ${LB.zero.length?listN(LB.zero.map(r=>short(r[0]))):'tidak ada'}. Tertinggi: ${listN(LB.top.map(r=>short(r[0])))} ${pc1(LB.best)}.`],
- stok:['Bagaimana posisi stok?',`<b>10.604 unit</b> ada di store, sell in 614 dan sell out 442 unit sepanjang 1–4 Des. Stok terbesar: Goda Sky 1.961, Goda Try Lite 1.841, Goda Aura 1.693. Ada 129 alert, mayoritas 124 unit deleted.`],
+ stok:['Bagaimana posisi stok?',`<b>${fmt(PR.stok)} unit</b> ada di store, sell in ${fmt(PR.in)} dan sell out ${fmt(PR.out)} unit sepanjang ${PR.per} (sell-through ${PR.st}%). Stok terbesar: ${[...UNITS].sort((a,b)=>b[2]-a[2]).slice(0,3).map(u=>u[0]+' '+fmt(u[2])).join(', ')}. Ada ${fmt(PR.scanAlert)} alert stok &amp; scan, ${fmt(PR.deletedTot)} unit deleted dan ${fmt(PR.gpsInvalid)} GPS invalid.`],
  vendor:['Bagaimana aturan SLA vendor?',`SLA: Service Center 2 bulan, Goda Store 1 bulan, Papan Nama 2 minggu, Goda Area 10 hari. Telat vendor didenda <b>2%/hari</b>; AM telat feedback didenda <b>Rp50.000/toko/hari</b>.`]};
 const chat=document.getElementById('chat');
 const show=k=>{const a=ANS[k];chat.innerHTML=`<div class="q">${esc(a[0])}</div><div class="ans"><span class="orb"></span><div>${a[1]}</div></div>`;
@@ -880,14 +883,14 @@ const FUS=[
   todo:['Minta Intan cek resi/ekspedisi per toko dan tanggal estimasi tiba.','Untuk Prendi (19 toko, jalur vendor): konfirmasi langsung ke vendor pengirim.'],pic:'Intan + vendor',msg:()=>`Halo Intan, tolong bantu cek status ${LB.kirim} kiriman kulit lightbox yang masih "Dikirim": ${LB.transit.map(r=>short(r[0])+' '+r[2]).join(', ')}. Butuh nomor resi dan estimasi tiba per toko hari ini, terutama 19 toko Prendi lewat vendor. Terima kasih.`},
  {p:'a',pl:'Hari ini',t:`Approve ${SD.aksi} hasil sidak & jaga ritme ${SD.perDay} titik/hari`,why:`Sidak baru ${SD.done}/${SD.tot} (${SD.pct}%) dengan sisa ${SD.left} hari; ${SD.aksi} hasil sidak menunggu aksi di Tugas Sidak (${SD.aksiTxt}).`,
   todo:[`Approve/revisi ${SD.aksi} hasil sidak di tab Tugas Sidak (Goda Branding).`,`Bagi kuota sidak mingguan per RM/AM (±${SD.perWeek} titik/minggu).`,`Mulai dari Jawa (batas 31 Des, ${SD.wil[0]} titik) dan ${SD.rapel} tunggakan November.`,`Rekap per AM: ${SD.amDone}/${SD.amTot} kunjungan (${SD.amPct}%), toko renovasi tidak dihitung.${SD.zero.length?' AM 0%: '+listN(SD.zero.map(r=>short(r[0])))+' ('+SD.zero.reduce((t,r)=>t+r[1],0)+' target).':''}`],pic:'Reza, RM',msg:()=>`Rekan RM & AM, progres sidak branding Desember baru ${SD.done} dari ${SD.tot} titik (${SD.pct}%), sisa ${SD.left} hari. Supaya selesai 31 Des kita butuh ±${SD.perDay} titik per hari (±${SD.perWeek} per minggu). Mohon tiap AM kirim jadwal sidak minggu ini hari ini, prioritas titik Jawa (batas 31 Des). Terima kasih.`},
- {p:'a',pl:'Minggu ini',t:'Komisi: 353 pending, belum ada yang dibayar',why:'Komisi valid Rp 14.050.000 periode 1–4 Des, paid Rp 0; 8 komisi invalid.',
-  todo:['Minta Intan & Finance jadwal verifikasi dan pencairan.','Kirim daftar 8 komisi invalid ke AM terkait untuk diperbaiki.'],pic:'Intan, Finance',msg:()=>`Halo Intan, di GODA-PRODUCTION ada 353 komisi pending dan 8 invalid (valid Rp 14.050.000, belum ada yang dibayar). Bisa dibantu jadwal verifikasi & pencairannya minggu ini, dan daftar 8 komisi invalid untuk diteruskan ke AM? Terima kasih.`},
+ {p:'a',pl:'Minggu ini',t:`Komisi: ${fmt(PR.pending)} pending, ${PR.paid?'dibayar '+rp(PR.paid):'belum ada yang dibayar'}`,why:`Komisi valid ${rp(PR.valid)} periode ${PR.per}, paid ${rp(PR.paid)}; ${fmt(PR.invalid)} komisi invalid.`,
+  todo:['Minta Intan & Finance jadwal verifikasi dan pencairan.',`Kirim daftar ${fmt(PR.invalid)} komisi invalid ke AM terkait untuk diperbaiki.`],pic:'Intan, Finance',msg:()=>`Halo Intan, di GODA-PRODUCTION ada ${fmt(PR.pending)} komisi pending dan ${fmt(PR.invalid)} invalid (valid ${rp(PR.valid)}, dibayar ${rp(PR.paid)}, periode ${PR.per}). Bisa dibantu jadwal verifikasi & pencairannya minggu ini, dan daftar ${fmt(PR.invalid)} komisi invalid untuk diteruskan ke AM? Terima kasih.`},
  {p:'r',pl:'Hari ini',t:'16 reimburse renovasi Ifan jatuh tempo hari ini',why:'Task GOKS: reimburse Hallo Permai, EV Megu, Juragan 88, Laris Imam Jaya, dll. masih To Do.',
   todo:['Cek ke Ifan mana yang tertahan di OA/approval SPV.','Approve OA yang sudah lengkap hari ini.'],pic:'Ifan, Reza',msg:()=>`Fan, ada 16 task reimburse renovasi toko jatuh tempo hari ini di GOKS (Hallo Permai, EV Megu, Juragan 88, dll.). Mana yang sudah masuk OA dan tinggal approval saya? Kirim daftarnya ya, saya bantu proses hari ini.`},
  {p:'',pl:'Minggu ini',t:'Rapikan data: jumlah toko berbeda antar file',why:'Dashboard lightbox 334 store, pendataan 329 toko, rekap AM 289 toko; Batara & Elvan belum ada di Rekap AM; 11 toko belum didata DX.',
   todo:['Tetapkan satu master list toko (Official Store) dan sinkronkan.','Lengkapi DX untuk Jatim 5, Sulsel 2, dan 4 provinsi lain.'],pic:'Intan, Retail Specialist',msg:()=>`Intan, jumlah toko di file Data Lightbox belum sinkron: dashboard 334, pendataan 329, rekap AM 289 (Batara & Elvan belum masuk Rekap AM). Tolong samakan ke master Official Store dan lengkapi data DX 11 toko yang belum terisi (Jatim 5, Sulsel 2, Kalteng, Sulteng, Sultra, Sulut). Terima kasih.`},
- {p:'',pl:'Minggu ini',t:'Grade toko: 385 dari 392 store masih Grade C',why:'Avg progress grade 0%; 62 dokumentasi store masih pending.',
-  todo:['Tagih 62 dokumentasi pending ke AM.','Prioritaskan training on-site (project 9) ke toko grade waspada/kritis.'],pic:'Mufid, Putra, Raka',msg:()=>`Rekan tim, dari GODA-PRODUCTION: 385 dari 392 store masih Grade C dan 62 dokumentasi store pending. Mufid tolong siapkan daftar toko kritis minggu ini, Putra & Raka susun jadwal training on-site untuk toko-toko itu. Terima kasih.`},
+ {p:'',pl:'Minggu ini',t:`Grade toko: ${fmt(PR.gradeC)} dari ${fmt(PR.store)} store masih Grade C`,why:`Grade A ${PR.grade[0]}, B ${PR.grade[1]}, C ${PR.grade[2]}, D ${PR.grade[3]}; ${fmt(PR.dok)} dokumentasi store masih pending.`,
+  todo:[`Tagih ${fmt(PR.dok)} dokumentasi pending ke AM.`,'Prioritaskan training on-site (project 9) ke toko grade waspada/kritis.'],pic:'Mufid, Putra, Raka',msg:()=>`Rekan tim, dari GODA-PRODUCTION: ${fmt(PR.gradeC)} dari ${fmt(PR.store)} store masih Grade C dan ${fmt(PR.dok)} dokumentasi store pending. Mufid tolong siapkan daftar toko kritis minggu ini, Putra & Raka susun jadwal training on-site untuk toko-toko itu. Terima kasih.`},
  {p:'',pl:'Minggu ini',t:'Tutup follow up handover',why:'KPI SPV belum disusun, target service center beda (20 vs 50), nego 3 vendor, pinjaman dana SC, vendor backup Sumut.',
   todo:['Susun blok KPI SPV dan sahkan ke Pak Dewangga.','Konfirmasi angka target SC (20 atau 50) sebelum dipakai di KPI.'],pic:'Reza, Dewangga',msg:()=>`Pak Dewangga, mohon waktu 15 menit minggu ini untuk: (1) mengesahkan blok KPI SPV Retail sisa Nov–Des, (2) konfirmasi target ekspansi service center: 20 store akhir 2026 atau 50 store, (3) wilayah tambahan Mufid & trainer Kalimantan/Sulawesi. Terima kasih.`}
 ];
