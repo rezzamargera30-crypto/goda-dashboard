@@ -8,6 +8,10 @@
     {
       "source": "/",
       "destination": "/api/page"
+    },
+    {
+      "source": "/deck",
+      "destination": "/api/deck"
     }
   ],
   "functions": {
@@ -22,6 +26,9 @@
     },
     "api/admin.js": {
       "includeFiles": "data/**"
+    },
+    "api/deck.js": {
+      "includeFiles": "{app,data}/**"
     }
   },
   "headers": [
