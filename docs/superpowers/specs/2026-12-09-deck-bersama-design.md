@@ -1,6 +1,6 @@
 # Deck Bersama + Edit lewat AI — Rancangan
 
-Tanggal: 9 Des 2026 · Pemilik: Capt (SPV Retail) · Status: diperbarui dengan jawaban Capt, menunggu persetujuan
+Tanggal: 9 Des 2026 · Pemilik: Capt (SPV Retail) · Status: disetujui Capt, versi pertama dibangun (antrean)
 
 ## Tujuan dan alasannya
 
@@ -222,3 +222,18 @@ yang sama, sehingga file PPT terlihat sama dengan di dashboard.
 ## Masih terbuka
 
 - Tema Summary 2026 (Capt sedang mencari ide). Tidak menghalangi pembangunan.
+
+## Perubahan 9 Des: antrean, bukan Claude API
+
+Capt memilih tanpa biaya API. Alur versi pertama:
+
+1. Tim mengetik permintaan di `/deck`. `api/deck-api.js` memeriksa login, hak edit divisi dan kuota
+   (25/hari, Capt tanpa batas), lalu menyimpan ke `deck_request` beserta potongan data yang sudah
+   disaring untuk akun itu (`lib/deck.js`).
+2. Jadwal Claude (cloud, tiap jam 07.00–22.00 WIB) membaca antrean lewat konektor Supabase,
+   menyusun slide, lalu memanggil `deck_apply` (validasi jenis slide, simpan versi) atau `deck_fail`.
+3. `/deck/tampil` menampilkan deck Summary 2026 dengan slide semua divisi; `/deck` adalah ruang kerja.
+
+Waktu tunggu paling lama ±70 menit. Jalur laptop tiap 5 menit menyusul setelah Claude Code CLI
+terpasang di laptop. Tabel `ai_usage`/`ai_quota` belum dibuat: kuota dihitung dari `deck_request`.
+Ekspor PPT dan panel Capt (tema, hak edit, kuota per orang) masuk tahap berikutnya.
