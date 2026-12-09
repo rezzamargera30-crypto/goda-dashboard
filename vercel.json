@@ -35,7 +35,8 @@
       "includeFiles": "{app,data,public/deck-assets}/**"
     },
     "api/deck-api.js": {
-      "includeFiles": "{app,data}/**"
+      "includeFiles": "{app,data}/**",
+      "maxDuration": 30
     }
   },
   "headers": [

@@ -66,6 +66,43 @@ textarea:focus{outline:none;border-color:var(--c,var(--teal))}
 dialog{border:0;padding:0;background:transparent;max-width:min(1280px,96vw);width:96vw}
 dialog::backdrop{background:#000c}
 dialog .th{cursor:default}
+.live{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lhead b{font:700 13px Rajdhani,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.lv{display:inline-flex;align-items:center;gap:7px;font:700 11px Rajdhani,sans-serif;letter-spacing:.18em;color:#7dffb5;text-transform:uppercase}
+.lv i{width:8px;height:8px;border-radius:50%;background:#7dffb5;box-shadow:0 0 10px #7dffb5;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.lhead .sp{flex:1}
+.stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:radial-gradient(1000px 600px at 80% 10%,#0f2a55 0,transparent 60%),radial-gradient(circle at 20% 90%,#0b1d3d 0,transparent 50%),#03060c}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 68% 14%,#fff6 50%,transparent),radial-gradient(1.4px 1.4px at 82% 66%,#fff7 50%,transparent),radial-gradient(1px 1px at 33% 72%,#fff5 50%,transparent),radial-gradient(1px 1px at 52% 40%,#fff4 50%,transparent),radial-gradient(1.2px 1.2px at 91% 30%,#fff6 50%,transparent);pointer-events:none}
+.stage .in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;--ac:#4a8cff}
+.stage .in>div{animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}}
+.tsl{position:absolute;inset:0;padding:300px 120px 0}
+.tsl .k{font:600 22px Rajdhani,sans-serif;letter-spacing:.45em;color:#4a8cff;text-transform:uppercase}
+.tsl h3{font:700 170px/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:24px 0 0;color:#fff}
+.tsl .bar{height:4px;width:260px;background:linear-gradient(90deg,#4a8cff,transparent);margin:40px 0;box-shadow:0 0 18px #4a8cff}
+.tsl .chip{display:inline-flex;gap:12px;align-items:center;padding:12px 22px;border:1px solid #4a8cff88;border-radius:999px;font:600 24px Rajdhani,sans-serif;letter-spacing:.18em;color:#dfe6f2}
+.tsl .chip i{width:11px;height:11px;border-radius:50%;background:#ff3d55;box-shadow:0 0 12px #ff3d55}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid #ffffff30;background:#0009;color:#fff;font-size:20px;cursor:pointer;z-index:3}
+.nav.p{left:10px}.nav.n{right:10px}
+.cnt{position:absolute;right:12px;bottom:10px;font:700 12px Orbitron,sans-serif;color:#fff;background:#0009;padding:3px 9px;border-radius:8px;z-index:3}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#7dffb5;color:#04101f;font:700 12.5px Manrope,sans-serif;padding:6px 14px;border-radius:999px;z-index:4;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+.dd{position:relative;display:inline-block}
+.dd .menu{position:absolute;right:0;top:calc(100% + 6px);background:#0e1828;border:1px solid #ffffff22;border-radius:12px;padding:6px;display:none;z-index:9;min-width:220px}
+.dd.on .menu{display:block}
+.dd .menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:500 13.5px Manrope,sans-serif;padding:9px 10px;border-radius:8px;cursor:pointer}
+.dd .menu button:hover{background:#ffffff0d}
+.blk{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.blk h3{font:700 12px Rajdhani,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.blk p{font-size:12.5px;color:var(--mute);margin:0 0 10px}
+input[type=url],input[type=text]{width:100%;background:#060d18;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);font:500 14px Manrope,sans-serif;padding:10px 12px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.files span{font-size:12px;background:#0e1828;border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:inline-flex;gap:6px;align-items:center}
+.files span button{background:none;border:0;color:#ff8a9a;cursor:pointer;padding:0}
+.prog{height:4px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:6px;display:none}.prog i{display:block;height:100%;width:0;background:var(--teal)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
 @media(max-width:980px){.main{grid-template-columns:1fr}#side{order:-1}.folders{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
 @media(max-width:520px){.wrap{padding:16px 12px 40px}.thumbs{grid-template-columns:1fr}.fold b{font-size:19px}}
 </style>
@@ -77,8 +114,13 @@ dialog .th{cursor:default}
     <span class="sp"></span>
     <span class="who" id="who"></span>
     <a class="btn pri" href="/deck/tampil" target="_blank" rel="noopener">▶ Tampilkan Deck</a>
+    <div class="dd" id="dd"><button class="btn" id="ddb">⬇ Unduh PPT</button><div class="menu"><button data-ppt="div">PPT divisi ini</button><button data-ppt="all">PPT semua divisi (deck lengkap)</button></div></div>
     <a class="btn" href="/">Dashboard</a>
   </header>
+  <section class="live">
+    <div class="lhead"><span class="lv"><i></i>Live</span><b id="lvTitle">Deck</b><span class="sp"></span><span class="q" id="lvTime"></span><a class="btn sm" href="/deck/tampil" target="_blank" rel="noopener">Layar penuh</a></div>
+    <div class="stage" id="stage"><div class="in" id="stageIn"></div><button class="nav p" id="prev" aria-label="Sebelumnya">‹</button><button class="nav n" id="next" aria-label="Berikutnya">›</button><span class="cnt" id="cnt"></span><span class="toast" id="toast">Slide diperbarui</span></div>
+  </section>
   <h1>Ruang kerja divisi</h1>
   <p class="lead">Ketik saja slide yang kamu butuhkan. Agen divisimu menyusunnya dengan data dashboard terbaru dan tema Capt. Bagian divisi lain bisa dilihat sebagai contoh.</p>
   <div class="folders" id="folders"></div>
@@ -87,8 +129,8 @@ dialog .th{cursor:default}
     <aside class="card" id="side"></aside>
   </div>
 </div>
-<dialog id="big"><div class="th" id="bigIn"><div class="in"></div></div></dialog>
 <script src="/deck-assets/render.js"></script>
+<script src="/deck-assets/deck-tools.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -97,60 +139,153 @@ const EX={
  'trainer-area':['Ringkas progres sidak AM di area kami dalam 4 poin','Tabel lightbox per AM area kami','Dua kolom: capaian vs kendala training Desember'],
  'admin-retail':['Slide angka komisi valid, dibayar, pending dan invalid','Tabel status task GOKS: to do, berjalan, review, alert','Grafik donut kategori titik sidak yang sudah selesai'],
  'design-3d':['Progres sidak branding per kategori dalam grafik donut','Tabel AM area kami: target sidak vs sudah disidak','Poin rencana standarisasi display 2027']};
-let S=null,cur=null,timer=null;
-const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})};
 const ST={antre:'⏳ Antre',proses:'⚙️ Dikerjakan',selesai:'✅ Jadi',gagal:'⚠️ Gagal'};
+const KIND={'impor-link':'🔗 ','impor-file':'📄 ',gambar:'🖼 ',prompt:''};
+let S=null,cur=null,timer=null,slideI=0,seen={},att=[];
+const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})};
+const canEdit=d=>S.me.capt||S.me.div===d;
+const sec=d=>S.sections.find(x=>x.div===d)||{slides:[],version:0};
+const fileUrl=p=>'/api/deck-api?a=file&p='+encodeURIComponent(p);
+function fit(){document.querySelectorAll('.th .in,.stage .in').forEach(el=>{el.style.transform=`scale(${el.parentElement.clientWidth/1920})`;});}
+
 async function load(){
   const r=await fetch('/api/deck-api?a=state',{cache:'no-store'});
   if(r.status===401){location.href='/login';return;}
-  const j=await r.json();if(!r.ok){$('thumbs').innerHTML=`<div class="empty">${esc(j.error||'Gagal memuat')}</div>`;return;}
-  S=j;if(!cur)cur=(location.hash.slice(1)in S.divs)?location.hash.slice(1):(S.me.div||'retail-specialist');
-  $('who').textContent=S.me.name;draw();
-  clearTimeout(timer);if(S.requests.some(x=>x.status==='antre'||x.status==='proses'))timer=setTimeout(load,60000);
+  const j=await r.json().catch(()=>({}));if(!r.ok){$('thumbs').innerHTML=`<div class="empty">${esc(j.error||'Gagal memuat')}</div>`;return;}
+  const first=!S;S=j;if(!cur)cur=(location.hash.slice(1)in S.divs)?location.hash.slice(1):(S.me.div||'retail-specialist');
+  $('who').textContent=S.me.name;
+  const v=sec(cur).version,changed=!first&&seen[cur]!==undefined&&seen[cur]!==v;
+  S.sections.forEach(x=>seen[x.div]=x.version);
+  if(first||changed){draw(changed);}else{drawFolders();side();}
+  $('lvTime').textContent='Dicek '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  clearTimeout(timer);timer=setTimeout(load,document.hidden?60000:20000);
 }
-const canEdit=d=>S.me.capt||S.me.div===d;
-const sec=d=>S.sections.find(x=>x.div===d)||{slides:[]};
-function fit(){document.querySelectorAll('.th .in').forEach(el=>{el.style.transform=`scale(${el.parentElement.clientWidth/1920})`;});}
-function draw(){
+function drawFolders(){
   $('folders').innerHTML=Object.entries(S.divs).map(([k,d])=>`<button class="fold${k===cur?' on':''}" style="--c:#${d.color}" data-d="${k}"><span class="ag">${esc(d.agent)}</span><b>${esc(d.name)}</b><div class="m"><span>${sec(k).slides.length} slide</span><span class="tag${canEdit(k)?' ed':''}">${canEdit(k)?'Bisa diedit':'Lihat saja'}</span></div></button>`).join('');
-  document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{cur=b.dataset.d;history.replaceState(null,'','#'+cur);draw();});
-  const D=S.divs[cur],s=sec(cur);document.documentElement.style.setProperty('--c','#'+D.color);
-  $('secTitle').textContent='Slide '+D.name;
-  $('secMeta').textContent=s.updated_by&&s.version?`diubah ${ago(s.updated_at)}`:'';
-  $('thumbs').innerHTML=`<div class="th title" style="--c:#${D.color}"><span class="no">01</span><b>${esc(D.name)}</b><span>${esc(D.agent)} · slide judul otomatis</span></div>`+
-    (s.slides.length?s.slides.map((x,i)=>`<div class="th" data-i="${i}"><span class="no">${String(i+2).padStart(2,'0')}</span><div class="in">${DeckRender(x,{kick:D.name+' · '+D.agent})}</div></div>`).join('')
-    :`<div class="empty">Belum ada slide.${canEdit(cur)?' Ketik permintaan di samping untuk membuat slide pertama.':''}</div>`);
-  document.querySelectorAll('.th[data-i]').forEach(el=>el.onclick=()=>{$('bigIn').querySelector('.in').innerHTML=DeckRender(s.slides[+el.dataset.i],{kick:D.name+' · '+D.agent});$('big').showModal();fit();});
-  side(D);fit();
+  document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{cur=b.dataset.d;slideI=0;att=[];history.replaceState(null,'','#'+cur);draw();});
 }
-function side(D){
-  const reqs=S.requests.filter(x=>x.div===cur);
-  const list=reqs.length?'<ul class="reqs">'+reqs.map(x=>`<li><div class="t">${esc(x.text)}</div>${x.reply?`<div class="r">${esc(x.reply)}</div>`:''}<div class="s"><span class="st ${x.status}">${ST[x.status]}</span><span>${S.me.capt?esc(x.u)+' · ':''}${ago(x.created_at)}</span></div></li>`).join('')+'</ul>':'<div class="q">Belum ada permintaan.</div>';
+// live stage: title slide + content slides of the open division
+function stageSlides(){const D=S.divs[cur];return [null,...sec(cur).slides].map(x=>x?DeckRender(x,{kick:D.name+' · '+D.agent}):`<div class="tsl"><div class="k">Modul divisi</div><h3>${esc(D.name)}</h3><div class="bar"></div><span class="chip"><i></i>${esc(D.agent)} · ONLINE</span></div>`);}
+function showStage(){const L=stageSlides();slideI=Math.max(0,Math.min(slideI,L.length-1));$('stageIn').innerHTML=L[slideI];$('cnt').textContent=String(slideI+1).padStart(2,'0')+' / '+String(L.length).padStart(2,'0');fit();}
+function draw(changed){
+  drawFolders();
+  const D=S.divs[cur],s=sec(cur);document.documentElement.style.setProperty('--c','#'+D.color);
+  $('lvTitle').textContent='Deck '+D.name+' · '+(s.slides.length+1)+' slide';
+  if(changed){slideI=s.slides.length;const t=$('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600);}
+  showStage();
+  $('secTitle').textContent='Slide '+D.name;
+  $('secMeta').textContent=s.version?`diubah ${ago(s.updated_at)}`:'';
+  $('thumbs').innerHTML=`<div class="th title" data-i="-1" style="--c:#${D.color};cursor:pointer"><span class="no">01</span><b>${esc(D.name)}</b><span>${esc(D.agent)} · slide judul otomatis</span></div>`+
+    (s.slides.length?s.slides.map((x,i)=>`<div class="th" data-i="${i}"><span class="no">${String(i+2).padStart(2,'0')}</span><div class="in">${DeckRender(x,{kick:D.name+' · '+D.agent})}</div></div>`).join('')
+    :`<div class="empty">Belum ada slide.${canEdit(cur)?' Ketik permintaan, impor link/file, atau upload gambar di samping.':''}</div>`);
+  document.querySelectorAll('.th[data-i]').forEach(el=>el.onclick=()=>{slideI=+el.dataset.i+1;showStage();$('stage').scrollIntoView({behavior:'smooth',block:'center'});});
+  side();fit();
+}
+function side(){
+  const D=S.divs[cur],reqs=S.requests.filter(x=>x.div===cur);
+  const list=reqs.length?'<ul class="reqs">'+reqs.map(x=>`<li><div class="t">${KIND[x.kind]||''}${esc(x.text)}</div>${(x.files||[]).length?`<div class="q">📎 ${x.files.map(f=>esc(f.name)).join(', ')}</div>`:''}${x.reply?`<div class="r">${esc(x.reply)}</div>`:''}<div class="s"><span class="st ${x.status}">${ST[x.status]}</span><span>${S.me.capt?esc(x.u)+' · ':''}${ago(x.created_at)}</span></div></li>`).join('')+'</ul>':'<div class="q">Belum ada permintaan.</div>';
   if(!canEdit(cur)){$('side').innerHTML=`<h2>Permintaan</h2><div class="view">👁 Bagian ${esc(D.name)} hanya bisa dilihat. Kamu bisa mengedit bagian divisimu sendiri.</div>`;return;}
+  if(document.activeElement&&$('side').contains(document.activeElement))return; // do not wipe what someone is typing
   const q=S.quota?`Sisa kuota hari ini: <b>${Math.max(0,S.quota.limit-S.quota.used)}</b> dari ${S.quota.limit}`:'Kuota: tanpa batas';
   $('side').innerHTML=`<h2>Minta ke ${esc(D.agent)}</h2>
    <textarea id="txt" maxlength="600" placeholder="Contoh: buat slide grafik sell out per area, 8 area teratas"></textarea>
+   <div class="files" id="attList"></div><div class="prog" id="prog1"><i></i></div>
    <div class="ex">${(EX[cur]||[]).map(e=>`<button type="button">${esc(e)}</button>`).join('')}</div>
-   <div class="row"><button class="btn pri" id="send">Kirim permintaan</button><span class="q">${q}</span></div>
-   <div class="msg" id="msg"></div>
-   <h2 style="margin-top:18px">Riwayat <button class="btn" id="undo" style="padding:5px 10px;font-size:12px"${sec(cur).version?'':' disabled'}>↶ Batalkan perubahan terakhir</button></h2>${list}
-   <p class="note">Permintaan masuk antrean dan dikerjakan otomatis oleh J.A.R.V.I.S paling lama ±1 jam. Angka hanya diambil dari data dashboard. Kalau datanya tidak ada, agen akan bilang.</p>`;
+   <div class="row"><button class="btn pri" id="send">Kirim permintaan</button><label class="btn sm" title="Gambar/file referensi, maks 35 MB">📎 Lampirkan file<input type="file" id="attIn" multiple hidden accept="image/*,.pdf,.pptx,.docx,.xlsx,.csv,.txt"></label></div>
+   <div class="q" style="margin-top:8px">${q}</div><div class="msg" id="msg"></div>
+   <div class="blk"><h3>⚡ Impor cepat (tanpa antrean)</h3>
+     <p>Punya materi sendiri? Isinya tidak diubah, hanya ditata ulang dengan tema GODA.</p>
+     <div class="row" style="flex-wrap:nowrap"><input type="url" id="link" placeholder="Tempel link presentasi / halaman HTML"><button class="btn sm" id="impLink">Impor</button></div>
+     <div class="row" style="margin-top:8px"><label class="btn sm">📄 Impor file PPTX<input type="file" id="pptIn" accept=".pptx" hidden></label></div>
+     <p style="margin-top:8px">Dari Canva: <b>Bagikan → Unduh → PowerPoint</b>, lalu pakai Impor file PPTX. Link Canva biasa tidak bisa dibaca langsung, jadi masuk antrean.</p>
+     <div class="msg" id="msg2"></div></div>
+   <div class="blk"><h3>🖼 Gambar jadi slide</h3>
+     <p>Upload 1–4 gambar (maks 35 MB per file), langsung jadi satu slide.</p>
+     <input type="text" id="imgTitle" placeholder="Judul slide, mis. Mockup Goda Store 2027" maxlength="120">
+     <div class="row" style="margin-top:8px"><label class="btn sm">Pilih gambar<input type="file" id="imgIn" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden></label><span class="q" id="imgN"></span></div>
+     <div class="prog" id="prog2"><i></i></div><div class="msg" id="msg3"></div></div>
+   <h2 style="margin-top:18px">Riwayat <button class="btn sm" id="undo"${sec(cur).version?'':' disabled'}>↶ Batalkan perubahan terakhir</button></h2>${list}
+   <p class="note">Permintaan prompt masuk antrean dan dikerjakan otomatis oleh J.A.R.V.I.S paling lama ±1 jam. Impor dan gambar langsung masuk. Angka hanya diambil dari data dashboard.</p>`;
   document.querySelectorAll('.ex button').forEach(b=>b.onclick=()=>{$('txt').value=b.textContent;$('txt').focus();});
-  $('send').onclick=send;$('undo').onclick=undo;
+  $('send').onclick=send;$('undo').onclick=undo;$('impLink').onclick=impLink;
+  $('attIn').onchange=e=>attach([...e.target.files]);$('pptIn').onchange=e=>impPPT(e.target.files[0]);$('imgIn').onchange=e=>imgSlide([...e.target.files]);
+  drawAtt();
 }
+function drawAtt(){const el=$('attList');if(!el)return;el.innerHTML=att.map((f,i)=>`<span>📎 ${esc(f.name)}<button data-x="${i}" title="Hapus">✕</button></span>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{att.splice(+b.dataset.x,1);drawAtt();});}
 async function post(a,body){const r=await fetch('/api/deck-api?a='+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return {ok:r.ok,j};}
+const say=(id,t,c)=>{const m=$(id);if(m){m.className='msg'+(c?' '+c:'');m.textContent=t;}};
+// upload straight to storage with a one-time signed URL (big files never pass through our server)
+async function upload(file,bar){
+  if(file.size>35*1024*1024)throw new Error(file.name+' lebih dari 35 MB.');
+  const {ok,j}=await post('upload-url',{div:cur,name:file.name,size:file.size,type:file.type||'application/octet-stream'});
+  if(!ok)throw new Error(j.error||'Gagal menyiapkan upload.');
+  await new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',j.url);x.setRequestHeader('apikey',j.key);x.setRequestHeader('Content-Type',file.type);x.setRequestHeader('x-upsert','false');
+    x.upload.onprogress=e=>{if(bar&&e.lengthComputable){bar.style.display='block';bar.firstChild.style.width=(e.loaded/e.total*100)+'%';}};
+    x.onload=()=>x.status<300?res():rej(new Error('Upload gagal ('+x.status+').'));x.onerror=()=>rej(new Error('Upload gagal, cek koneksi.'));x.send(file);});
+  return {p:j.path,name:file.name,type:file.type,size:file.size};
+}
+async function attach(files){
+  for(const f of files){try{say('msg','Mengunggah '+f.name+'…');att.push(await upload(f,$('prog1')));drawAtt();say('msg','');}catch(e){say('msg',e.message,'err');}}
+  $('prog1').style.display='none';
+}
 async function send(){
-  const t=$('txt').value.trim(),m=$('msg');if(t.length<3){m.className='msg err';m.textContent='Tulis permintaanmu dulu.';return;}
-  $('send').disabled=true;m.className='msg';m.textContent='Mengirim…';
-  const {ok,j}=await post('request',{div:cur,text:t});
-  if(!ok){m.className='msg err';m.textContent=j.error||'Gagal mengirim.';$('send').disabled=false;return;}
-  await load();const m2=$('msg');m2.className='msg ok';m2.textContent='Masuk antrean ✓ Status akan berubah otomatis.';
+  const t=$('txt').value.trim();if(t.length<3){say('msg','Tulis permintaanmu dulu.','err');return;}
+  $('send').disabled=true;say('msg','Mengirim…');
+  const {ok,j}=await post('request',{div:cur,text:t,files:att});
+  if(!ok){say('msg',j.error||'Gagal mengirim.','err');$('send').disabled=false;return;}
+  att=[];document.activeElement.blur();await load();say('msg','Masuk antrean ✓ Status berubah otomatis.','ok');
+}
+async function impLink(){
+  const l=$('link').value.trim();if(!l){say('msg2','Tempel link dulu.','err');return;}
+  $('impLink').disabled=true;say('msg2','Membaca link…');
+  const {ok,j}=await post('import-link',{div:cur,link:l});$('impLink').disabled=false;
+  if(!ok){say('msg2',j.error||'Gagal impor.','err');return;}
+  document.activeElement.blur();await load();
+  say('msg2',j.queued?'Link tidak bisa dibaca langsung, jadi masuk antrean. '+(j.note||''):`${j.added} slide masuk mulai slide ${j.from} ✓`,j.queued?'':'ok');
+}
+// PPTX → our slide types, wording kept as is
+function pptToSlides(pages){
+  const out=[];
+  pages.forEach((p,i)=>{const t=(p.title||'Slide '+(i+1)).slice(0,140);
+    if(p.table&&p.table.length>1){const kol=p.table[0].slice(0,5),rows=p.table.slice(1);for(let r=0;r<rows.length;r+=8)out.push({type:'tabel',judul:t+(r?' (lanjutan)':''),kolom:kol,baris:rows.slice(r,r+8).map(x=>x.slice(0,5))});}
+    const b=p.body.filter(x=>!(p.table||[]).flat().includes(x));
+    for(let k=0;k<b.length;k+=6)out.push({type:'poin',judul:t+(k?' (lanjutan)':''),poin:b.slice(k,k+6)});
+    if(!b.length&&!(p.table&&p.table.length>1)&&p.title)out.push({type:'poin',judul:t,poin:[]});
+  });
+  return out.filter(s=>s.type!=='poin'||s.poin.length).slice(0,30);
+}
+async function impPPT(file){
+  if(!file)return;if(!window.DeckReadPPTX){say('msg2','Alat impor masih dimuat, coba lagi.','err');return;}
+  try{say('msg2','Membaca '+file.name+'…');const slides=pptToSlides(await DeckReadPPTX(file));
+    if(!slides.length)throw new Error('Tidak ada teks yang bisa dibaca di file ini.');
+    const {ok,j}=await post('import',{div:cur,kind:'impor-file',label:file.name,slides});
+    if(!ok)throw new Error(j.error||'Gagal impor.');await load();say('msg2',`${j.added} slide dari ${file.name} masuk mulai slide ${j.from} ✓`,'ok');
+  }catch(e){say('msg2',e.message,'err');}
+}
+async function imgSlide(files){
+  files=files.slice(0,4);if(!files.length)return;$('imgN').textContent=files.length+' gambar';
+  const title=($('imgTitle').value.trim()||'Galeri').slice(0,120);
+  try{const up=[];for(const f of files){say('msg3','Mengunggah '+f.name+'…');up.push(await upload(f,$('prog2')));}
+    const {ok,j}=await post('import',{div:cur,kind:'gambar',label:title,files:up,slides:[{type:'gambar',judul:title,gambar:up.map(u=>({p:u.p,ket:''}))}]});
+    if(!ok)throw new Error(j.error||'Gagal membuat slide.');document.activeElement.blur();await load();say('msg3','Slide gambar masuk ✓','ok');
+  }catch(e){say('msg3',e.message,'err');}
+  const p=$('prog2');if(p)p.style.display='none';
 }
 async function undo(){
   if(!confirm('Kembalikan slide '+S.divs[cur].name+' ke versi sebelumnya?'))return;
   const {ok,j}=await post('undo',{div:cur});if(!ok)alert(j.error||'Gagal');await load();
 }
-$('big').onclick=()=>$('big').close();
+// PPT download
+$('ddb').onclick=e=>{e.stopPropagation();$('dd').classList.toggle('on');};
+addEventListener('click',()=>$('dd').classList.remove('on'));
+document.querySelectorAll('[data-ppt]').forEach(b=>b.onclick=async()=>{
+  if(!window.DeckPPT){alert('Alat PPT masih dimuat, coba lagi sebentar.');return;}
+  const old=$('ddb').textContent;$('ddb').textContent='Menyiapkan PPT…';$('ddb').disabled=true;
+  try{await DeckPPT(S.sections,S.divs,b.dataset.ppt==='div'?cur:null,fileUrl);}catch(e){alert('Gagal membuat PPT: '+e.message);}
+  $('ddb').textContent=old;$('ddb').disabled=false;});
+$('prev').onclick=()=>{slideI--;showStage();};$('next').onclick=()=>{slideI++;showStage();};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){slideI++;showStage();}if(e.key==='ArrowLeft'){slideI--;showStage();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 addEventListener('resize',fit);load();
 </script>
 </body>

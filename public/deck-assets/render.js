@@ -47,6 +47,10 @@
         }
         return '<div class="ds-bars">' + d.map((x, i) => `<div class="c"><div class="b${rv ? ' rv' : ''}" style="--h:${Math.max(2, num(x.nilai) / max * 100)}%;--d:${i + 2}"><b>${fmt(x.nilai)}</b></div><span>${esc(x.label)}</span></div>`).join('') + '</div>';
       }
+      case 'gambar': {
+        const g = arr(s.gambar, 4), url = p => '/api/deck-api?a=file&p=' + encodeURIComponent(p);
+        return `<div class="ds-img n${g.length}">` + g.map((x, i) => `<figure${R(i + 2)}><img src="${esc(url(x.p))}" alt="${esc(x.ket || '')}" loading="lazy">${x.ket ? `<figcaption>${esc(x.ket)}</figcaption>` : ''}</figure>`).join('') + '</div>';
+      }
       case 'dua_kolom': {
         const col = (c, i) => `<div${RC('armor', i)}><h4>${esc(c && c.judul)}</h4><ul>${arr(c && c.poin, 6).map(y => `<li>${esc(y)}</li>`).join('')}</ul></div>`;
         return `<div class="ds-two">${col(s.kiri, 2)}${col(s.kanan, 3)}</div>`;
