@@ -62,7 +62,7 @@ module.exports = async (req, res) => {
     let html = dash.replace('<!--AGENT-->', agentBlock(agent, ['agents', 'lightbox', 'sidak-side', 'report', 'saran']))
       .replace('<!--AGENTNET-->', agent.id === 'jarvis' ? agentNet() : '');
     if (user.role !== 'superadmin') html = html.split('Capt.').join(greet).split('>C<').join('>' + esc((user.name || 'A')[0]) + '<');
-    html = html.replace('<!--USERBAR-->', `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
+    html = html.replace('<!--USERBAR-->', (user.role === 'superadmin' ? '<a class="chip" href="/deck" target="_blank" rel="noopener" title="Pratinjau Deck Summary 2026">Deck</a>' : '') + `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
     html = html.replace('<!--DECKLINK-->', user.role === 'superadmin' ? '<li><a href="/deck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Deck Summary 2026</a></li>' : '');
     return send(res, theme(brand(html, agent), agent));
   }
