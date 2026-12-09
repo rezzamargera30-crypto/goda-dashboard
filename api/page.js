@@ -43,7 +43,7 @@ function agentNet() {
 // put the agent's name on the page chrome
 const brand = (html, a) => a.id === 'jarvis' ? html : html
   .replace('<title>J.A.R.V.I.S |', `<title>${esc(a.name)} |`)
-  .replace('<span class="lt">J.A.R.V.I.S<small>', `<span class="lt">${esc(a.name)}<small>`)
+  .replace('<span class="lt">J.A.R.V.I.S<small>', `<span class="lt"${a.name.length > 12 ? ' style="letter-spacing:.12em"' : ''}>${esc(a.name)}<small>`)
   .replace('<small>J.A.R.V.I.S · ONLINE</small>', `<small>${esc(a.name)} · ONLINE · SUB-AGEN J.A.R.V.I.S</small>`)
   .replace('J.A.R.V.I.S online · SPV Retail GODA', `${esc(a.name)} online · ${esc(a.role)} GODA`);
 
