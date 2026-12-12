@@ -40,6 +40,10 @@
     },
     "api/live.js": {
       "includeFiles": "{app,data}/**"
+    },
+    "api/gebyar.js": {
+      "includeFiles": "data/**",
+      "maxDuration": 20
     }
   },
   "headers": [
