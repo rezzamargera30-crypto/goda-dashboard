@@ -7,6 +7,16 @@
 //   GEBYAR_SERVICE_KEY                     -> service_role / secret key project Gebyar
 //   GEBYAR_EMAIL + GEBYAR_PASSWORD         -> akun admin Gebyar (yang dipakai login di admin.html)
 const { currentUser, isAdmin, json } = require('../lib/auth');
+const store = require('../lib/store');
+
+// Cadangan tanpa akun di Vercel: angka total yang dikirim laptop (Chrome GODA yang sudah login
+// di admin Gebyar) ke Supabase dashboard, blok GEBYAR. Hanya total, tanpa rincian per tipe.
+async function dariLaptop() {
+  if (!store.sb) return null;
+  const [row] = await store.sb('dash_block?select=data,updated_at&name=eq.GEBYAR');
+  if (!row || !row.data || !row.data.total) return null;
+  return { tipe: row.data.tipe || [], per: row.data.per || {}, total: row.data.total, diambil: row.data.diambil || row.updated_at, sumber: 'laptop' };
+}
 
 const URL_ = 'https://pkhvjmsivrxmjkblylbw.supabase.co';
 const KUNCI = 'sb_publishable_HjzhGZdHkXuwi86vlhXPgw_hEpQFivV';
@@ -56,6 +66,7 @@ module.exports = async (req, res) => {
     if (!simpan || Date.now() - simpanAt > 60000) { simpan = rekap(await ambil()); simpanAt = Date.now(); }
     json(res, 200, simpan);
   } catch (e) {
+    if (e.kode === 'setup') { try { const d = await dariLaptop(); if (d) return json(res, 200, d); } catch (x) { /* lanjut ke pesan setup */ } }
     json(res, e.kode === 'setup' ? 503 : 502, { error: e.message, setup: e.kode === 'setup' });
   }
 };
