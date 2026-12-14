@@ -305,7 +305,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  .dock{display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:66px;border-radius:24px;align-items:center;justify-content:space-around;
   background:linear-gradient(180deg,#0a1a31f2,#06101ff2);border:1px solid #38d6ff33;box-shadow:0 0 30px -6px #38d6ff55,0 20px 40px #000c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
- .dock a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#8fb2d2;font-size:10.5px;letter-spacing:.04em;min-width:52px}
+ .dock a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#8fb2d2;font-size:10px;letter-spacing:.03em;min-width:44px}
  .dock a svg{width:21px;height:21px}
  .dock a.on{color:var(--teal);text-shadow:0 0 10px #38d6ff}
  .dock .ai{width:62px;height:62px;margin-top:-30px;border-radius:50%;justify-content:center;background:radial-gradient(circle,#0a2a48 50%,#06101f 70%);border:1.5px solid var(--teal);box-shadow:0 0 22px #38d6ffaa,inset 0 0 16px #38d6ff66;color:#eaf8ff;font-family:var(--hud);font-size:15px;letter-spacing:.06em}
@@ -434,6 +434,7 @@ body{background:radial-gradient(60% 45% at 50% 0%,#0b2a4a66,transparent 70%),rad
         <a href="#sidak-side"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff22" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#9d8cff" stroke-width="4" stroke-linecap="round" pathLength="100" data-lvd="sd" stroke-dasharray="0 100" transform="rotate(-90 22 22)"/></svg><span><b><span data-lv="sdFrac"></span></b><small>Titik sidak Desember</small></span><em><span data-lv="sdPct"></span></em></a>
         <a href="#saran"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#f5c45133" stroke-width="4"/><path d="M22 12v12M22 30v.5" stroke="#f5c451" stroke-width="3.4" stroke-linecap="round"/></svg><span><b data-lv="tkAlert"></b><small>Deadline alert task</small></span><em class="w">FU</em></a>
         <a href="#report"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38d6ff33" stroke-width="2"/><path d="M22 13v13m0 0-5-5m5 5 5-5M14 31h16" stroke="#38d6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>PNG</b><small>Report harian atasan</small></span><em>READY</em></a>
+        <a href="#gebyar"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ff7d1a33" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#ff7d1a" stroke-width="4" stroke-linecap="round" pathLength="100" id="gbyRing" stroke-dasharray="0 100" transform="rotate(-90 22 22)"/></svg><span><b id="gbyCoreN">…</b><small id="gbyCoreS">Report Gebyar: memuat</small></span><em class="w">GEBYAR</em></a>
       </div>
     </section>
     <!--AGENTNET-->
@@ -1028,6 +1029,7 @@ window.addEventListener('appinstalled',()=>inst.classList.remove('show'));
   <a href="#jarvis" class="ai" aria-label="J.A.R.V.I.S"><svg viewBox="0 0 40 40" style="width:34px;height:34px"><g class="emb"><circle cx="20" cy="20" r="16" fill="none" stroke="#38d6ff" stroke-width="2.2" stroke-dasharray="15 5"/></g><g class="emb2"><circle cx="20" cy="20" r="11" fill="none" stroke="#9d8cff" stroke-width="1.5" stroke-dasharray="3 3"/></g><circle cx="20" cy="20" r="6.5" fill="#38d6ff"/><circle cx="20" cy="20" r="3" fill="#eaf8ff"/></svg></a>
   <a href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Report</a>
   <a href="#saran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>Follow Up</a>
+  <a href="#gebyar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Gebyar</a>
 </nav>
 <script>
 (()=>{const w=document.getElementById('jwave');if(w)for(let i=0;i<28;i++){const b=document.createElement('i');b.style.animationDelay=(-(i*0.13)%1.2).toFixed(2)+'s';b.style.animationDuration=(0.9+((i*7)%5)/10)+'s';w.appendChild(b)}
@@ -1047,7 +1049,7 @@ const mk=(t,cls,txt,sc)=>{const e=document.createElement(t);if(cls)e.className=c
 const msg=t=>{T.tHead.replaceChildren();const tr=document.createElement('tr'),td=mk('td','gby-msg',t);tr.append(td);T.tBodies[0].replaceChildren(tr)};
 function draw(d){const hr=document.createElement('tr');['Status','Total',...d.tipe].forEach((x,i)=>hr.append(mk('th',i===1?'tt':'',x,'col')));T.tHead.replaceChildren(hr);
  T.tBodies[0].replaceChildren(...rows(d).map(r=>{const tr=document.createElement('tr');if(r.jm)tr.className='jm';tr.append(mk('th','',r.n,'row'),...r.c.map((n,i)=>mk('td',(i?'':'tt')+(n===0?' nol':''),f(n))));return tr}));
- const t=d.total;I.textContent=`${f(t.masuk)} masuk · ${f(t.valid)} approve · ${f(t.ditolak)} reject · ${new Date(d.diambil).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})} WIB`+(d.sumber==='laptop'?' · update harian 18.30 (rincian per tipe tampil setelah akun Gebyar diatur di Vercel)':'')}
+ const t=d.total;I.textContent=`${f(t.masuk)} masuk · ${f(t.valid)} approve · ${f(t.ditolak)} reject · ${new Date(d.diambil).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})} WIB`+(d.sumber==='laptop'?' · update harian 18.30 (rincian per tipe tampil setelah akun Gebyar diatur di Vercel)':'');const cn=document.getElementById('gbyCoreN');if(cn){cn.textContent=f(t.masuk)+' masuk';document.getElementById('gbyCoreS').textContent=`Gebyar: ${f(t.valid)} approve · ${f(t.ditolak)} reject · ${f(t.menunggu)} belum dicek`;document.getElementById('gbyRing').setAttribute('stroke-dasharray',(t.masuk?Math.round(t.valid/t.masuk*100):0)+' 100')}}
 async function load(){if(document.hidden)return;try{const r=await fetch('/api/gebyar',{cache:'no-store'}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Gagal memuat ('+r.status+')');last=j;B.disabled=false;draw(j)}catch(e){if(!last){msg(e.message);I.textContent='Belum tersambung';B.disabled=true}else I.textContent='Gagal update: '+e.message}}
 B.disabled=true;B.addEventListener('click',()=>{if(!last)return;const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[['Status','Total',...last.tipe],...rows(last).map(r=>[r.n,...r.c])].map(b=>b.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='report-gebyar-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href)});
