@@ -72,6 +72,13 @@ table.sh td.go:hover{color:var(--blue)}
 .toast.on{opacity:1}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}.top{gap:8px}.top .btn{padding:7px 11px;font-size:12px}.scroll{padding:8px;max-height:none}nav.sub{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}nav.sub .k{display:none}nav.sub button{white-space:nowrap;padding:8px 12px;border-color:var(--line);background:#ffffffb3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* grafik, peta, sparkline */
+td.wg{padding:6px!important;vertical-align:top;background:linear-gradient(180deg,#ffffffee,#f2f8ffee)!important;border-radius:12px;box-shadow:inset 0 0 0 1px #1677ff22,0 6px 20px -12px #1677ff55}
+.wgc{position:relative;width:100%}.wgc svg{display:block;width:100%;height:100%;overflow:visible}
+.wgc text{font-family:Inter,system-ui,sans-serif}
+.spk{height:6px;border-radius:4px;background:transparent;position:relative;margin:0 2px}
+.spk.bar{height:10px;background:var(--trk,#dbeaff)}
+.spk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--c1,#1677ff),#00b8e6);box-shadow:0 0 8px #1677ff66}
 </style>
 </head>
 <body>
@@ -121,14 +128,21 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
   if(push)history.replaceState(null,'','#'+encodeURIComponent(s.name));
   TT.textContent=s.name;
   const link=document.getElementById('sheetLink');link.href=(D.url||link.href.split('#')[0]).replace(/\/edit.*$/,'/edit')+'#gid='+s.gid;
+  // grafik & peta menggantikan sel di bawahnya; sel gabungan yang bertabrakan dilepas
+  const WG=widgets(s),wgAt={},inWg=new Set(),wgRow=new Set();
+  for(const g of WG){wgAt[g.r+','+g.c]=g;for(let a=g.r;a<g.r+g.nr;a++){wgRow.add(a);for(let b=g.c;b<g.c+g.nc;b++)inWg.add(a+','+b)}}
+  const hit=(r,c,nr,nc)=>WG.some(g=>r<g.r+g.nr&&g.r<r+nr&&c<g.c+g.nc&&g.c<c+nc);
+  const merges=(s.merges||[]).filter(m=>!hit(...m)).concat(WG.map(g=>[g.r,g.c,g.nr,g.nc]));
+  const SP={};for(const x of s.spark||[])SP[x[0]+','+x[1]]=x;
   // merged cells
-  const span={},skip=new Set();for(const[r,c,nr,nc]of s.merges||[]){span[r+','+c]=[nr,nc];for(let a=r;a<r+nr;a++)for(let b=c;b<c+nc;b++)if(a!==r||b!==c)skip.add(a+','+b)}
+  const span={},skip=new Set();for(const[r,c,nr,nc]of merges){span[r+','+c]=[nr,nc];for(let a=r;a<r+nr;a++)for(let b=c;b<c+nc;b++)if(a!==r||b!==c)skip.add(a+','+b)}
   // drop trailing empty rows
   let last=s.v.length-1;while(last>0&&s.v[last].every(x=>x===''))last--;
   const W=s.w,cols=W.map(w=>w?`<col style="width:${w}px">`:'<col style="width:0">').join('');
   tw=W.reduce((a,b)=>a+b,0);let html=`<table class="sh" style="width:${tw}px;zoom:${fitZ()*zoom}"><colgroup>${cols}</colgroup>`;
-  for(let r=0;r<=last;r++){const kosong=s.v[r].every(x=>x==='');let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
+  for(let r=0;r<=last;r++){const kosong=!wgRow.has(r)&&s.v[r].every(x=>x==='');let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
     for(let c=0;c<W.length;c++){const k=r+','+c;if(skip.has(k))continue;const sp=span[k];
+      if(wgAt[k]){const w=wgAt[k];html+=`<td rowspan="${w.nr}" colspan="${w.nc}" class="wg"><div class="wgc" style="height:${w.hp}px">${w.html}</div></td>`;continue}
       const g=s.gaya[s.st[r][c]]||[],f=fill(g[0]),bold=g[2]==1||g[2]==='1',size=+g[3]||10,al=(g[4]||'').toLowerCase();
       let v=s.v[r][c]??'',cls=[],st=[];
       if(W[c]===0){html+='<td style="padding:0"></td>';continue}
@@ -136,7 +150,8 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
       st.push(`color:${ink(g[1],f)}`);if(bold)cls.push('b');
       st.push(`font-size:${Math.round(size*1.25)}px`);if(size>=14)cls.push('big');
       if(al.includes('center'))st.push('text-align:center');else if(al.includes('right'))st.push('text-align:right');
-      if(v==='TRUE'||v==='FALSE'){const lab=(s.v[r][c+1]||s.v[r][c-1]||'pilihan').trim();v=`<button type="button" class="cb${v==='TRUE'?' on':''}" role="checkbox" aria-checked="${v==='TRUE'}" aria-label="${esc(lab)}" data-r="${r}" data-c="${c}"></button>`}
+      if(SP[k]){const x=SP[k],c1=warna(x[4]);v=`<div class="spk${x[2]==='bar'?' bar':''}" role="img" aria-label="${Math.round(x[3]*100)}%" style="--c1:${c1}"><i style="width:${(x[3]*100).toFixed(1)}%"></i></div>`}
+      else if(v==='TRUE'||v==='FALSE'){const lab=(s.v[r][c+1]||s.v[r][c-1]||'pilihan').trim();v=`<button type="button" class="cb${v==='TRUE'?' on':''}" role="checkbox" aria-checked="${v==='TRUE'}" aria-label="${esc(lab)}" data-r="${r}" data-c="${c}"></button>`}
       else{const j=sheetIdx(v.replace(/^[‹<\s]+/,'').replace(/^Dashboard$/i,'DASHBOARD'));
         if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(v)}
       if(sp&&sp[0]>1)cls.push('wrap');
@@ -166,6 +181,74 @@ async function load(fresh){LD.style.display='';try{const r=await fetch('/api/u82
     let i=0;if(first&&location.hash){const n=decodeURIComponent(location.hash.slice(1));i=Math.max(0,D.sheets.findIndex(s=>s.name===n))}else if(!first)i=cur;show(i,false)}
   catch(e){if(!D){TT.textContent='Portal belum tersambung';SC.innerHTML=e.setup?`<div class="msg"><b>EARTH-828 MENUNGGU SAMBUNGAN</b>Penghubung spreadsheet belum dipasang. Langkahnya (sekali saja):<ol><li>Di spreadsheet: Extensions → Apps Script, tempel kode penghubung, Deploy sebagai Web app.</li><li>Masukkan URL web app &amp; kunci ke Vercel (U828_URL, U828_KEY).</li></ol></div>`:`<div class="msg"><b>SINYAL TERPUTUS</b>${esc(e.message)}</div>`}else IN.textContent='Gagal update: '+e.message}
   finally{LD.style.display='none'}}
+
+// ===== Grafik garis, peta sebaran, sparkline: digambar ulang dari angka di sel =====
+// Posisi grafik bawaan sheet (cadangan bila Apps Script belum mengirim daftar grafik):
+// [baris, kolom, offX, offY, lebar, tinggi, judul, kolom label, baris awal, baris akhir, [[kolom seri]...]]
+const BLN='Project yang dikerjakan per bulan',BDG='Budget dan biaya per bulan (Rp)';
+const duo=(r,t1,s1)=>[[r,1,17,6,640,300,t1,2,r,r+13,s1],[r,8,17,6,774,300,BDG,9,r,r+13,[[10],[11]]]];
+const CH={'DASHBOARD':[[26,1,17,6,626,300,BLN,2,26,39,[[3]]],[26,23,17,6,746,300,BDG,24,26,39,[[25],[26]]]],
+ '1 FLAGSHIP':duo(7,BLN,[[3]]),'2 SERVICE CENTER':duo(15,BLN,[[3]]),'3 BRANDING':duo(15,BLN,[[3]]),
+ '4 VENDOR':duo(15,'SPH renovasi dan pelunasan vendor per bulan (Rp)',[[3],[4]]),'5 SELL IN-OUT':duo(15,'Sell in dan sell out per bulan (unit)',[[3],[4]]),
+ '6 MAN POWER':duo(13,'Peserta training per bulan',[[3]]),'7 LEASING':duo(13,'Omset leasing per bulan (Rp)',[[3]]),
+ '8 MANDIRI':duo(13,'Omset kartu kredit dan debit per bulan (Rp)',[[3],[4]]),'9 ASURANSI':duo(13,'Polis aktif per bulan',[[3]]),
+ '10 POSM POP':duo(15,'Material terpasang per bulan (pcs)',[[3]]),'11 TRADE-IN':duo(15,'Unit trade-in masuk dan selesai per bulan',[[3],[4]])};
+let MAP=null;fetch('/u828-map.json').then(r=>r.json()).then(j=>{MAP=j;if(D)show(cur)}).catch(()=>{});
+const angka=t=>{t=String(t??'').replace(/[^\d,.\-]/g,'');if(!t||t==='-')return null;
+  if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');const n=+t;return isNaN(n)?null:n};
+const ringkas=n=>{const a=Math.abs(n),f=(x,u)=>x.toLocaleString('id-ID',{maximumFractionDigits:1})+u;
+  return a>=1e9?f(n/1e9,' M'):a>=1e6?f(n/1e6,' jt'):a>=1e3?f(n/1e3,' rb'):n.toLocaleString('id-ID',{maximumFractionDigits:1})};
+const warna=c=>{const h=hsl(rgb(c));if(h[1]<.12)return'#7d93b5';const n=nada(h[0]);return n===205?'#1677ff':`hsl(${n},80%,45%)`};
+function lebarKol(s,c,n){let x=0;for(let i=c;i<c+n&&i<s.w.length;i++)x+=s.w[i]||0;return x}
+function widgets(s){const out=[],rows=s.v.length,cols=s.w.length;
+  for(const g of(s.charts&&s.charts.length?s.charts:CH[s.name]||[])){const[ar,ac,ox,,w,h,title,dc,r0,r1,ser]=g;if(ar>=rows||ac>=cols)continue;
+    let nc=0,x=0;while(ac+nc<cols&&x<ox+w-12){x+=s.w[ac+nc]||0;nc++}
+    for(const o of out)if(o.r<=ar&&ar<o.r+o.nr&&o.c>ac)nc=Math.min(nc,o.c-ac);
+    const nr=Math.max(1,Math.min(rows-ar,(r1>ar?r1-ar:Math.ceil(h/21))));
+    // grafik lain di baris yang sama yang mulai di kanan: batasi agar tidak bertabrakan
+    const nxt=(s.charts&&s.charts.length?s.charts:CH[s.name]||[]).filter(o=>o[0]===ar&&o[1]>ac).map(o=>o[1]);if(nxt.length)nc=Math.min(nc,Math.min(...nxt)-ac);
+    const pw=lebarKol(s,ac,nc);out.push({r:ar,c:ac,nr,nc,hp:h-12,html:grafikSVG(s,{title,dc,r0,r1,ser},pw-12,h-12)})}
+  const pt=peta(s);if(pt)out.push(pt);return out}
+function grafikSVG(s,g,W,H){const lab=[],S=g.ser.map(x=>({c:x[0],n:(s.v[g.r0]||[])[x[0]]||'',v:[]}));
+  for(let r=g.r0+1;r<g.r1&&r<s.v.length;r++){const l=s.v[r][g.dc];if(l==='')continue;lab.push(l);S.forEach(x=>x.v.push(angka(s.v[r][x.c])))}
+  const all=S.flatMap(x=>x.v).filter(v=>v!=null);if(!lab.length||!all.length)return`<svg viewBox="0 0 ${W} ${H}"><text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#5b7aa3" font-size="13">${esc(g.title)}: belum ada data</text></svg>`;
+  let mx=Math.max(...all,0),mn=Math.min(0,...all);const st=(()=>{const raw=(mx-mn)/4||1,p=10**Math.floor(Math.log10(raw)),k=raw/p;return(k<=1?1:k<=2?2:k<=2.5?2.5:k<=5?5:10)*p})();mx=Math.ceil(mx/st)*st||st;mn=Math.floor(mn/st)*st;
+  const L=64,R=16,T=S.length>1?58:40,B=28,pw=W-L-R,ph=H-T-B,X=i=>L+(lab.length<2?pw/2:i*pw/(lab.length-1)),Y=v=>T+ph-(v-mn)/(mx-mn)*ph;
+  const pal=S.map((x,i)=>/budget|target|sph/i.test(x.n)&&S.length>1?'#6a5cff':i&&S.length>1?'#00b8e6':'#1677ff');
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.title)}"><defs>${pal.map((c,i)=>`<linearGradient id="gr${g.dc}_${g.r0}_${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
+  o+=`<text x="${W/2}" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">${esc(g.title)}</text>`;
+  if(S.length>1){let lx=W/2-S.reduce((a,x)=>a+x.n.length*6.5+30,0)/2;S.forEach((x,i)=>{o+=`<circle cx="${lx+5}" cy="40" r="5" fill="${pal[i]}"/><text x="${lx+14}" y="44" font-size="11" fill="#3b5a80">${esc(x.n)}</text>`;lx+=x.n.length*6.5+30})}
+  for(let v=mn;v<=mx+st/2;v+=st)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1677ff" stroke-opacity="${v===0?.35:.12}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#5b7aa3">${ringkas(v)}</text>`;
+  lab.forEach((l,i)=>o+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#5b7aa3">${esc(l)}</text>`);
+  S.forEach((x,i)=>{const p=x.v.map((v,j)=>v==null?null:[X(j),Y(v)]).filter(Boolean);if(!p.length)return;const d='M'+p.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L');
+    o+=`<path d="${d}L${p[p.length-1][0].toFixed(1)} ${Y(Math.max(mn,0))}L${p[0][0].toFixed(1)} ${Y(Math.max(mn,0))}Z" fill="url(#gr${g.dc}_${g.r0}_${i})"/>`;
+    o+=`<path d="${d}" fill="none" stroke="${pal[i]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px ${pal[i]}88)"/>`;
+    x.v.forEach((v,j)=>{if(v!=null)o+=`<circle cx="${X(j)}" cy="${Y(v)}" r="4" fill="#fff" stroke="${pal[i]}" stroke-width="2.2"><title>${esc(lab[j]+' · '+(x.n?x.n+': ':'')+v.toLocaleString('id-ID'))}</title></circle>`})});
+  return o+'</svg>'}
+// Peta: sel judul "Titik penyebaran …", label "GDxx · n" di sel-sel di bawahnya (posisinya dipakai sebagai letak label)
+function peta(s){if(!MAP)return null;let hr=-1,hc=-1;
+  for(let r=0;r<s.v.length&&hr<0;r++)for(let c=0;c<s.v[r].length;c++)if(/titik penyebaran/i.test(s.v[r][c])){hr=r;hc=c;break}
+  if(hr<0)return null;const lb=[];let sr=-1,maxc=hc;
+  for(let r=hr+1;r<s.v.length;r++)for(let c=hc;c<s.v[r].length;c++){const t=String(s.v[r][c]).trim();if(!t)continue;
+    if(/^GD\d{2}\s*·/.test(t))lb.push({r,c,t,k:t.slice(0,4)});else if(sr<0&&/saran titik|^★/i.test(t))sr=r;if(r<(sr<0?1e9:sr))maxc=Math.max(maxc,c)}
+  if(!lb.length)return null;if(sr<0)sr=Math.max(...lb.map(x=>x.r))+1;
+  for(const[r,c,,nc]of s.merges||[])if(r===hr&&c===hc)maxc=Math.max(maxc,c+nc-1);
+  const nr=sr-hr-1,nc=maxc-hc+1,W=lebarKol(s,hc,nc)-12,H=Math.max(260,nr*21-12);
+  // kepadatan per kode dari tabel di kiri
+  const pad={};let pc=-1;for(let r=Math.max(0,hr-1);r<=hr+2&&r<s.v.length;r++){const j=s.v[r].findIndex(x=>/padat/i.test(x));if(j>=0){pc=j;break}}
+  for(let r=hr;r<sr+2&&r<s.v.length;r++){const j=s.v[r].findIndex((x,c)=>c<hc&&/^GD\d{2}$/.test(String(x).trim()));if(j>=0&&pc>=0)pad[s.v[r][j].trim()]=angka(s.v[r][pc])}
+  const kel=[[150,'< 150','#e3f1ff'],[400,'150–400','#b9dcff'],[800,'400–800','#82bcff'],[1300,'800–1.300','#3f92ff'],[1e9,'> 1.300','#0f5ad8']];
+  const isi=k=>{const p=pad[k];if(p==null)return'#eef4fb';return kel.find(x=>p<x[0])[2]};
+  const k=Math.min((W-20)/MAP.w,(H-36)/MAP.h),ox=(W-MAP.w*k)/2,oy=6,P=([x,y])=>[ox+x*k,oy+y*k];
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta titik branding per kode area"><g transform="translate(${ox} ${oy}) scale(${k})" stroke="#ffffff" stroke-width="${.8/k}" stroke-linejoin="round">`;
+  for(const[g,d]of Object.entries(MAP.p))o+=`<path d="${d}" fill="${g==='PAPUA'?'#e6ebf2':isi(g)}"${g!=='PAPUA'?` style="filter:drop-shadow(0 0 ${2/k}px #1677ff55)"`:''}><title>${g==='PAPUA'?'Papua (belum ada kode)':g+(pad[g]!=null?' · '+pad[g].toLocaleString('id-ID')+' jiwa/km²':'')}</title></path>`;
+  o+='</g>';const x0=lebarKol(s,0,hc);
+  for(const l of lb){const cx=lebarKol(s,0,l.c)-x0,cy=(l.r-hr-1)*21+3,tw=l.t.length*6.6+14,c=MAP.c[l.k];
+    if(c){const[px,py]=P(c),ax=Math.min(Math.max(px,cx),cx+tw),ay=py<cy?cy:cy+17;o+=`<line x1="${ax}" y1="${ay}" x2="${px}" y2="${py}" stroke="#0b2545" stroke-opacity=".55" stroke-width="1"/><circle cx="${px}" cy="${py}" r="3" fill="#0b2545"/>`}
+    o+=`<rect x="${cx}" y="${cy}" width="${tw}" height="17" rx="5" fill="#fff" stroke="#1677ff" stroke-opacity=".6"/><text x="${cx+tw/2}" y="${cy+12.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2545">${esc(l.t)}</text>`}
+  let lx=4;o+=`<text x="${lx}" y="${H-8}" font-size="10.5" fill="#5b7aa3">Kepadatan (jiwa/km²)</text>`;lx+=124;
+  for(const[,t,c]of kel.concat([[0,'Papua (belum ada kode)','#e6ebf2']])){o+=`<rect x="${lx}" y="${H-17}" width="10" height="10" rx="2" fill="${c}" stroke="#1677ff33"/><text x="${lx+14}" y="${H-8}" font-size="10.5" fill="#5b7aa3">${t}</text>`;lx+=t.length*6+30}
+  return{r:hr+1,c:hc,nr,nc,hp:H,html:o+'</svg>'}}
 load();setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 })();
 </script>
