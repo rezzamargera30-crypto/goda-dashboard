@@ -23,7 +23,8 @@ function csv(t) {                       // pengurai CSV sederhana (tanda kutip g
   if (cur || row.length) { row.push(cur); out.push(row); }
   return out;
 }
-const num = s => { s = String(s || '').replace(/,/g, '').trim(); const n = +s; return s && isFinite(n) ? n : 0; };
+// angka dari ekspor CSV memakai format Indonesia: koma = desimal, titik = ribuan
+const num = s => { s = String(s || '').trim(); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); const n = +s; return s && isFinite(n) ? n : 0; };
 
 async function ambil() {
   const r = await fetch(SRC, { redirect: 'follow' });

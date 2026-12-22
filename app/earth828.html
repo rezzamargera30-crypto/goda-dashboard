@@ -328,14 +328,14 @@ function garis(title,lab,S,W,H){const all=S.flatMap(x=>x.v).filter(v=>v!=null);
     o+=`<path d="${d}L${p[p.length-1][0]} ${Y(0)}L${p[0][0]} ${Y(0)}Z" fill="${x.c}" fill-opacity=".1"/><path d="${d}" fill="none" stroke="${x.c}" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${x.c}88)"/>`;
     x.v.forEach((v,j)=>o+=`<circle cx="${X(j)}" cy="${Y(v||0)}" r="3.6" fill="#fff" stroke="${x.c}" stroke-width="2"><title>${lab[j]} · ${esc(x.n)}: ${(v||0).toLocaleString('id-ID')}</title></circle>`)});
   return o+'</svg>'}
-const LBL={GD12:[70,170],GD11:[470,20],GD10:[690,70],GD02:[215,222],GD05:[330,222],GD01:[150,300],GD03:[230,355],GD04:[300,355],GD06:[380,355],GD07:[450,355],GD08:[530,355],GD09:[620,355]};
+const LBL={GD12:[20,180],GD11:[440,10],GD10:[700,60],GD02:[150,215],GD05:[330,205],GD01:[20,280],GD03:[60,372],GD04:[220,372],GD06:[370,372],GD07:[520,372],GD08:[660,372],GD09:[800,372]};
 function petaAn(cnt){if(!MAP)return'<div class="kosong">Peta dimuat…</div>';const W=MAP.w,H=MAP.h+20;
   const kl=[[150,'#c9e3ff'],[400,'#93c8ff'],[800,'#55a6ff'],[1300,'#1f7cf2'],[1e9,'#0a49c4']],isi=g=>AREA[g]?kl.find(x=>AREA[g][1]<x[0])[1]:'#e6ebf2';
-  let o=`<svg viewBox="0 -10 ${W} ${H+10}" role="img" aria-label="Peta titik per kode area"><g stroke="#fff" stroke-width="1">`;
+  let o=`<svg viewBox="0 -10 ${W} ${H+50}" role="img" aria-label="Peta titik per kode area"><g stroke="#fff" stroke-width="1">`;
   for(const[g,d]of Object.entries(MAP.p))o+=`<path d="${d}" fill="${isi(g)}"><title>${g==='PAPUA'?'Papua (belum ada kode)':g+' · '+AREA[g][0]+' · '+bil(cnt[g]||0)+' titik'}</title></path>`;
-  o+='</g>';for(const[g,[lx,ly]]of Object.entries(LBL)){const c=MAP.c[g],t=g+' · '+bil(cnt[g]||0),tw=t.length*8.2+16;
-    o+=`<line x1="${lx+tw/2}" y1="${ly+(ly<c[1]?22:0)}" x2="${c[0]}" y2="${c[1]}" stroke="#0b2545" stroke-opacity=".5"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#0b2545"/>
-      <rect x="${lx}" y="${ly}" width="${tw}" height="22" rx="6" fill="${cnt[g]?'#fff':'#f3f6fa'}" stroke="#1677ff" stroke-opacity=".6"/><text x="${lx+tw/2}" y="${ly+15.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${cnt[g]?'#0b2545':'#8aa0bd'}">${t}</text>`}
+  o+='</g>';for(const[g,[lx,ly]]of Object.entries(LBL)){const c=MAP.c[g],t=g+' · '+bil(cnt[g]||0),tw=t.length*13+22;
+    o+=`<line x1="${lx+tw/2}" y1="${ly+(ly<c[1]?34:0)}" x2="${c[0]}" y2="${c[1]}" stroke="#0b2545" stroke-opacity=".5"/><circle cx="${c[0]}" cy="${c[1]}" r="5" fill="#0b2545"/>
+      <rect x="${lx}" y="${ly}" width="${tw}" height="34" rx="9" fill="${cnt[g]?'#fff':'#f3f6fa'}" stroke="#1677ff" stroke-opacity=".6"/><text x="${lx+tw/2}" y="${ly+23}" text-anchor="middle" font-size="20" font-weight="700" fill="${cnt[g]?'#0b2545':'#8aa0bd'}">${t}</text>`}
   return o+'</svg>'}
 function tabel(head,rows,tot){const th=head.map(h=>`<th${h[1]?' class="r"':''}>${h[0]}</th>`).join('');
   const tr=r=>'<tr>'+r.map((v,i)=>`<td${head[i][1]?' class="r"':''}>${v}</td>`).join('')+'</tr>';
