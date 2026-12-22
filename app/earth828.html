@@ -53,6 +53,7 @@ table.sh td.f{border-radius:6px;box-shadow:inset 0 0 0 1px var(--bd,transparent)
 table.sh td.b{font-weight:700}
 table.sh td.big{font-family:var(--hud);letter-spacing:.04em}
 table.sh td.wrap{white-space:normal}
+table.sh td.ov{overflow:visible;text-overflow:clip;position:relative;z-index:1}
 table.sh td.go{cursor:pointer;text-decoration:underline;text-decoration-color:#38d6ff66}
 table.sh td.go:hover{color:#fff;text-shadow:0 0 8px #38d6ff}
 .cb{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid #38d6ff88;vertical-align:-1px}
@@ -126,6 +127,7 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
       else{const j=sheetIdx(v.replace(/^[‹<\s]+/,'').replace(/^Dashboard$/i,'DASHBOARD'));
         if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(v)}
       if(sp&&sp[0]>1)cls.push('wrap');
+      else if(!sp&&s.v[r][c]!==''&&!al.includes('right')&&!al.includes('center')&&(s.v[r][c+1]??'')===''&&!skip.has(r+','+(c+1)))cls.push('ov'); // seperti Sheets: teks meluber ke sel kosong di kanan
       html+=`<td${sp?` rowspan="${sp[0]}" colspan="${sp[1]}"`:''}${cls.length?` class="${cls.join(' ')}"`:''} style="${st.join(';')}">${v}</td>`}
     html+='</tr>'}
   SC.innerHTML=html+'</table>';SC.scrollTo(0,0)}
