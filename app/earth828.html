@@ -100,14 +100,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // sheet colour -> hologram colour (same hue, glass on dark)
 const rgb=h=>{h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
 const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]};
-// warna sheet -> hologram terang: latar gelap/putih hilang, warna lain jadi kaca tipis bernada sama
+// warna sheet -> hologram putih-biru: latar gelap/putih hilang, isian jadi kaca biru tipis;
+// merah & hijau (status) tetap bernada sendiri, warna lain (oranye, cokelat, kuning) dialihkan ke biru.
+const nada=h=>(h<12||h>=340)?355:(h>=80&&h<170)?150:205;
 function fill(bg){const c=hsl(rgb(bg));if(c[2]>.93&&c[1]<.5)return null;if(c[2]<.2)return null;
-  if(c[1]<.12)return{bg:'hsla(210,100%,96%,.9)',bd:'#1677ff22'};                  // abu-abu -> biru kaca
-  const hh=c[0];                                                                    // nada warna sheet tetap (oranye GODA tetap oranye)
-  return{bg:`hsla(${hh},${Math.max(70,Math.round(c[1]*100))}%,${c[2]<.5?88:93}%,.95)`,bd:`hsla(${hh},90%,55%,.35)`,h:hh}}
+  const h=c[1]<.12?205:nada(c[0]),kuat=c[2]<.5&&c[1]>=.12;
+  return{bg:`hsla(${h},100%,${kuat?90:96}%,.95)`,bd:`hsla(${h},95%,55%,${kuat?.45:.25})`,h}}
 function ink(fc,f){const c=hsl(rgb(fc));
-  if(c[1]<.15)return f&&f.h!=null?`hsl(${f.h},70%,24%)`:'#0b2545';               // teks putih/hitam -> tinta biru gelap
-  return`hsl(${c[0]},85%,${Math.min(38,c[2]*100)}%)`}
+  if(c[1]<.15)return f&&f.h!=null?`hsl(${f.h},80%,22%)`:'#0b2545';
+  const h=nada(c[0]);return`hsl(${h},${h===205?90:75}%,${h===205?40:36}%)`}
 const sheetIdx=t=>{t=String(t).trim().toUpperCase();if(!t)return -1;return D.sheets.findIndex(s=>{const n=s.name.toUpperCase().replace(/^\d+\s+/,'');return n===t||s.name.toUpperCase()===t})};
 
 function menu(){SUB.querySelectorAll('button').forEach(b=>b.remove());
