@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#02060d;--ink:#e8f6ff;--mute:#7d9ab8;--teal:#38d6ff;--vio:#9d8cff;--amber:#ff9d3a;--line:#38d6ff26;--hud:Orbitron,Manrope,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#3a1a6a33,transparent 60%),radial-gradient(900px 600px at -10% 20%,#0b4a7a33,transparent 60%),var(--bg)}
+body{overflow-x:hidden;min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#3a1a6a33,transparent 60%),radial-gradient(900px 600px at -10% 20%,#0b4a7a33,transparent 60%),var(--bg)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#38d6ff07 0 1px,transparent 1px 4px);z-index:50}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-left));background:#02060de6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -30,14 +30,14 @@ a{color:inherit}
 .btn.v{border-color:#9d8cff77}.btn.v:hover{border-color:var(--vio);box-shadow:0 0 14px #9d8cff77}
 .btn svg{width:16px;height:16px}
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
-nav.sub{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
+nav.sub{min-width:0;position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
 nav.sub .k{font:600 10px var(--hud);letter-spacing:.2em;color:var(--mute);margin:2px 4px 6px}
 nav.sub button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid transparent;color:#b9d3ea;font-weight:500}
 nav.sub button em{font:600 10px var(--hud);color:var(--teal);opacity:.7;width:18px;font-style:normal}
 nav.sub button:hover{background:#0a1a31;border-color:var(--line)}
 nav.sub button.on{background:linear-gradient(90deg,#9d8cff2a,#38d6ff14);border-color:#9d8cff66;color:#fff;box-shadow:0 0 18px #9d8cff33}
 nav.sub button:focus-visible{outline:2px solid var(--teal)}
-.stage{position:relative;border:1px solid var(--line);border-radius:18px;background:#040b16cc;box-shadow:inset 0 0 40px #38d6ff0d,0 0 0 1px #9d8cff14;overflow:hidden}
+.stage{min-width:0;position:relative;border:1px solid var(--line);border-radius:18px;background:#040b16cc;box-shadow:inset 0 0 40px #38d6ff0d,0 0 0 1px #9d8cff14;overflow:hidden}
 .stage::before,.stage::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--teal);pointer-events:none;z-index:2;opacity:.7}
 .stage::before{top:8px;left:8px;border-right:0;border-bottom:0}.stage::after{bottom:8px;right:8px;border-left:0;border-top:0}
 .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
@@ -50,7 +50,8 @@ nav.sub button:focus-visible{outline:2px solid var(--teal)}
 .scroll{overflow:auto;max-height:calc(100vh - 170px);padding:14px;-webkit-overflow-scrolling:touch}
 table.sh{border-collapse:separate;border-spacing:0;table-layout:fixed;transform-origin:0 0}
 table.sh td{padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;border:0;font-size:12px;color:#d6ecff}
-table.sh td.f{border-radius:6px;box-shadow:inset 0 0 0 1px var(--bd,transparent)}
+table.sh td.f{box-shadow:inset 0 1px 0 var(--bd,transparent),inset 0 -1px 0 var(--bd,transparent)}
+table.sh tr.sep td{padding:0;font-size:0;line-height:0}
 table.sh td.b{font-weight:700}
 table.sh td.big{font-family:var(--hud);letter-spacing:.04em}
 table.sh td.wrap{white-space:normal}
@@ -117,7 +118,7 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
   let last=s.v.length-1;while(last>0&&s.v[last].every(x=>x===''))last--;
   const W=s.w,cols=W.map(w=>w?`<col style="width:${w}px">`:'<col style="width:0">').join('');
   tw=W.reduce((a,b)=>a+b,0);let html=`<table class="sh" style="width:${tw}px;zoom:${fitZ()*zoom}"><colgroup>${cols}</colgroup>`;
-  for(let r=0;r<=last;r++){const h=(s.h&&s.h[r])||21;if(h===0)continue;html+=`<tr style="height:${h}px">`;
+  for(let r=0;r<=last;r++){const kosong=s.v[r].every(x=>x==='');let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
     for(let c=0;c<W.length;c++){const k=r+','+c;if(skip.has(k))continue;const sp=span[k];
       const g=s.gaya[s.st[r][c]]||[],f=fill(g[0]),bold=g[2]==1||g[2]==='1',size=+g[3]||10,al=(g[4]||'').toLowerCase();
       let v=s.v[r][c]??'',cls=[],st=[];
