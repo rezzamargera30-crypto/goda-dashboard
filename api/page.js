@@ -51,6 +51,9 @@ module.exports = async (req, res) => {
   if (!user) return go(res, '/login');
   if (user.mustSet) return go(res, '/password?baru=1');
 
+  if (/[?&]u=bugle\b/.test(req.url || '')) {  // DAILY-BUGLE: berita kompetitor (semua yang login)
+    return send(res, await require('../lib/bugle').halaman());
+  }
   if (/[?&]u=828\b/.test(req.url || '')) {  // EARTH-828: Project Budget hingga Profit (admin)
     if (!isAdmin(user)) return go(res, '/');
     return send(res, read('earth828.html'));

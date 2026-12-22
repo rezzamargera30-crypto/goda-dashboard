@@ -6,6 +6,38 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/daily-bugle",
+      "destination": "/api/page?u=bugle"
+    },
+    {
+      "source": "/daily-bugle/",
+      "destination": "/api/page?u=bugle"
+    },
+    {
+      "source": "/daily-bugle/data/:p*",
+      "destination": "https://radar-kompetitor-goda.vercel.app/data/:p*"
+    },
+    {
+      "source": "/daily-bugle/api/:p*",
+      "destination": "https://radar-kompetitor-goda.vercel.app/api/:p*"
+    },
+    {
+      "source": "/daily-bugle/icons/:p*",
+      "destination": "https://radar-kompetitor-goda.vercel.app/icons/:p*"
+    },
+    {
+      "source": "/daily-bugle/app.js",
+      "destination": "https://radar-kompetitor-goda.vercel.app/app.js"
+    },
+    {
+      "source": "/daily-bugle/app.css",
+      "destination": "https://radar-kompetitor-goda.vercel.app/app.css"
+    },
+    {
+      "source": "/daily-bugle/manifest.webmanifest",
+      "destination": "https://radar-kompetitor-goda.vercel.app/manifest.webmanifest"
+    },
+    {
       "source": "/",
       "destination": "/api/page"
     },
