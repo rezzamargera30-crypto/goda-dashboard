@@ -19,7 +19,7 @@ function doGet(e) {
 function segarkan() {
   const ss = SpreadsheetApp.getActive();
   const meta = ukuran(ss);
-  const data = { title: ss.getName(), url: ss.getUrl(), at: new Date().toISOString(), sheets: [] };
+  const data = { title: ss.getName(), url: ss.getUrl(), at: new Date().toISOString(), meta: meta._err || 'ok', sheets: [] };
   SHEETS.forEach(n => { const sh = ss.getSheetByName(n); if (sh) data.sheets.push(baca(sh, meta[n] || {})); });
   const txt = JSON.stringify(data);
   const parts = {}, N = 90000, n = Math.ceil(txt.length / N);
@@ -45,7 +45,7 @@ function ukuran(ss) {
   const r = UrlFetchApp.fetch('https://sheets.googleapis.com/v4/spreadsheets/' + ss.getId() + '?fields=' + encodeURIComponent(f) + '&' + q,
     { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
   const out = {};
-  if (r.getResponseCode() !== 200) return out;
+  if (r.getResponseCode() !== 200) { out._err = r.getResponseCode() + ' ' + r.getContentText().slice(0, 160); return out; }
   JSON.parse(r.getContentText()).sheets.forEach(s => {
     const d = (s.data && s.data[0]) || {};
     out[s.properties.title] = {
@@ -75,9 +75,14 @@ function baca(sh, m) {
     if (!(k in idx)) { idx[k] = gaya.length; gaya.push(k.split('|')); }
     return idx[k];
   }));
-  const w = (m.w || []).slice(0, nc), h = (m.h || []).slice(0, nr);
+  let w = (m.w || []).slice(0, nc), h = (m.h || []).slice(0, nr), merges;
+  if (w.length) merges = (m.merges || []).filter(x => x[0] < nr && x[1] < nc);
+  else {  // cadangan bila Sheets API tidak bisa dipakai: lebar kolom & sel gabungan lewat SpreadsheetApp
+    for (let c = 1; c <= nc; c++) w.push(sh.isColumnHiddenByUser(c) ? 0 : sh.getColumnWidth(c));
+    merges = r.getMergedRanges().map(x => [x.getRow() - 1, x.getColumn() - 1, x.getNumRows(), x.getNumColumns()]);
+    h = [];
+  }
   while (w.length < nc) w.push(100);
-  const merges = (m.merges || []).filter(x => x[0] < nr && x[1] < nc);
   return { name: sh.getName(), gid: sh.getSheetId(), w, h, v, st, gaya, merges };
 }
 
