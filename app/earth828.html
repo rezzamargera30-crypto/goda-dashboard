@@ -64,7 +64,7 @@ table.sh td.go:hover{color:#fff;text-shadow:0 0 8px #38d6ff}
 .msg ol{display:inline-block;text-align:left;line-height:1.8;margin:12px 0 0}
 .load{height:2px;background:linear-gradient(90deg,transparent,var(--teal),var(--vio),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:ld 1.2s linear infinite}
 @keyframes ld{from{background-position:-50% 0}to{background-position:150% 0}}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}nav.sub{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}nav.sub .k{display:none}nav.sub button{white-space:nowrap;padding:8px 12px;border-color:var(--line)}.scroll{max-height:none}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}.top{gap:8px}.top .btn{padding:7px 11px;font-size:12px}.scroll{padding:8px}nav.sub{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}nav.sub .k{display:none}nav.sub button{white-space:nowrap;padding:8px 12px;border-color:var(--line)}.scroll{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -95,6 +95,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rgb=h=>{h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
 const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]};
 function fill(bg){const c=hsl(rgb(bg));if(c[2]>.93&&c[1]<.5)return null;            // white / near white: no fill
+  if(c[2]<.2)return null;                                                          // latar gelap sheet = latar hologram
   if(c[1]<.12){const a=c[2]<.3?.55:c[2]<.7?.3:.14;return{bg:`hsla(205,60%,${c[2]<.3?14:22}%,${a})`,bd:'#38d6ff33',dark:c[2]<.3}} // greys -> cool glass
   return{bg:`hsla(${c[0]},${Math.round(c[1]*100)}%,${c[2]<.5?42:50}%,${c[2]<.5?.42:.2})`,bd:`hsla(${c[0]},90%,65%,.45)`,h:c[0],dark:c[2]<.5}}
 function ink(fc,f){const c=hsl(rgb(fc));if(c[1]<.15)return f&&f.h!=null?`hsl(${f.h},100%,92%)`:'#dff3ff';return`hsl(${c[0]},95%,${Math.max(68,c[2]*100)}%)`}
