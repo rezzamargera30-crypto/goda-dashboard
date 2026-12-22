@@ -51,6 +51,11 @@ module.exports = async (req, res) => {
   if (!user) return go(res, '/login');
   if (user.mustSet) return go(res, '/password?baru=1');
 
+  if (/[?&]u=828\b/.test(req.url || '')) {  // EARTH-828: Project Budget hingga Profit (admin)
+    if (!isAdmin(user)) return go(res, '/');
+    return send(res, read('earth828.html'));
+  }
+
   const B = await getBlocks();
   const dash = inject(read('dashboard.html'), B);
   const greet = esc(user.greet || user.name);

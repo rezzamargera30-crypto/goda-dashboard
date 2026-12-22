@@ -16,6 +16,10 @@
     {
       "source": "/deck/tampil",
       "destination": "/api/deck?v=tampil"
+    },
+    {
+      "source": "/earth-828",
+      "destination": "/api/page?u=828"
     }
   ],
   "functions": {
@@ -44,6 +48,10 @@
     "api/gebyar.js": {
       "includeFiles": "data/**",
       "maxDuration": 20
+    },
+    "api/u828.js": {
+      "includeFiles": "data/**",
+      "maxDuration": 60
     }
   },
   "headers": [

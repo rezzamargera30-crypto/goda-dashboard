@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02060d">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<title>EARTH-828 | Project Budget hingga Profit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* EARTH-828: the spreadsheet "Dashboard Retail 2027", sheet by sheet, re-lit as a hologram.
+   Layout follows the sheet exactly (column widths, merged cells, bold, alignment);
+   only the colours change: sheet fills become translucent glass in the same hue, text glows. */
+:root{color-scheme:dark;--bg:#02060d;--ink:#e8f6ff;--mute:#7d9ab8;--teal:#38d6ff;--vio:#9d8cff;--amber:#ff9d3a;--line:#38d6ff26;--hud:Orbitron,Manrope,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#3a1a6a33,transparent 60%),radial-gradient(900px 600px at -10% 20%,#0b4a7a33,transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#38d6ff07 0 1px,transparent 1px 4px);z-index:50}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-left));background:#02060de6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.uni{display:flex;align-items:center;gap:10px;text-decoration:none}
+.uni i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--vio);box-shadow:0 0 16px #9d8cffaa,inset 0 0 12px #9d8cff66;display:grid;place-items:center;font:600 10px var(--hud);color:#fff;font-style:normal;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 26px #9d8cffdd,inset 0 0 16px #9d8cff99}}
+.uni b{font:700 17px var(--hud);letter-spacing:.14em;text-shadow:0 0 12px #9d8cff}
+.uni small{display:block;font:500 11px Manrope;letter-spacing:.08em;color:var(--mute)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #38d6ff55;background:#06101fcc;text-decoration:none;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--teal);box-shadow:0 0 14px #38d6ff55}
+.btn.v{border-color:#9d8cff77}.btn.v:hover{border-color:var(--vio);box-shadow:0 0 14px #9d8cff77}
+.btn svg{width:16px;height:16px}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+nav.sub{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
+nav.sub .k{font:600 10px var(--hud);letter-spacing:.2em;color:var(--mute);margin:2px 4px 6px}
+nav.sub button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid transparent;color:#b9d3ea;font-weight:500}
+nav.sub button em{font:600 10px var(--hud);color:var(--teal);opacity:.7;width:18px;font-style:normal}
+nav.sub button:hover{background:#0a1a31;border-color:var(--line)}
+nav.sub button.on{background:linear-gradient(90deg,#9d8cff2a,#38d6ff14);border-color:#9d8cff66;color:#fff;box-shadow:0 0 18px #9d8cff33}
+nav.sub button:focus-visible{outline:2px solid var(--teal)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;background:#040b16cc;box-shadow:inset 0 0 40px #38d6ff0d,0 0 0 1px #9d8cff14;overflow:hidden}
+.stage::before,.stage::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--teal);pointer-events:none;z-index:2;opacity:.7}
+.stage::before{top:8px;left:8px;border-right:0;border-bottom:0}.stage::after{bottom:8px;right:8px;border-left:0;border-top:0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+.bar h1{margin:0;font:600 15px var(--hud);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #38d6ff}
+.bar .lab{color:var(--mute);font-size:12px}
+.bar .zoom{margin-left:auto;display:flex;gap:6px}
+.bar .zoom button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font-weight:700}
+.bar .zoom button:hover{border-color:var(--teal)}
+.scroll{overflow:auto;max-height:calc(100vh - 170px);padding:14px}
+table.sh{border-collapse:separate;border-spacing:0;table-layout:fixed;transform-origin:0 0}
+table.sh td{padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;border:0;font-size:12px;color:#d6ecff}
+table.sh td.f{border-radius:6px;box-shadow:inset 0 0 0 1px var(--bd,transparent)}
+table.sh td.b{font-weight:700}
+table.sh td.big{font-family:var(--hud);letter-spacing:.04em}
+table.sh td.wrap{white-space:normal}
+table.sh td.go{cursor:pointer;text-decoration:underline;text-decoration-color:#38d6ff66}
+table.sh td.go:hover{color:#fff;text-shadow:0 0 8px #38d6ff}
+.cb{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid #38d6ff88;vertical-align:-1px}
+.cb.on{background:var(--teal);box-shadow:0 0 8px var(--teal);border-color:var(--teal)}
+.msg{padding:40px 24px;text-align:center;color:var(--mute)}
+.msg b{display:block;color:#fff;font:600 15px var(--hud);letter-spacing:.1em;margin-bottom:8px}
+.msg ol{display:inline-block;text-align:left;line-height:1.8;margin:12px 0 0}
+.load{height:2px;background:linear-gradient(90deg,transparent,var(--teal),var(--vio),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:ld 1.2s linear infinite}
+@keyframes ld{from{background-position:-50% 0}to{background-position:150% 0}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav.sub{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}nav.sub .k{display:none}nav.sub button{white-space:nowrap;padding:8px 12px;border-color:var(--line)}.scroll{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="uni" href="/earth-828" aria-label="EARTH-828"><i>828</i><span><b>EARTH-828</b><small>PROJECT BUDGET → PROFIT · RETAIL 2027</small></span></a>
+  <span class="sp"></span>
+  <a class="btn" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1POjmBbGbn4L6DOMGuDpWrby1OiTv2aQnsCwtopcUzvA/edit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Buka Spreadsheet</a>
+  <a class="btn v" href="/" title="Kembali ke dashboard utama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Portal ke EARTH-616</a>
+</header>
+<div class="wrap">
+  <nav class="sub" id="sub" aria-label="Sheet"><span class="k">SUB MENU</span></nav>
+  <section class="stage" aria-live="polite">
+    <div class="bar"><h1 id="ttl">Memuat…</h1><span class="lab" id="info"></span>
+      <span class="zoom"><button type="button" id="zo" aria-label="Perkecil">−</button><button type="button" id="zi" aria-label="Perbesar">+</button><button type="button" id="rf" aria-label="Muat ulang data" title="Ambil data terbaru">↻</button></span></div>
+    <div class="load" id="ld"></div>
+    <div class="scroll" id="sc"><div class="msg">Membuka portal ke EARTH-828…</div></div>
+  </section>
+</div>
+<script>
+(()=>{
+const SUB=document.getElementById('sub'),SC=document.getElementById('sc'),TT=document.getElementById('ttl'),IN=document.getElementById('info'),LD=document.getElementById('ld');
+const NICE={'DASHBOARD':'Dashboard Utama'};
+let D=null,cur=0,zoom=+(localStorage.u828z||(innerWidth<700?.7:1));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// sheet colour -> hologram colour (same hue, glass on dark)
+const rgb=h=>{h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]};
+function fill(bg){const c=hsl(rgb(bg));if(c[2]>.93&&c[1]<.5)return null;            // white / near white: no fill
+  if(c[1]<.12){const a=c[2]<.3?.55:c[2]<.7?.3:.14;return{bg:`hsla(205,60%,${c[2]<.3?14:22}%,${a})`,bd:'#38d6ff33',dark:c[2]<.3}} // greys -> cool glass
+  return{bg:`hsla(${c[0]},${Math.round(c[1]*100)}%,${c[2]<.5?42:50}%,${c[2]<.5?.42:.2})`,bd:`hsla(${c[0]},90%,65%,.45)`,h:c[0],dark:c[2]<.5}}
+function ink(fc,f){const c=hsl(rgb(fc));if(c[1]<.15)return f&&f.h!=null?`hsl(${f.h},100%,92%)`:'#dff3ff';return`hsl(${c[0]},95%,${Math.max(68,c[2]*100)}%)`}
+const sheetIdx=t=>{t=String(t).trim().toUpperCase();if(!t)return -1;return D.sheets.findIndex(s=>{const n=s.name.toUpperCase().replace(/^\d+\s+/,'');return n===t||s.name.toUpperCase()===t})};
+
+function menu(){SUB.querySelectorAll('button').forEach(b=>b.remove());
+  D.sheets.forEach((s,i)=>{const b=document.createElement('button');b.type='button';const m=s.name.match(/^(\d+)\s+(.*)$/);
+    b.innerHTML=`<em>${m?m[1].padStart(2,'0'):'◆'}</em>${esc(m?m[2].replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase()):(NICE[s.name]||s.name))}`;
+    b.onclick=()=>show(i,true);SUB.append(b)})}
+
+function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sheets[cur];
+  SUB.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.setAttribute('aria-current',j===cur?'page':'false')});
+  if(push)history.replaceState(null,'','#'+encodeURIComponent(s.name));
+  TT.textContent=s.name;
+  const link=document.getElementById('sheetLink');link.href=(D.url||link.href.split('#')[0]).replace(/\/edit.*$/,'/edit')+'#gid='+s.gid;
+  // merged cells
+  const span={},skip=new Set();for(const[r,c,nr,nc]of s.merges||[]){span[r+','+c]=[nr,nc];for(let a=r;a<r+nr;a++)for(let b=c;b<c+nc;b++)if(a!==r||b!==c)skip.add(a+','+b)}
+  // drop trailing empty rows
+  let last=s.v.length-1;while(last>0&&s.v[last].every(x=>x===''))last--;
+  const W=s.w,cols=W.map(w=>w?`<col style="width:${w}px">`:'<col style="width:0">').join('');
+  let html=`<table class="sh" style="width:${W.reduce((a,b)=>a+b,0)}px;zoom:${zoom}"><colgroup>${cols}</colgroup>`;
+  for(let r=0;r<=last;r++){const h=(s.h&&s.h[r])||21;if(h===0)continue;html+=`<tr style="height:${h}px">`;
+    for(let c=0;c<W.length;c++){const k=r+','+c;if(skip.has(k))continue;const sp=span[k];
+      const g=s.gaya[s.st[r][c]]||[],f=fill(g[0]),bold=g[2]==1||g[2]==='1',size=+g[3]||10,al=(g[4]||'').toLowerCase();
+      let v=s.v[r][c]??'',cls=[],st=[];
+      if(W[c]===0){html+='<td style="padding:0"></td>';continue}
+      if(f){cls.push('f');st.push(`background:${f.bg}`,`--bd:${f.bd}`)}
+      st.push(`color:${ink(g[1],f)}`);if(bold)cls.push('b');
+      st.push(`font-size:${Math.round(size*1.25)}px`);if(size>=14)cls.push('big');
+      if(al.includes('center'))st.push('text-align:center');else if(al.includes('right'))st.push('text-align:right');
+      if(v==='TRUE'||v==='FALSE')v=`<span class="cb${v==='TRUE'?' on':''}" role="img" aria-label="${v==='TRUE'?'dipilih':'tidak dipilih'}"></span>`;
+      else{const j=sheetIdx(v.replace(/^[‹<\s]+/,'').replace(/^Dashboard$/i,'DASHBOARD'));
+        if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(v)}
+      if(sp&&sp[0]>1)cls.push('wrap');
+      html+=`<td${sp?` rowspan="${sp[0]}" colspan="${sp[1]}"`:''}${cls.length?` class="${cls.join(' ')}"`:''} style="${st.join(';')}">${v}</td>`}
+    html+='</tr>'}
+  SC.innerHTML=html+'</table>';SC.scrollTo(0,0)}
+
+SC.addEventListener('click',e=>{const t=e.target.closest('[data-go]')||e.target.closest('td.go')?.querySelector('[data-go]');if(t)show(+t.dataset.go,true)});
+const setZ=z=>{zoom=Math.min(1.6,Math.max(.5,Math.round(z*10)/10));localStorage.u828z=zoom;const t=SC.querySelector('table');if(t)t.style.zoom=zoom};
+document.getElementById('zi').onclick=()=>setZ(zoom+.1);document.getElementById('zo').onclick=()=>setZ(zoom-.1);
+document.getElementById('rf').onclick=()=>load(true);
+const when=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB';
+
+async function load(fresh){LD.style.display='';try{const r=await fetch('/api/u828'+(fresh?'?fresh=1':''),{cache:'no-store'});const j=await r.json().catch(()=>({}));
+    if(r.status===401){location.href='/login';return}
+    if(!r.ok)throw Object.assign(Error(j.error||('Gagal memuat ('+r.status+')')),{setup:j.setup});
+    const first=!D;D=j;menu();IN.textContent='Data spreadsheet · '+when(j.at)+(j.basi?' · cadangan (sumber belum menjawab)':'');
+    let i=0;if(first&&location.hash){const n=decodeURIComponent(location.hash.slice(1));i=Math.max(0,D.sheets.findIndex(s=>s.name===n))}else if(!first)i=cur;show(i,false)}
+  catch(e){if(!D){TT.textContent='Portal belum tersambung';SC.innerHTML=e.setup?`<div class="msg"><b>EARTH-828 MENUNGGU SAMBUNGAN</b>Penghubung spreadsheet belum dipasang. Langkahnya (sekali saja):<ol><li>Di spreadsheet: Extensions → Apps Script, tempel kode penghubung, Deploy sebagai Web app.</li><li>Masukkan URL web app &amp; kunci ke Vercel (U828_URL, U828_KEY).</li></ol></div>`:`<div class="msg"><b>SINYAL TERPUTUS</b>${esc(e.message)}</div>`}else IN.textContent='Gagal update: '+e.message}
+  finally{LD.style.display='none'}}
+load();setInterval(()=>{if(!document.hidden)load()},5*60*1000);
+})();
+</script>
+</body>
+</html>
