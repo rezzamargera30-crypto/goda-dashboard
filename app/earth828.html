@@ -46,7 +46,8 @@ nav.sub button:focus-visible{outline:2px solid var(--teal)}
 .bar .zoom{margin-left:auto;display:flex;gap:6px}
 .bar .zoom button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font-weight:700}
 .bar .zoom button:hover{border-color:var(--teal)}
-.scroll{overflow:auto;max-height:calc(100vh - 170px);padding:14px}
+.bar .zoom button:disabled{opacity:.35;cursor:default}
+.scroll{overflow:auto;max-height:calc(100vh - 170px);padding:14px;-webkit-overflow-scrolling:touch}
 table.sh{border-collapse:separate;border-spacing:0;table-layout:fixed;transform-origin:0 0}
 table.sh td{padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;border:0;font-size:12px;color:#d6ecff}
 table.sh td.f{border-radius:6px;box-shadow:inset 0 0 0 1px var(--bd,transparent)}
@@ -78,7 +79,7 @@ table.sh td.go:hover{color:#fff;text-shadow:0 0 8px #38d6ff}
   <nav class="sub" id="sub" aria-label="Sheet"><span class="k">SUB MENU</span></nav>
   <section class="stage" aria-live="polite">
     <div class="bar"><h1 id="ttl">Memuat…</h1><span class="lab" id="info"></span>
-      <span class="zoom"><button type="button" id="zo" aria-label="Perkecil">−</button><button type="button" id="zi" aria-label="Perbesar">+</button><button type="button" id="rf" aria-label="Muat ulang data" title="Ambil data terbaru">↻</button></span></div>
+      <span class="zoom"><button type="button" id="zo" aria-label="Perkecil ke ukuran pas layar" title="Kembali pas layar">−</button><button type="button" id="zi" aria-label="Perbesar">+</button><button type="button" id="rf" aria-label="Muat ulang data" title="Ambil data terbaru">↻</button></span></div>
     <div class="load" id="ld"></div>
     <div class="scroll" id="sc"><div class="msg">Membuka portal ke EARTH-828…</div></div>
   </section>
@@ -87,7 +88,8 @@ table.sh td.go:hover{color:#fff;text-shadow:0 0 8px #38d6ff}
 (()=>{
 const SUB=document.getElementById('sub'),SC=document.getElementById('sc'),TT=document.getElementById('ttl'),IN=document.getElementById('info'),LD=document.getElementById('ld');
 const NICE={'DASHBOARD':'Dashboard Utama'};
-let D=null,cur=0,zoom=+(localStorage.u828z||(innerWidth<700?.7:1));
+let D=null,cur=0,zoom=+(localStorage.u828k||1),tw=0;
+const fitZ=()=>Math.min(1,(SC.clientWidth-28)/tw)||1; // pas selebar layar; tombol +/- mengalikan dari ukuran pas
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // sheet colour -> hologram colour (same hue, glass on dark)
 const rgb=h=>{h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
@@ -113,7 +115,7 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
   // drop trailing empty rows
   let last=s.v.length-1;while(last>0&&s.v[last].every(x=>x===''))last--;
   const W=s.w,cols=W.map(w=>w?`<col style="width:${w}px">`:'<col style="width:0">').join('');
-  let html=`<table class="sh" style="width:${W.reduce((a,b)=>a+b,0)}px;zoom:${zoom}"><colgroup>${cols}</colgroup>`;
+  tw=W.reduce((a,b)=>a+b,0);let html=`<table class="sh" style="width:${tw}px;zoom:${fitZ()*zoom}"><colgroup>${cols}</colgroup>`;
   for(let r=0;r<=last;r++){const h=(s.h&&s.h[r])||21;if(h===0)continue;html+=`<tr style="height:${h}px">`;
     for(let c=0;c<W.length;c++){const k=r+','+c;if(skip.has(k))continue;const sp=span[k];
       const g=s.gaya[s.st[r][c]]||[],f=fill(g[0]),bold=g[2]==1||g[2]==='1',size=+g[3]||10,al=(g[4]||'').toLowerCase();
@@ -130,11 +132,12 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
       else if(!sp&&s.v[r][c]!==''&&!al.includes('right')&&!al.includes('center')&&(s.v[r][c+1]??'')===''&&!skip.has(r+','+(c+1)))cls.push('ov'); // seperti Sheets: teks meluber ke sel kosong di kanan
       html+=`<td${sp?` rowspan="${sp[0]}" colspan="${sp[1]}"`:''}${cls.length?` class="${cls.join(' ')}"`:''} style="${st.join(';')}">${v}</td>`}
     html+='</tr>'}
-  SC.innerHTML=html+'</table>';SC.scrollTo(0,0)}
+  SC.innerHTML=html+'</table>';SC.scrollTo(0,0);setZ(zoom)}
 
 SC.addEventListener('click',e=>{const t=e.target.closest('[data-go]')||e.target.closest('td.go')?.querySelector('[data-go]');if(t)show(+t.dataset.go,true)});
-const setZ=z=>{zoom=Math.min(1.6,Math.max(.5,Math.round(z*10)/10));localStorage.u828z=zoom;const t=SC.querySelector('table');if(t)t.style.zoom=zoom};
-document.getElementById('zi').onclick=()=>setZ(zoom+.1);document.getElementById('zo').onclick=()=>setZ(zoom-.1);
+const setZ=z=>{zoom=Math.min(4,Math.max(1,Math.round(z*100)/100));localStorage.u828k=zoom;const t=SC.querySelector('table');if(t)t.style.zoom=fitZ()*zoom;document.getElementById('zo').disabled=zoom<=1};
+addEventListener('resize',()=>setZ(zoom));
+document.getElementById('zi').onclick=()=>setZ(zoom*1.25);document.getElementById('zo').onclick=()=>setZ(zoom/1.25);
 document.getElementById('rf').onclick=()=>load(true);
 const when=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB';
 
