@@ -84,6 +84,9 @@
     "api/u828.js": {
       "includeFiles": "data/**",
       "maxDuration": 300
+    },
+    "api/u828calc.js": {
+      "maxDuration": 30
     }
   },
   "headers": [

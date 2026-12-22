@@ -79,6 +79,32 @@ td.wg{padding:6px!important;vertical-align:top;background:linear-gradient(180deg
 .spk{height:6px;border-radius:4px;background:transparent;position:relative;margin:0 2px}
 .spk.bar{height:10px;background:var(--trk,#dbeaff)}
 .spk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--c1,#1677ff),#00b8e6);box-shadow:0 0 8px #1677ff66}
+/* filter + analisis */
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px 10px;border-bottom:1px solid #1677ff1f;background:linear-gradient(180deg,#f7fbff,#fff)}
+.flt .k{font:700 10.5px/1 Orbitron,Inter,sans-serif;letter-spacing:.14em;color:#1677ff;margin-right:2px}
+.flt label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#5b7aa3;font-weight:600}
+.flt select{appearance:none;font:600 12.5px Inter,sans-serif;color:#0b2545;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231677ff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center;border:1px solid #1677ff44;border-radius:10px;padding:7px 26px 7px 10px;min-width:110px;max-width:200px;cursor:pointer}
+.flt select.on{border-color:#1677ff;box-shadow:0 0 0 3px #1677ff22;background-color:#eef6ff}
+.flt button{font:700 12px Inter,sans-serif;border:1px solid #1677ff55;background:#fff;color:#1677ff;border-radius:10px;padding:8px 12px;cursor:pointer;align-self:flex-end}
+.flt button:disabled{opacity:.4;cursor:default}
+.flt .st{font-size:11px;color:#5b7aa3;align-self:flex-end;padding-bottom:8px}
+.an{padding:16px;display:grid;gap:14px;color:#0b2545}
+.an .tag{font-size:12px;color:#3b5a80}.an .tag b{color:#1677ff}
+.an .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.an .kp div{background:#fff;border:1px solid #1677ff2e;border-radius:14px;padding:12px 14px;box-shadow:0 6px 18px -12px #1677ff66}
+.an .kp small{display:block;font-size:11.5px;color:#5b7aa3}.an .kp b{display:block;font:800 20px/1.25 Inter,sans-serif;margin:4px 0 2px;color:#0b2545;word-break:break-word}.an .kp em{font-style:normal;font-size:11px;color:#3b5a80}
+.an .kp div.hi{background:linear-gradient(135deg,#1677ff,#00b8e6);border:0}.an .kp div.hi *{color:#fff}
+.an .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.an .card{background:#fff;border:1px solid #1677ff2e;border-radius:14px;padding:12px;min-width:0;box-shadow:0 6px 18px -12px #1677ff66}
+.an .card h3{margin:0 0 8px;font:700 13.5px Inter,sans-serif;color:#0b2545}
+.an .card .ch{height:280px}.an .card .ch svg,.an .card .mp svg{width:100%;height:100%;display:block;overflow:visible}
+.an .tb{overflow-x:auto}.an table{width:100%;border-collapse:collapse;font-size:12px}
+.an th{text-align:left;font-size:10.5px;color:#5b7aa3;font-weight:700;padding:6px 8px;border-bottom:1px solid #1677ff33;white-space:nowrap}
+.an td{padding:6px 8px;border-bottom:1px solid #1677ff14;white-space:nowrap}.an td.r,.an th.r{text-align:right}
+.an tr.tot td{font-weight:800;border-top:1px solid #1677ff55}
+.an .pb{width:90px;height:6px;border-radius:4px;background:#dbeaff;position:relative}.an .pb i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,#1677ff,#00b8e6)}
+.an .sts{display:flex;flex-wrap:wrap;gap:8px}.an .sts span{background:#eef6ff;border:1px solid #1677ff33;border-radius:999px;padding:5px 10px;font-size:12px}.an .sts b{color:#1677ff}
+.an .kosong{padding:40px;text-align:center;color:#5b7aa3}
 </style>
 </head>
 <body>
@@ -93,6 +119,7 @@ td.wg{padding:6px!important;vertical-align:top;background:linear-gradient(180deg
   <section class="stage" aria-live="polite">
     <div class="bar"><h1 id="ttl">Memuat…</h1><span class="lab" id="info"></span>
       <span class="zoom"><button type="button" id="zo" aria-label="Perkecil ke ukuran pas layar" title="Kembali pas layar">−</button><button type="button" id="zi" aria-label="Perbesar">+</button><button type="button" id="rf" aria-label="Muat ulang data" title="Ambil data terbaru">↻</button></span></div>
+    <div class="flt" id="flt" role="group" aria-label="Filter data"></div>
     <div class="load" id="ld"></div>
     <div class="scroll" id="sc"><div class="msg">Membuka portal ke EARTH-828…</div></div>
   </section>
@@ -124,10 +151,12 @@ function menu(){SUB.querySelectorAll('button').forEach(b=>b.remove());
     b.onclick=()=>show(i,true);SUB.append(b)})}
 
 function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sheets[cur];
+  if(FB)saring();
   SUB.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.setAttribute('aria-current',j===cur?'page':'false')});
   if(push)history.replaceState(null,'','#'+encodeURIComponent(s.name));
   TT.textContent=s.name;
   const link=document.getElementById('sheetLink');link.href=(D.url||link.href.split('#')[0]).replace(/\/edit.*$/,'/edit')+'#gid='+s.gid;
+  if(aktifF()){SC.innerHTML=analisis(s.name);SC.scrollTo(0,0);return}
   // grafik & peta menggantikan sel di bawahnya; sel gabungan yang bertabrakan dilepas
   const WG=widgets(s),wgAt={},inWg=new Set(),wgRow=new Set();
   for(const g of WG){wgAt[g.r+','+g.c]=g;for(let a=g.r;a<g.r+g.nr;a++){wgRow.add(a);for(let b=g.c;b<g.c+g.nc;b++)inWg.add(a+','+b)}}
@@ -185,10 +214,10 @@ async function load(fresh){LD.style.display='';try{const r=await fetch('/api/u82
 // ===== Grafik garis, peta sebaran, sparkline: digambar ulang dari angka di sel =====
 // Posisi grafik bawaan sheet (cadangan bila Apps Script belum mengirim daftar grafik):
 // [baris, kolom, offX, offY, lebar, tinggi, judul, kolom label, baris awal, baris akhir, [[kolom seri]...]]
-const BLN='Project yang dikerjakan per bulan',BDG='Budget dan biaya per bulan (Rp)';
+const JBL='Project yang dikerjakan per bulan',BDG='Budget dan biaya per bulan (Rp)';
 const duo=(r,t1,s1)=>[[r,1,17,6,640,300,t1,2,r,r+13,s1],[r,8,17,6,774,300,BDG,9,r,r+13,[[10],[11]]]];
-const CH={'DASHBOARD':[[26,1,17,6,626,300,BLN,2,26,39,[[3]]],[26,23,17,6,746,300,BDG,24,26,39,[[25],[26]]]],
- '1 FLAGSHIP':duo(7,BLN,[[3]]),'2 SERVICE CENTER':duo(15,BLN,[[3]]),'3 BRANDING':duo(15,BLN,[[3]]),
+const CH={'DASHBOARD':[[26,1,17,6,626,300,JBL,2,26,39,[[3]]],[26,23,17,6,746,300,BDG,24,26,39,[[25],[26]]]],
+ '1 FLAGSHIP':duo(7,JBL,[[3]]),'2 SERVICE CENTER':duo(15,JBL,[[3]]),'3 BRANDING':duo(15,JBL,[[3]]),
  '4 VENDOR':duo(15,'SPH renovasi dan pelunasan vendor per bulan (Rp)',[[3],[4]]),'5 SELL IN-OUT':duo(15,'Sell in dan sell out per bulan (unit)',[[3],[4]]),
  '6 MAN POWER':duo(13,'Peserta training per bulan',[[3]]),'7 LEASING':duo(13,'Omset leasing per bulan (Rp)',[[3]]),
  '8 MANDIRI':duo(13,'Omset kartu kredit dan debit per bulan (Rp)',[[3],[4]]),'9 ASURANSI':duo(13,'Polis aktif per bulan',[[3]]),
@@ -252,6 +281,95 @@ function peta(s){if(!MAP)return null;let hr=-1,hc=-1;
   let lx=4;o+=`<text x="${lx}" y="${H-8}" font-size="10.5" fill="#5b7aa3">Kepadatan (jiwa/km²)</text>`;lx+=124;
   for(const[,t,c]of kel.concat([[0,'Papua (belum ada kode)','#e6ebf2']])){o+=`<rect x="${lx}" y="${H-17}" width="10" height="10" rx="2" fill="${c}" stroke="#1677ff33"/><text x="${lx+14}" y="${H-8}" font-size="10.5" fill="#5b7aa3">${t}</text>`;lx+=t.length*6+30}
   return{r:hr+1,c:hc,nr,nc,hp:H,html:o+'</svg>'}}
+
+// ===== FILTER DASHBOARD: hitung ulang dari baris CALC, spreadsheet tidak diubah =====
+const PRJ={'1 FLAGSHIP':'Flagship Store','2 SERVICE CENTER':'Service Center','3 BRANDING':'Branding Store/Area/Papan Nama','4 VENDOR':'Vendor & Pengiriman Material',
+ '5 SELL IN-OUT':'Sell In - Sell Out & Komisi Dealer','6 MAN POWER':'Man Power (Promotor)','7 LEASING':'Leasing','8 MANDIRI':'Mandiri (EDC)','9 ASURANSI':'Asuransi',
+ '10 POSM POP':'POSM & Material POP','11 TRADE-IN':'GODA Trade-In'};
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const AREA={GD01:['Serang, Banten',725],GD02:['Jabodetabek',4765],GD03:['Jabar',1104],GD04:['DIY',1193],GD05:['Jateng',1114],GD06:['Jatim Madura',877],
+ GD07:['Bali',799],GD08:['NTB',292],GD09:['NTT',124],GD10:['Sulawesi-Maluku',92],GD11:['Kalimantan',33],GD12:['All Sumatra',131]};
+let CB=null,FB=null,F=Object.assign({th:'',sd:'',rm:'',am:'',bl:'',pj:''},JSON.parse(localStorage.u828f||'{}'));
+const FL=document.getElementById('flt');
+const aktifF=()=>!!(CB&&(F.sd||F.rm||F.am||F.bl||F.pj||(F.th&&F.th!==CB.th0)));
+async function muatCalc(){try{const r=await fetch('/api/u828calc',{cache:'no-store'});const j=await r.json();if(!r.ok||j.error)throw Error(j.error||r.status);
+  const k=j.kolom;CB={at:j.at,basi:j.basi,rows:j.rows.map(x=>{const o={};k.forEach((n,i)=>o[n]=x[i]);return o})};
+  const th=[...new Set(CB.rows.map(r=>r.tahun).filter(Boolean))].sort();CB.th0=String(th.includes(2026)?2026:th[th.length-1]);CB.ths=th.map(String);FB=true;
+  if(D)show(cur)}catch(e){FL.innerHTML=`<span class="k">FILTER</span><span class="st">Filter belum tersedia: ${esc(e.message)}</span>`}}
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID'),bil=n=>Math.round(n).toLocaleString('id-ID'),pct=x=>Math.round(x*100)+'%';
+const nm=x=>x||'Belum dirinci';
+function dasar(sheet,abaikan){const pj=PRJ[sheet]||F.pj,th=+(F.th||CB.th0);
+  return CB.rows.filter(r=>r.tahun===th&&(!pj||r.project===pj)&&(!F.sd||r.sd===F.sd)&&(!F.rm||r.rm===F.rm)&&(!F.am||r.am===F.am)&&(abaikan==='bl'||!F.bl||r.bulan===+F.bl))}
+function saring(){const sheet=D.sheets[cur].name,th=+(F.th||CB.th0),pj=PRJ[sheet];
+  const R=CB.rows.filter(r=>r.tahun===th&&(!pj||r.project===pj)&&(r.jenis==='Project'||r.jenis==='Biaya'));
+  const uni=(f,c)=>[...new Set(R.filter(c||(()=>1)).map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'id',{numeric:true}));
+  const sel=(id,lab,opts,val,fmt)=>`<label>${lab}<select id="f_${id}"${val?' class="on"':''}><option value="">Semua</option>${opts.map(o=>`<option value="${esc(o)}"${String(o)===String(val)?' selected':''}>${esc(fmt?fmt(o):o)}</option>`).join('')}</select></label>`;
+  let h='<span class="k">FILTER</span>'+sel('th','Tahun',CB.ths,F.th||CB.th0).replace('<option value="">Semua</option>','');
+  if(!pj)h+=sel('pj','Jenis project',uni(r=>r.project),F.pj);
+  h+=sel('sd','Store Dev',uni(r=>r.sd),F.sd)+sel('rm','RM',uni(r=>r.rm,r=>!F.sd||r.sd===F.sd),F.rm)+sel('am','AM',uni(r=>r.am,r=>(!F.sd||r.sd===F.sd)&&(!F.rm||r.rm===F.rm)),F.am)
+    +sel('bl','Bulan',uni(r=>r.bulan),F.bl,b=>BLN[b-1]||b);
+  h+=`<button type="button" id="f_reset"${aktifF()?'':' disabled'}>Reset</button><span class="st">${aktifF()?'Mode analisis · dihitung dari CALC':'Tanpa filter: tampilan sheet asli'}${CB.basi?' · data cadangan':''}</span>`;
+  FL.innerHTML=h}
+FL.addEventListener('change',e=>{const id=e.target.id.replace('f_','');if(!(id in F))return;F[id]=e.target.value;
+  if(id==='sd'){F.rm='';F.am=''}if(id==='rm')F.am='';localStorage.u828f=JSON.stringify(F);show(cur)});
+FL.addEventListener('click',e=>{if(e.target.id==='f_reset'){F={th:'',sd:'',rm:'',am:'',bl:'',pj:''};localStorage.u828f='{}';show(cur)}});
+function kel(rows,key){const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return m}
+function ringkas2(P,B){const s=(a,f)=>a.reduce((x,r)=>x+(r[f]||0),0),bud=s(P,'budget'),bi=s(B,'nilai'),bb=s(P,'bobot');
+  return{titik:s(P,'n'),close:s(P.filter(r=>r.status==='Close'),'n'),aktif:s(P.filter(r=>r.status==='Aktif'),'n'),bud,bi,sisa:bud-bi,pct:bb?s(P,'bxp')/bb:0}}
+function garis(title,lab,S,W,H){const all=S.flatMap(x=>x.v).filter(v=>v!=null);
+  if(!all.length)return`<svg viewBox="0 0 ${W} ${H}"><text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#5b7aa3" font-size="13">Belum ada data</text></svg>`;
+  let mx=Math.max(...all,0),mn=0;const st=(()=>{const raw=(mx-mn)/4||1,p=10**Math.floor(Math.log10(raw)),k=raw/p;return(k<=1?1:k<=2?2:k<=2.5?2.5:k<=5?5:10)*p})();mx=Math.ceil(mx/st)*st||st;
+  const L=60,R=12,T=S.length>1?30:12,B=24,pw=W-L-R,ph=H-T-B,X=i=>L+i*pw/(lab.length-1),Y=v=>T+ph-(v-mn)/(mx-mn)*ph;
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">`;
+  if(S.length>1){let lx=L;S.forEach(x=>{o+=`<circle cx="${lx+5}" cy="12" r="5" fill="${x.c}"/><text x="${lx+14}" y="16" font-size="11" fill="#3b5a80">${esc(x.n)}</text>`;lx+=x.n.length*7+34})}
+  for(let v=mn;v<=mx+st/2;v+=st)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1677ff" stroke-opacity="${v===0?.35:.12}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#5b7aa3">${ringkas(v)}</text>`;
+  lab.forEach((l,i)=>o+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#5b7aa3">${l}</text>`);
+  S.forEach((x,i)=>{const p=x.v.map((v,j)=>[X(j),Y(v||0)]),d='M'+p.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L');
+    o+=`<path d="${d}L${p[p.length-1][0]} ${Y(0)}L${p[0][0]} ${Y(0)}Z" fill="${x.c}" fill-opacity=".1"/><path d="${d}" fill="none" stroke="${x.c}" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${x.c}88)"/>`;
+    x.v.forEach((v,j)=>o+=`<circle cx="${X(j)}" cy="${Y(v||0)}" r="3.6" fill="#fff" stroke="${x.c}" stroke-width="2"><title>${lab[j]} · ${esc(x.n)}: ${(v||0).toLocaleString('id-ID')}</title></circle>`)});
+  return o+'</svg>'}
+const LBL={GD12:[70,170],GD11:[470,20],GD10:[690,70],GD02:[215,222],GD05:[330,222],GD01:[150,300],GD03:[230,355],GD04:[300,355],GD06:[380,355],GD07:[450,355],GD08:[530,355],GD09:[620,355]};
+function petaAn(cnt){if(!MAP)return'<div class="kosong">Peta dimuat…</div>';const W=MAP.w,H=MAP.h+20;
+  const kl=[[150,'#c9e3ff'],[400,'#93c8ff'],[800,'#55a6ff'],[1300,'#1f7cf2'],[1e9,'#0a49c4']],isi=g=>AREA[g]?kl.find(x=>AREA[g][1]<x[0])[1]:'#e6ebf2';
+  let o=`<svg viewBox="0 -10 ${W} ${H+10}" role="img" aria-label="Peta titik per kode area"><g stroke="#fff" stroke-width="1">`;
+  for(const[g,d]of Object.entries(MAP.p))o+=`<path d="${d}" fill="${isi(g)}"><title>${g==='PAPUA'?'Papua (belum ada kode)':g+' · '+AREA[g][0]+' · '+bil(cnt[g]||0)+' titik'}</title></path>`;
+  o+='</g>';for(const[g,[lx,ly]]of Object.entries(LBL)){const c=MAP.c[g],t=g+' · '+bil(cnt[g]||0),tw=t.length*8.2+16;
+    o+=`<line x1="${lx+tw/2}" y1="${ly+(ly<c[1]?22:0)}" x2="${c[0]}" y2="${c[1]}" stroke="#0b2545" stroke-opacity=".5"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#0b2545"/>
+      <rect x="${lx}" y="${ly}" width="${tw}" height="22" rx="6" fill="${cnt[g]?'#fff':'#f3f6fa'}" stroke="#1677ff" stroke-opacity=".6"/><text x="${lx+tw/2}" y="${ly+15.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${cnt[g]?'#0b2545':'#8aa0bd'}">${t}</text>`}
+  return o+'</svg>'}
+function tabel(head,rows,tot){const th=head.map(h=>`<th${h[1]?' class="r"':''}>${h[0]}</th>`).join('');
+  const tr=r=>'<tr>'+r.map((v,i)=>`<td${head[i][1]?' class="r"':''}>${v}</td>`).join('')+'</tr>';
+  return`<div class="tb"><table><thead><tr>${th}</tr></thead><tbody>${rows.map(tr).join('')}${tot?tr(tot).replace('<tr>','<tr class="tot">'):''}</tbody></table></div>`}
+const bar=x=>`<div class="pb" title="${pct(x)}"><i style="width:${Math.min(100,Math.max(0,x*100)).toFixed(0)}%"></i></div>`;
+function analisis(sheet){if(!CB)return'<div class="kosong">Memuat data filter…</div>';
+  const rows=dasar(sheet),P=rows.filter(r=>r.jenis==='Project'),B=rows.filter(r=>r.jenis==='Biaya'),K=ringkas2(P,B);
+  const lbl=[F.pj&&!PRJ[sheet]?F.pj:'',F.sd&&'Store Dev '+F.sd,F.rm&&'RM '+F.rm,F.am&&'AM '+F.am,F.bl&&'Bulan '+BLN[F.bl-1]].filter(Boolean);
+  let h=`<div class="an"><div class="tag">Analisis <b>${esc(PRJ[sheet]||'semua project')}</b> · tahun <b>${esc(F.th||CB.th0)}</b>${lbl.length?' · '+lbl.map(x=>'<b>'+esc(x)+'</b>').join(' · '):''} · data CALC ${when(CB.at)}</div>`;
+  if(!P.length&&!B.length)return h+'<div class="kosong">Tidak ada data untuk filter ini. Coba longgarkan filternya.</div></div>';
+  h+=`<div class="kp"><div><small>Total budget project</small><b>${rp(K.bud)}</b><em>${bil(K.titik)} titik</em></div><div><small>Total biaya project</small><b>${rp(K.bi)}</b><em>${K.bud?pct(K.bi/K.bud):'-'} dari budget</em></div>
+    <div><small>Sisa budget</small><b>${rp(K.sisa)}</b><em>${K.sisa<0?'butuh subsidi':'bisa dialihkan'}</em></div><div class="hi"><small>% penyelesaian</small><b>${pct(K.pct)}</b><em>${bil(K.close)} close dari ${bil(K.titik)}</em></div>
+    <div><small>Titik dan kegiatan</small><b>${bil(K.titik)}</b><em>${bil(K.aktif)} aktif</em></div></div>`;
+  const st=kel(P,r=>r.status||'Tanpa status');h+=`<div class="sts">${[...st].map(([k,v])=>`<span>${esc(k)} <b>${bil(v.reduce((a,r)=>a+r.n,0))}</b></span>`).join('')}</div>`;
+  // per bulan (filter bulan diabaikan agar tren tetap terlihat)
+  const all=dasar(sheet,'bl'),PA=all.filter(r=>r.jenis==='Project'),BA=all.filter(r=>r.jenis==='Biaya'),m=[...Array(12).keys()].map(i=>i+1);
+  const akt=m.map(b=>PA.filter(r=>r.bulan<=b&&r.selesai>=b).reduce((a,r)=>a+r.n,0)),bpb=m.map(b=>PA.filter(r=>r.bulan<=b&&r.selesai>=b).reduce((a,r)=>a+r.bpb,0)),bib=m.map(b=>BA.filter(r=>r.bulan===b).reduce((a,r)=>a+r.nilai,0));
+  h+=`<div class="g2"><div class="card"><h3>Project yang dikerjakan per bulan</h3><div class="ch">${garis('Project per bulan',BLN,[{n:'Project',v:akt,c:'#1677ff'}],560,280)}</div></div>
+    <div class="card"><h3>Budget dan biaya per bulan (Rp)</h3><div class="ch">${garis('Budget dan biaya',BLN,[{n:'Budget',v:bpb,c:'#6a5cff'},{n:'Biaya',v:bib,c:'#00b8e6'}],560,280)}</div></div></div>`;
+  // per area
+  const pa=kel(P,r=>r.area),ba=kel(B,r=>r.area),cnt={};for(const[k,v]of pa)cnt[k]=v.reduce((a,r)=>a+r.n,0);
+  const kodes=[...new Set([...Object.keys(AREA),...pa.keys(),...ba.keys()])].filter(k=>k!==undefined);
+  const ar=kodes.map(k=>{const t=cnt[k]||0,bu=(pa.get(k)||[]).reduce((a,r)=>a+r.budget,0),bi=(ba.get(k)||[]).reduce((a,r)=>a+r.nilai,0);return[k,t,bu,bi]}).filter(x=>x[1]||x[2]||x[3]||AREA[x[0]]);
+  h+=`<div class="g2"><div class="card"><h3>Titik penyebaran per kode area</h3><div class="mp">${petaAn(cnt)}</div></div><div class="card"><h3>Perbandingan per kode area</h3>${tabel([['Kode'],['Wilayah'],['Padat /km²',1],['Titik',1],['Budget (Rp)',1],['Biaya (Rp)',1]],
+    ar.map(x=>[`<b>${esc(x[0]||'Tanpa kode')}</b>`,esc(AREA[x[0]]?AREA[x[0]][0]:x[0]?'':'Toko tanpa wilayah'),AREA[x[0]]?bil(AREA[x[0]][1]):'-',x[1]?bil(x[1]):'-',x[2]?bil(x[2]):'-',x[3]?bil(x[3]):'-']),
+    ['<b>TOTAL</b>','','',bil(K.titik),bil(K.bud),bil(K.bi)])}</div></div>`;
+  // per RM & per AM
+  const grp=(key,extra)=>{const gp=kel(P,key),gb=kel(B,key),ks=[...new Set([...gp.keys(),...gb.keys()])].sort((a,b)=>(a?0:1)-(b?0:1)||String(a).localeCompare(String(b)));
+    return ks.map(k=>{const x=ringkas2(gp.get(k)||[],gb.get(k)||[]);return extra(k,gp.get(k)||gb.get(k)||[]).concat([bil(x.titik),bil(x.aktif),bil(x.close),bil(x.bud),bil(x.bi),bil(x.sisa),bar(x.pct),pct(x.pct)])})};
+  const kol=[['Titik',1],['Aktif',1],['Close',1],['Budget (Rp)',1],['Biaya (Rp)',1],['Sisa (Rp)',1],['Progress'],['% selesai',1]],tot=[bil(K.titik),bil(K.aktif),bil(K.close),bil(K.bud),bil(K.bi),bil(K.sisa),bar(K.pct),pct(K.pct)];
+  h+=`<div class="card"><h3>Per RM (Regional Manager)</h3>${tabel([['Store Dev.'],['Nama RM']].concat(kol),grp(r=>r.rm,(k,a)=>[esc(a[0]&&a[0].sd||'-'),'<b>'+esc(nm(k))+'</b>']),['<b>TOTAL</b>',''].concat(tot))}</div>`;
+  h+=`<div class="card"><h3>Per AM (Area Manager)</h3>${tabel([['Nama AM'],['RM'],['Store Dev.']].concat(kol),grp(r=>r.am,(k,a)=>['<b>'+esc(nm(k))+'</b>',esc(a[0]&&a[0].rm||'-'),esc(a[0]&&a[0].sd||'-')]),['<b>TOTAL</b>','',''].concat(tot))}</div>`;
+  return h+'</div>'}
+muatCalc();setInterval(()=>{if(!document.hidden)muatCalc()},5*60*1000);
 load();setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 })();
 </script>
