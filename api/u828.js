@@ -1,16 +1,17 @@
 // EARTH-828: data Project Budget hingga Profit dari Spreadsheet "Dashboard Retail 2027".
 // Sumber: Apps Script web app milik pemilik spreadsheet (hanya baca), alamat & kunci di env Vercel
 // (U828_URL, U828_KEY). Hasil terakhir disimpan di Supabase sebagai cadangan.
-const { currentUser, isAdmin, json } = require('../lib/auth');
+const { currentUser, isAdmin, json, readBody } = require('../lib/auth');
 const store = require('../lib/store');
 
 const TTL = 5 * 60 * 1000;
 let mem = null, memAt = 0, jalan = null;
 
-async function ambil() {
+async function ambil(extra) {
   const url = process.env.U828_URL, key = process.env.U828_KEY;
   if (!url || !key) { const e = Error('Penghubung spreadsheet belum dipasang (U828_URL & U828_KEY di Vercel).'); e.kode = 'setup'; throw e; }
-  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(key), { redirect: 'follow' });
+  const qs = new URLSearchParams(Object.assign({ key }, extra || {})).toString();
+  const r = await fetch(url + (url.includes('?') ? '&' : '?') + qs, { redirect: 'follow' });
   const d = await r.json().catch(() => null);
   if (!r.ok || !d || d.error || !Array.isArray(d.sheets)) throw Error((d && d.error) || 'Spreadsheet tidak menjawab (' + r.status + ')');
   mem = d; memAt = Date.now();
@@ -29,6 +30,12 @@ module.exports = async (req, res) => {
   if (!user) return json(res, 401, { error: 'login' });
   if (!isAdmin(user)) return json(res, 403, { error: 'Khusus admin' });
   res.setHeader('Cache-Control', 'private, no-store');
+  if (req.method === 'POST') {  // klik slicer: ubah satu checkbox di sheet, kirim balik data terbaru
+    const b = readBody(req);
+    if (typeof b.sheet !== 'string' || !Number.isInteger(b.r) || !Number.isInteger(b.c) || typeof b.v !== 'boolean') return json(res, 400, { error: 'format salah' });
+    try { return json(res, 200, await ambil({ act: 'set', sheet: b.sheet, r: b.r, c: b.c, v: String(b.v) })); }
+    catch (e) { return json(res, 502, { error: e.message }); }
+  }
   const segar = /[?&]fresh=1/.test(req.url || '');
   if (mem && !segar && Date.now() - memAt < TTL) return json(res, 200, mem);
   try {
