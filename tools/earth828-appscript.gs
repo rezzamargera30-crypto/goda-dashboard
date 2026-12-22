@@ -29,14 +29,25 @@ function segarkan() {
   return txt;
 }
 
-// Klik slicer: ubah satu checkbox, lalu kirim ulang semua sheet (rumus ikut terhitung).
+// Klik slicer: ubah satu checkbox, lalu kirim ulang sheet itu (rumus ikut terhitung).
 function setSlicer(name, r, c, v) {
   const ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(name);
   if (!sh || SHEETS.indexOf(name) < 0 || !(r >= 0) || !(c >= 0)) return { error: 'sel tidak dikenal' };
   const cell = sh.getRange(r + 1, c + 1), dv = cell.getDataValidation();
   if (!dv || dv.getCriteriaType() !== SpreadsheetApp.DataValidationCriteria.CHECKBOX) return { error: 'bukan slicer' };
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
-  try { cell.setValue(!!v); SpreadsheetApp.flush(); return JSON.parse(segarkan()); }
+  try {
+    cell.setValue(!!v); SpreadsheetApp.flush();
+    // cepat: baca ulang sheet yang diklik saja, sisipkan ke data tersimpan (sheet lain ikut segar lewat pemicu 10 menit)
+    const lama = cacheGet('u828');
+    if (!lama) return JSON.parse(segarkan());
+    const data = JSON.parse(lama), L = layout(ss), baru = baca(sh, L[name] || { w: [], merges: [] });
+    const i = data.sheets.findIndex(x => x.name === name);
+    if (i >= 0) data.sheets[i] = baru; else data.sheets.push(baru);
+    data.at = new Date().toISOString();
+    cachePut('u828', JSON.stringify(data), TTL_DATA);
+    return data;
+  }
   finally { lock.releaseLock(); }
 }
 
