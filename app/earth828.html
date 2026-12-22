@@ -140,7 +140,7 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
   let last=s.v.length-1;while(last>0&&s.v[last].every(x=>x===''))last--;
   const W=s.w,cols=W.map(w=>w?`<col style="width:${w}px">`:'<col style="width:0">').join('');
   tw=W.reduce((a,b)=>a+b,0);let html=`<table class="sh" style="width:${tw}px;zoom:${fitZ()*zoom}"><colgroup>${cols}</colgroup>`;
-  for(let r=0;r<=last;r++){const kosong=!wgRow.has(r)&&s.v[r].every(x=>x==='');let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
+  for(let r=0;r<=last;r++){const kosong=!wgRow.has(r)&&s.v[r].every(x=>String(x).trim()==='')&&!(s.spark||[]).some(x=>x[0]===r);let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
     for(let c=0;c<W.length;c++){const k=r+','+c;if(skip.has(k))continue;const sp=span[k];
       if(wgAt[k]){const w=wgAt[k];html+=`<td rowspan="${w.nr}" colspan="${w.nc}" class="wg"><div class="wgc" style="height:${w.hp}px">${w.html}</div></td>`;continue}
       const g=s.gaya[s.st[r][c]]||[],f=fill(g[0]),bold=g[2]==1||g[2]==='1',size=+g[3]||10,al=(g[4]||'').toLowerCase();
@@ -229,17 +229,20 @@ function grafikSVG(s,g,W,H){const lab=[],S=g.ser.map(x=>({c:x[0],n:(s.v[g.r0]||[
 function peta(s){if(!MAP)return null;let hr=-1,hc=-1;
   for(let r=0;r<s.v.length&&hr<0;r++)for(let c=0;c<s.v[r].length;c++)if(/titik penyebaran/i.test(s.v[r][c])){hr=r;hc=c;break}
   if(hr<0)return null;const lb=[];let sr=-1,maxc=hc;
-  for(let r=hr+1;r<s.v.length;r++)for(let c=hc;c<s.v[r].length;c++){const t=String(s.v[r][c]).trim();if(!t)continue;
+  // batas kanan: judul bagian lain di baris yang sama
+  let lim=s.v[hr].length;for(let c=hc+1;c<s.v[hr].length;c++)if(String(s.v[hr][c]).trim()){lim=c;break}
+  for(const[r,c,,nc]of s.merges||[])if(r===hr&&c===hc)lim=Math.max(lim,Math.min(s.v[hr].length,c+nc));
+  for(let r=hr+1;r<s.v.length;r++)for(let c=hc;c<lim;c++){const t=String(s.v[r][c]).trim();if(!t)continue;
     if(/^GD\d{2}\s*·/.test(t))lb.push({r,c,t,k:t.slice(0,4)});else if(sr<0&&/saran titik|^★/i.test(t))sr=r;if(r<(sr<0?1e9:sr))maxc=Math.max(maxc,c)}
   if(!lb.length)return null;if(sr<0)sr=Math.max(...lb.map(x=>x.r))+1;
-  for(const[r,c,,nc]of s.merges||[])if(r===hr&&c===hc)maxc=Math.max(maxc,c+nc-1);
-  const nr=sr-hr-1,nc=maxc-hc+1,W=lebarKol(s,hc,nc)-12,H=Math.max(260,nr*21-12);
+  maxc=lim-1;
+  const nr=sr-hr-1,nc=maxc-hc+1,W=lebarKol(s,hc,nc)-12,H=Math.max(260,nr*21)+26;
   // kepadatan per kode dari tabel di kiri
-  const pad={};let pc=-1;for(let r=Math.max(0,hr-1);r<=hr+2&&r<s.v.length;r++){const j=s.v[r].findIndex(x=>/padat/i.test(x));if(j>=0){pc=j;break}}
-  for(let r=hr;r<sr+2&&r<s.v.length;r++){const j=s.v[r].findIndex((x,c)=>c<hc&&/^GD\d{2}$/.test(String(x).trim()));if(j>=0&&pc>=0)pad[s.v[r][j].trim()]=angka(s.v[r][pc])}
-  const kel=[[150,'< 150','#e3f1ff'],[400,'150–400','#b9dcff'],[800,'400–800','#82bcff'],[1300,'800–1.300','#3f92ff'],[1e9,'> 1.300','#0f5ad8']];
+  const pad={};let pc=-1;for(let r=Math.max(0,hr-1);r<=hr+2&&r<s.v.length;r++){const j=s.v[r].findIndex((x,c)=>(c<hc||c>maxc)&&/padat/i.test(x));if(j>=0){pc=j;break}}
+  for(let r=hr;r<sr+2&&r<s.v.length;r++){const j=s.v[r].findIndex((x,c)=>(c<hc||c>maxc)&&/^GD\d{2}$/.test(String(x).trim()));if(j>=0&&pc>=0)pad[s.v[r][j].trim()]=angka(s.v[r][pc])}
+  const kel=[[150,'< 150','#c9e3ff'],[400,'150–400','#93c8ff'],[800,'400–800','#55a6ff'],[1300,'800–1.300','#1f7cf2'],[1e9,'> 1.300','#0a49c4']];
   const isi=k=>{const p=pad[k];if(p==null)return'#eef4fb';return kel.find(x=>p<x[0])[2]};
-  const k=Math.min((W-20)/MAP.w,(H-36)/MAP.h),ox=(W-MAP.w*k)/2,oy=6,P=([x,y])=>[ox+x*k,oy+y*k];
+  const k=Math.min((W-20)/MAP.w,(H-30)/MAP.h),ox=(W-MAP.w*k)/2,oy=6,P=([x,y])=>[ox+x*k,oy+y*k];
   let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta titik branding per kode area"><g transform="translate(${ox} ${oy}) scale(${k})" stroke="#ffffff" stroke-width="${.8/k}" stroke-linejoin="round">`;
   for(const[g,d]of Object.entries(MAP.p))o+=`<path d="${d}" fill="${g==='PAPUA'?'#e6ebf2':isi(g)}"${g!=='PAPUA'?` style="filter:drop-shadow(0 0 ${2/k}px #1677ff55)"`:''}><title>${g==='PAPUA'?'Papua (belum ada kode)':g+(pad[g]!=null?' · '+pad[g].toLocaleString('id-ID')+' jiwa/km²':'')}</title></path>`;
   o+='</g>';const x0=lebarKol(s,0,hc);
