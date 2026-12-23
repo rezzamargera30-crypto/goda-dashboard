@@ -150,6 +150,14 @@ function menu(){SUB.querySelectorAll('button').forEach(b=>b.remove());
     b.innerHTML=`<em>${m?m[1].padStart(2,'0'):'◆'}</em>${esc(m?m[2].replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase()):(NICE[s.name]||s.name))}`;
     b.onclick=()=>show(i,true);SUB.append(b)})}
 
+// cari baris blok slicer: dari judul tepat di atas kotak centang pertama sampai kotak centang terakhir
+// yang bersambung (jeda maksimal 3 baris), ditambah baris kosong sesudahnya
+function blokSlicer(s){const H=new Set(),ada=r=>(s.v[r]||[]).some(x=>x==='TRUE'||x==='FALSE'),isi=r=>(s.v[r]||[]).some(x=>String(x).trim()!=='');
+  let a=-1;for(let r=0;r<s.v.length;r++)if(ada(r)){a=r;break}if(a<0)return H;
+  let b=a;for(let r=a+1;r<s.v.length&&r<=b+3;r++)if(ada(r))b=r;
+  while(a>0&&isi(a-1)&&!(s.v[a-1]||[]).some(x=>{const j=sheetIdx(String(x).replace(/^[‹<\s]+/,''));return j>=0&&j!==cur}))a--;
+  while(b+1<s.v.length&&!isi(b+1))b++;
+  for(let r=a;r<=b;r++)H.add(r);return H}
 function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sheets[cur];
   if(FB)saring();
   SUB.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.setAttribute('aria-current',j===cur?'page':'false')});
@@ -165,11 +173,13 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
   const SP={};for(const x of s.spark||[])SP[x[0]+','+x[1]]=x;
   // merged cells
   const span={},skip=new Set();for(const[r,c,nr,nc]of merges){span[r+','+c]=[nr,nc];for(let a=r;a<r+nr;a++)for(let b=c;b<c+nc;b++)if(a!==r||b!==c)skip.add(a+','+b)}
+  // blok slicer (kotak centang) disembunyikan: sudah diganti bar filter di atas
+  const hid=blokSlicer(s);
   // drop trailing empty rows
   let last=s.v.length-1;while(last>0&&s.v[last].every(x=>x===''))last--;
   const W=s.w,cols=W.map(w=>w?`<col style="width:${w}px">`:'<col style="width:0">').join('');
   tw=W.reduce((a,b)=>a+b,0);let html=`<table class="sh" style="width:${tw}px;zoom:${fitZ()*zoom}"><colgroup>${cols}</colgroup>`;
-  for(let r=0;r<=last;r++){const kosong=!wgRow.has(r)&&s.v[r].every(x=>String(x).trim()==='')&&!(s.spark||[]).some(x=>x[0]===r);let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
+  for(let r=0;r<=last;r++){if(hid.has(r))continue;const kosong=!wgRow.has(r)&&s.v[r].every(x=>String(x).trim()==='')&&!(s.spark||[]).some(x=>x[0]===r);let h=(s.h&&s.h[r])||(kosong?8:21);if(h===0)continue;if(kosong)h=Math.min(h,8);html+=`<tr${kosong?' class="sep"':''} style="height:${h}px">`;
     for(let c=0;c<W.length;c++){const k=r+','+c;if(skip.has(k))continue;const sp=span[k];
       if(wgAt[k]){const w=wgAt[k];html+=`<td rowspan="${w.nr}" colspan="${w.nc}" class="wg"><div class="wgc" style="height:${w.hp}px">${w.html}</div></td>`;continue}
       const g=s.gaya[s.st[r][c]]||[],f=fill(g[0]),bold=g[2]==1||g[2]==='1',size=+g[3]||10,al=(g[4]||'').toLowerCase();
