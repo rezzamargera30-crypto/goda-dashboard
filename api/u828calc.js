@@ -29,14 +29,15 @@ const num = s => { s = String(s || '').trim(); if (s.includes(',')) s = s.replac
 async function ambil() {
   const r = await fetch(SRC, { redirect: 'follow' });
   const t = await r.text();
-  if (!r.ok || !/^"Jenis"/.test(t)) throw Error('CALC tidak terbaca (' + r.status + ')');
+  if (!r.ok || !/^"Jenis"/.test(t)) throw Error(r.status === 401 || r.status === 403 ? 'spreadsheet tidak dibagikan lewat tautan' : 'CALC tidak terbaca (' + r.status + ')');
   const R = csv(t), cols = Object.keys(KOL), ix = cols.map(idx), names = cols.map(k => KOL[k]);
   const rows = [];
   for (const x of R.slice(1)) { if (!(x[0] || '').trim()) continue;
     rows.push(ix.map((i, j) => ANGKA.has(names[j]) ? num(x[i]) : String(x[i] || '').trim())); }
   const d = { at: new Date().toISOString(), kolom: names, rows };
   mem = d; memAt = Date.now();
-  if (store.sb) store.sb('dash_block', { method: 'POST', body: [{ name: 'U828C', data: d, updated_at: d.at }], prefer: 'resolution=merge-duplicates' }).catch(() => {});
+  // ditunggu, karena fungsi Vercel bisa berhenti begitu jawaban terkirim
+  if (store.sb) await store.sb('dash_block', { method: 'POST', body: [{ name: 'U828C', data: d, updated_at: d.at }], prefer: 'resolution=merge-duplicates' }).catch(e => console.error('U828C', e.message));
   return d;
 }
 
