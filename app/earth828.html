@@ -192,7 +192,7 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
       if(al.includes('center'))st.push('text-align:center');else if(al.includes('right'))st.push('text-align:right');
       if(SP[k]){const x=SP[k],c1=warna(x[4]);v=`<div class="spk${x[2]==='bar'?' bar':''}" role="img" aria-label="${Math.round(x[3]*100)}%" style="--c1:${c1}"><i style="width:${(x[3]*100).toFixed(1)}%"></i></div>`}
       else if(v==='TRUE'||v==='FALSE'){const lab=(s.v[r][c+1]||s.v[r][c-1]||'pilihan').trim();v=`<button type="button" class="cb${v==='TRUE'?' on':''}" role="checkbox" aria-checked="${v==='TRUE'}" aria-label="${esc(lab)}" data-r="${r}" data-c="${c}"></button>`}
-      else if(/^\s*GODA\s*-.*\b2026\s*$/.test(v))v=esc(v.trim().replace(/2026$/,'2027'))+' <small class="trial">data trial 2026 · rekap resmi mulai Jan 2027</small>';
+      else if(/^\s*GODA\s*-.*\b2026\s*$/.test(v))v=esc(v.trim().replace(/2026$/,'2027'))+' <small class="trial">trial 2026 · resmi Jan 2027</small>';
       else{const j=sheetIdx(v.replace(/^[‹<\s]+/,'').replace(/^Dashboard$/i,'DASHBOARD'));
         if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(v)}
       if(sp&&sp[0]>1)cls.push('wrap');
