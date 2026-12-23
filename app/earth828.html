@@ -105,6 +105,7 @@ td.wg{padding:6px!important;vertical-align:top;background:linear-gradient(180deg
 .an .pb{width:90px;height:6px;border-radius:4px;background:#dbeaff;position:relative}.an .pb i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,#1677ff,#00b8e6)}
 .an .sts{display:flex;flex-wrap:wrap;gap:8px}.an .sts span{background:#eef6ff;border:1px solid #1677ff33;border-radius:999px;padding:5px 10px;font-size:12px}.an .sts b{color:#1677ff}
 .an .kosong{padding:40px;text-align:center;color:#5b7aa3}
+.sh small.trial{font:600 11px Inter,sans-serif;letter-spacing:0;color:#1677ff;background:#eef6ff;border:1px solid #1677ff44;border-radius:999px;padding:3px 9px;margin-left:10px;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -151,10 +152,10 @@ function menu(){SUB.querySelectorAll('button').forEach(b=>b.remove());
     b.onclick=()=>show(i,true);SUB.append(b)})}
 
 // cari baris blok slicer: dari judul tepat di atas kotak centang pertama sampai kotak centang terakhir
-// yang bersambung (jeda maksimal 3 baris), ditambah baris kosong sesudahnya
+// yang bersambung (jeda maksimal 6 baris), ditambah baris kosong sesudahnya
 function blokSlicer(s){const H=new Set(),ada=r=>(s.v[r]||[]).some(x=>x==='TRUE'||x==='FALSE'),isi=r=>(s.v[r]||[]).some(x=>String(x).trim()!=='');
   let a=-1;for(let r=0;r<s.v.length;r++)if(ada(r)){a=r;break}if(a<0)return H;
-  let b=a;for(let r=a+1;r<s.v.length&&r<=b+3;r++)if(ada(r))b=r;
+  let b=a;for(let r=a+1;r<s.v.length&&r<=b+6;r++)if(ada(r))b=r;
   while(a>0&&isi(a-1)&&!(s.v[a-1]||[]).some(x=>{const j=sheetIdx(String(x).replace(/^[‹<\s]+/,''));return j>=0&&j!==cur}))a--;
   while(b+1<s.v.length&&!isi(b+1))b++;
   for(let r=a;r<=b;r++)H.add(r);return H}
@@ -191,6 +192,7 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
       if(al.includes('center'))st.push('text-align:center');else if(al.includes('right'))st.push('text-align:right');
       if(SP[k]){const x=SP[k],c1=warna(x[4]);v=`<div class="spk${x[2]==='bar'?' bar':''}" role="img" aria-label="${Math.round(x[3]*100)}%" style="--c1:${c1}"><i style="width:${(x[3]*100).toFixed(1)}%"></i></div>`}
       else if(v==='TRUE'||v==='FALSE'){const lab=(s.v[r][c+1]||s.v[r][c-1]||'pilihan').trim();v=`<button type="button" class="cb${v==='TRUE'?' on':''}" role="checkbox" aria-checked="${v==='TRUE'}" aria-label="${esc(lab)}" data-r="${r}" data-c="${c}"></button>`}
+      else if(/^GODA\s*-.*\b2026\s*$/.test(v))v=esc(v.replace(/2026\s*$/,'2027'))+' <small class="trial">data trial 2026 · rekap resmi mulai Jan 2027</small>';
       else{const j=sheetIdx(v.replace(/^[‹<\s]+/,'').replace(/^Dashboard$/i,'DASHBOARD'));
         if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(v)}
       if(sp&&sp[0]>1)cls.push('wrap');
@@ -304,7 +306,7 @@ const FL=document.getElementById('flt');
 const aktifF=()=>!!(CB&&(F.sd||F.rm||F.am||F.bl||F.pj||(F.th&&F.th!==CB.th0)));
 async function muatCalc(){try{const r=await fetch('/api/u828calc',{cache:'no-store'});const j=await r.json();if(!r.ok||j.error)throw Error(j.error||r.status);
   const k=j.kolom;CB={at:j.at,basi:j.basi,rows:j.rows.map(x=>{const o={};k.forEach((n,i)=>o[n]=x[i]);return o})};
-  const th=[...new Set(CB.rows.map(r=>r.tahun).filter(Boolean))].sort();CB.th0=String(th.includes(2026)?2026:th[th.length-1]);CB.ths=th.map(String);FB=true;
+  const th=[...new Set(CB.rows.map(r=>r.tahun).filter(Boolean))].sort();const yy=new Date().getFullYear();CB.th0=String(th.includes(yy)?yy:th.includes(2026)?2026:th[th.length-1]);CB.ths=th.map(String);FB=true;
   if(D)show(cur)}catch(e){FL.innerHTML=`<span class="k">FILTER</span><span class="st">Filter belum tersedia: ${esc(e.message)}</span>`}}
 const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID'),bil=n=>Math.round(n).toLocaleString('id-ID'),pct=x=>Math.round(x*100)+'%';
 const nm=x=>x||'Belum dirinci';
