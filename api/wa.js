@@ -16,6 +16,29 @@ const pilih = (arr, d) => arr[Math.floor(d.getTime() / 864e5) % arr.length];  //
 const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 const bil = n => Math.round(n).toLocaleString('id-ID');
 
+// Hari peringatan nasional/internasional yang bukan tanggal merah: diselipkan di sapaan pagi (atau ucapan Minggu)
+const MOMEN = {
+  '01-25': '🩺 Hari Gizi Nasional: makan yang bergizi, Capt, jangan cuma kopi.',
+  '02-09': '📰 Selamat Hari Pers Nasional.',
+  '02-14': '💝 Happy Valentine\'s Day, Capt. Sempatkan kabar manis untuk orang tersayang.',
+  '03-08': '🌷 Selamat Hari Perempuan Internasional, untuk semua rekan perempuan di tim dan area.',
+  '04-21': '🌸 Selamat Hari Kartini! Terima kasih untuk para perempuan hebat di tim GODA.',
+  '05-02': '📚 Selamat Hari Pendidikan Nasional. Belajar terus, Capt, tim juga ikut tumbuh.',
+  '05-20': '🇮🇩 Selamat Hari Kebangkitan Nasional. Bangkit bareng, area makin kuat.',
+  '06-05': '🌱 Hari Lingkungan Hidup Sedunia: kurangi kertas, rapikan toko, jaga bumi.',
+  '07-23': '🧒 Selamat Hari Anak Nasional.',
+  '10-01': '🦅 Selamat Hari Kesaktian Pancasila.',
+  '10-02': '👕 Selamat Hari Batik Nasional! Pas buat pakai batik ke kantor, Capt.',
+  '10-28': '✊ Selamat Hari Sumpah Pemuda. Satu tim, satu target.',
+  '11-10': '🎖️ Selamat Hari Pahlawan. Pahlawan retail juga ada: tim lapangan yang tiap hari keliling toko.',
+  '11-12': '💙 Selamat Hari Ayah Nasional. Jangan lupa kabari ayah, Capt.',
+  '11-25': '🍎 Selamat Hari Guru Nasional. Terima kasih untuk para trainer dan pembimbing di tim.',
+  '12-22': '💐 Selamat Hari Ibu, Capt. Sempatkan telepon ibu hari ini.',
+  '12-31': '🎇 Hari terakhir tahun ini, Capt. Tutup tahun dengan rapi: report beres, tim diapresiasi.',
+};
+const momen = now => MOMEN[ymd(now).slice(5)] || '';
+const plus = (t, now) => momen(now) ? t + '\n\n' + momen(now) : t;
+
 let libCache = null, libAt = 0;
 async function liburNasional() {                                              // { 'YYYY-MM-DD': 'Nama libur' }
   if (libCache && Date.now() - libAt < 6 * 3600e3) return libCache;
@@ -50,9 +73,9 @@ const UCAPAN = [
   [/Buruh|Pekerja/i, '🛠️ Selamat Hari Buruh, Capt! Hari ini untuk para pekerja keras seperti Capt. Selamat istirahat.']
 ];
 function pesanLibur(nama) {
-  if (!nama) return pilih(['🌿 Selamat hari Minggu, Capt! Hari ini libur, tidak ada pengingat kerja. Isi ulang tenaga, kumpul keluarga, nikmati harinya. Senin kita gas lagi.',
+  if (!nama) return plus(pilih(['🌿 Selamat hari Minggu, Capt! Hari ini libur, tidak ada pengingat kerja. Isi ulang tenaga, kumpul keluarga, nikmati harinya. Senin kita gas lagi.',
     '☕ Minggu santai, Capt. Laptop boleh istirahat, Capt juga. Sampai jumpa Senin pagi.',
-    '🌤️ Happy Sunday, Capt! Tidak ada absen, tidak ada sidak hari ini. Selamat menikmati libur.'], wib());
+    '🌤️ Happy Sunday, Capt! Tidak ada absen, tidak ada sidak hari ini. Selamat menikmati libur.'], wib()), wib());
   const u = UCAPAN.find(([re]) => re.test(nama));
   return (u ? u[1] : `🎉 Selamat libur ${nama}, Capt! Hari ini tanggal merah, tidak ada pengingat kerja. Selamat beristirahat.`) +
     (/Cuti Bersama/i.test(nama) ? '\n\n(Hari ini cuti bersama: ' + nama + '.)' : '');
@@ -91,9 +114,19 @@ async function rekap(now) {
 
 async function pesan(slot, now) {
   switch (slot) {
-    case 'pagi': return pilih(['Selamat pagi, Capt ☀️ Waktunya siap-siap berangkat. Jangan lupa *absen IN* begitu sampai, ya. Semoga harinya lancar, area aman, angka naik.',
+    case 'pagi': {
+      const d = now.getUTCDay();
+      const t = d === 6 ? pilih(['Selamat pagi, Capt ☀️ Sabtu sudah datang, weekend tinggal sebentar lagi. Tetap *absen IN* dulu ya, selesaikan yang penting lalu nikmati akhir pekan.',
+        'Happy Saturday, Capt 😎 Hari terakhir sebelum libur. Jangan lupa *absen IN*, rapikan report minggu ini, besok santai.'], now)
+        : d === 5 ? pilih(['Jumat berkah, Capt 🤲 Selamat pagi. Jangan lupa *absen IN*, dan sempatkan Jumatan nanti siang.',
+          'Selamat pagi, Capt 🌤️ Sudah Jumat, satu hari lagi menuju weekend. *Absen IN* dulu, gas sampai sore.'], now)
+        : d === 1 ? pilih(['Selamat pagi, Capt ☀️ Senin, awal minggu baru. *Absen IN* dulu, lalu susun prioritas minggu ini.',
+          'Semangat Senin, Capt 💪 Minggu baru, target baru. Jangan lupa *absen IN* begitu sampai.'], now)
+        : pilih(['Selamat pagi, Capt ☀️ Waktunya siap-siap berangkat. Jangan lupa *absen IN* begitu sampai, ya. Semoga harinya lancar, area aman, angka naik.',
       'Pagi, Capt! 🌅 Bangun, ngopi, berangkat. Sampai kantor langsung *absen IN* dulu sebelum yang lain.',
       'Selamat pagi, Capt 💪 Hari baru, target baru. Ingat *absen IN* ya, jangan sampai kelewat.'], now);
+      return plus(t, now);
+    }
     case 'rekap': return rekap(now);
     case 'tahunbaru': return `🎆 Selamat Tahun Baru ${now.getUTCFullYear()}, Capt! 🎉\n\nTerima kasih untuk kerja keras sepanjang ${now.getUTCFullYear() - 1}: sidak, toko, tim, semua jalan karena Capt. Semoga tahun ini target tembus, area makin kuat, dan Capt sehat selalu bersama keluarga.\n\nSekarang istirahat dulu, besok pagi saya sapa lagi. 🥂`;
     case 'siang': return pilih(['Jam 12.00, Capt ☕ Saatnya istirahat dan coffee time. Lepas layar sebentar, makan yang benar. Dunia retail bisa menunggu 60 menit.',
