@@ -1,7 +1,7 @@
 {
   "name": "J.A.R.V.I.S | GODA Retail",
   "short_name": "J.A.R.V.I.S",
-  "description": "Dashboard SPV Retail GODA: sidak, sell out, stok, komisi dan task tim.",
+  "description": "Dashboard Retail Management GODA: sidak, sell out, stok, komisi dan task tim.",
   "id": "/",
   "start_url": "/?source=app",
   "scope": "/",

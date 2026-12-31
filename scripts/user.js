@@ -4,7 +4,7 @@
 //   node scripts/user.js ams <username> "AM1;AM2" -> set AMs
 //   node scripts/user.js remove <username>
 //   node scripts/user.js list
-// Roles: superadmin, admin, rs (Retail Specialist), trainer, design (3D Design).
+// Roles: superadmin, admin, rs (Store Development), trainer, design (3D Design).
 // A new code is printed once; only its hash is stored.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { hashCode } = require('../lib/auth');

@@ -106,7 +106,7 @@ const p2=n=>String(n).padStart(2,'0');
 const AM=D.AM,SIDAK_AM=D.SIDAK,[DATA_DAY,DATA_MON,DATA_YEAR]=D.date||[1,1,2026];
 const dataDateLong=DATA_DAY+' '+bln[DATA_MON-1]+' '+DATA_YEAR,dataDateNum=p2(DATA_DAY)+'/'+p2(DATA_MON)+'/'+DATA_YEAR,
       dataDateCN=String(DATA_YEAR).slice(2)+'年'+p2(DATA_MON)+'月'+p2(DATA_DAY)+'日更新',fileDate=DATA_YEAR+'-'+p2(DATA_MON)+'-'+p2(DATA_DAY);
-const ROLES={rs:'Retail Specialist',trainer:'Trainer',design:'3D Design'};
+const ROLES={rs:'Store Development',trainer:'Trainer',design:'3D Design'};
 
 document.getElementById('whoName').textContent=D.user.name;
 document.getElementById('whoRole').textContent=D.user.roleLabel||ROLES[D.user.role]||D.user.role;
