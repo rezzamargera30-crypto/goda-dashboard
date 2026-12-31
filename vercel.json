@@ -93,6 +93,11 @@
       "maxDuration": 30
     },
     "api/wa.js": {
+      "maxDuration": 30,
+      "includeFiles": "{app,data}/**"
+    },
+    "api/wa-in.js": {
+      "includeFiles": "{app,data}/**",
       "maxDuration": 30
     }
   },

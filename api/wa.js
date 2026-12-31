@@ -185,3 +185,5 @@ module.exports = async (req, res) => {
     return json(res, 500, { error: e.message });
   }
 };
+module.exports.kirim = kirim;
+module.exports.pesan = pesan;
