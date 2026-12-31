@@ -6,7 +6,7 @@
 const { currentUser, isAdmin, json } = require('../lib/auth');
 const store = require('../lib/store');
 
-const SLOT = { pagi: [7, 0], rekap: [10, 0], siang: [12, 0], balik: [13, 0], pulang: [17, 31], report: [18, 0], libur: [7, 0] };
+const SLOT = { pagi: [7, 0], rekap: [10, 0], siang: [12, 0], balik: [13, 0], pulang: [17, 31], report: [18, 0], libur: [7, 0], tahunbaru: [0, 0] };
 const ICS = 'https://calendar.google.com/calendar/ical/id.indonesian%23holiday%40group.v.calendar.google.com/public/basic.ics';
 const TTD = '\n\n— J.A.R.V.I.S';
 
@@ -95,6 +95,7 @@ async function pesan(slot, now) {
       'Pagi, Capt! 🌅 Bangun, ngopi, berangkat. Sampai kantor langsung *absen IN* dulu sebelum yang lain.',
       'Selamat pagi, Capt 💪 Hari baru, target baru. Ingat *absen IN* ya, jangan sampai kelewat.'], now);
     case 'rekap': return rekap(now);
+    case 'tahunbaru': return `🎆 Selamat Tahun Baru ${now.getUTCFullYear()}, Capt! 🎉\n\nTerima kasih untuk kerja keras sepanjang ${now.getUTCFullYear() - 1}: sidak, toko, tim, semua jalan karena Capt. Semoga tahun ini target tembus, area makin kuat, dan Capt sehat selalu bersama keluarga.\n\nSekarang istirahat dulu, besok pagi saya sapa lagi. 🥂`;
     case 'siang': return pilih(['Jam 12.00, Capt ☕ Saatnya istirahat dan coffee time. Lepas layar sebentar, makan yang benar. Dunia retail bisa menunggu 60 menit.',
       'Coffee time, Capt ☕ Istirahat dulu, isi perut dan isi tenaga.',
       'Jam istirahat, Capt 🍱 Makan siang dulu, urusan area lanjut nanti.'], now);
@@ -135,7 +136,8 @@ module.exports = async (req, res) => {
     const slot = q.get('slot');
     if (!SLOT[slot]) return json(res, 400, { error: 'slot tidak dikenal' });
     const libHari = minggu || !!libur;
-    if (slot === 'libur' ? !libHari : libHari) return json(res, 200, { ok: true, skip: 'bukan harinya' });
+    if (slot === 'tahunbaru' && hari.slice(5) !== '01-01') return json(res, 200, { ok: true, skip: 'bukan harinya' });
+    if (slot !== 'tahunbaru' && (slot === 'libur' ? !libHari : libHari)) return json(res, 200, { ok: true, skip: 'bukan harinya' });
     const [h, m] = SLOT[slot], menit = now.getUTCHours() * 60 + now.getUTCMinutes() - (h * 60 + m);
     if (menit < -2 || menit > 20) return json(res, 200, { ok: true, skip: 'bukan jamnya' });
     // tandai dulu supaya tidak terkirim dua kali
