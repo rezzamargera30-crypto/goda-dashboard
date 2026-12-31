@@ -65,7 +65,7 @@ module.exports = async (req, res) => {
   const agent = agentFor(user);
 
   if (isAdmin(user)) {
-    let html = dash.replace('<!--AGENT-->', agentBlock(agent, ['agents', 'lightbox', 'sidak-side', 'report', 'saran']))
+    let html = dash.replace('<!--AGENT-->', agentBlock(agent, ['agents', 'rm', 'sidak-side', 'report', 'saran']))
       .replace('<!--AGENTNET-->', agent.id === 'jarvis' ? agentNet() : '');
     if (user.role !== 'superadmin') html = html.split('Capt.').join(greet).split('>C<').join('>' + esc((user.name || 'A')[0]) + '<');
     html = html.replace('<!--USERBAR-->', (canView(user) ? '<a class="chip" href="/deck" target="_blank" rel="noopener" title="Deck Bersama Summary 2026">Deck</a>' : '') + `<a class="chip" href="/akun" title="Akun tim dan reset password">Akun Tim</a><a class="chip" href="/password">Password</a><a class="chip out" href="/api/logout" title="Keluar dari ${esc(user.name)}">Keluar</a>`);
@@ -81,8 +81,10 @@ module.exports = async (req, res) => {
   const style = dash.slice(dash.indexOf('<style>') + 7, dash.indexOf('</style>'));
   const D = {
     user: { name: user.name, greet: user.greet || user.name, role: user.role, roleLabel: user.roleLabel || '' },
-    sections: user.sections || ['lightbox', 'sidak', 'report'],
-    AM, SIDAK, date: d ? [+d[1], +d[2], +d[3]] : null
+    sections: (user.sections || ['rm', 'sidak', 'report']).map(x => x === 'lightbox' ? 'rm' : x),  // lightbox sudah berakhir
+    AM, SIDAK, date: d ? [+d[1], +d[2], +d[3]] : null,
+    RMP: B.RMP && B.RMP.stores ? { from: B.RMP.from, to: B.RMP.to, date: B.RMP.date, gagal: B.RMP.gagal || 0,
+      stores: B.RMP.stores.filter(r => allow.has(norm(r[3]))) } : null
   };
   const html = read('team.html')
     .replace('/*__STYLE__*/', style)

@@ -6,7 +6,7 @@ const store = require('../lib/store');
 
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newCode = () => { let s = ''; for (const x of crypto.randomBytes(10)) s += ABC[x % ABC.length]; return s.slice(0, 5) + '-' + s.slice(5); };
-const ROLE = { superadmin: 'Superadmin', admin: 'Admin Retail', rs: 'Store Development', trainer: 'Trainer', design: '3D Design' };
+const ROLE = { superadmin: 'Superadmin', admin: 'Admin Terminal', rs: 'Store Development', trainer: 'Trainer HQ', design: '3D Design' };
 const canReset = (me, them) => me.u !== them.u && (me.role === 'superadmin' || !isAdmin(them));
 
 module.exports = async (req, res) => {

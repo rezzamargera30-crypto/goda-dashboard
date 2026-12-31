@@ -132,6 +132,8 @@ const NICE={'DASHBOARD':'Dashboard Utama'};
 let D=null,cur=0,zoom=+(localStorage.u828k||1),tw=0;
 const fitZ=()=>Math.min(1,(SC.clientWidth-28)/tw)||1; // pas selebar layar; tombol +/- mengalikan dari ukuran pas
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* nama divisi baru, hanya tampilan (sheet tidak diubah) */
+const DIV=s=>String(s).replace(/\bAdmin Retail\b/gi,'Admin Terminal').replace(/\bTrainer Area\b/gi,'Trainer HQ');
 // sheet colour -> hologram colour (same hue, glass on dark)
 const rgb=h=>{h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
 const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]};
@@ -191,10 +193,10 @@ function show(i,push){cur=Math.max(0,Math.min(i,D.sheets.length-1));const s=D.sh
       st.push(`font-size:${Math.round(size*1.25)}px`);if(size>=14)cls.push('big');
       if(al.includes('center'))st.push('text-align:center');else if(al.includes('right'))st.push('text-align:right');
       if(SP[k]){const x=SP[k],c1=warna(x[4]);v=`<div class="spk${x[2]==='bar'?' bar':''}" role="img" aria-label="${Math.round(x[3]*100)}%" style="--c1:${c1}"><i style="width:${(x[3]*100).toFixed(1)}%"></i></div>`}
-      else if(v==='TRUE'||v==='FALSE'){const lab=(s.v[r][c+1]||s.v[r][c-1]||'pilihan').trim();v=`<button type="button" class="cb${v==='TRUE'?' on':''}" role="checkbox" aria-checked="${v==='TRUE'}" aria-label="${esc(lab)}" data-r="${r}" data-c="${c}"></button>`}
+      else if(v==='TRUE'||v==='FALSE'){const lab=(s.v[r][c+1]||s.v[r][c-1]||'pilihan').trim();v=`<button type="button" class="cb${v==='TRUE'?' on':''}" role="checkbox" aria-checked="${v==='TRUE'}" aria-label="${esc(DIV(lab))}" data-r="${r}" data-c="${c}"></button>`}
       else if(/^\s*GODA\s*-.*\b2026\s*$/.test(v))v=esc(v.trim().replace(/2026$/,'2027'))+' <small class="trial">trial 2026 · resmi Jan 2027</small>';
       else{const j=sheetIdx(v.replace(/^[‹<\s]+/,'').replace(/^Dashboard$/i,'DASHBOARD'));
-        if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(v)}
+        if(j>=0&&j!==cur&&v.length<40){cls.push('go');st.push('cursor:pointer');v=`<span data-go="${j}">${esc(v)}</span>`}else v=esc(DIV(v))}
       if(sp&&sp[0]>1)cls.push('wrap');
       else if(!sp&&s.v[r][c]!==''&&!al.includes('right')&&!al.includes('center')&&(s.v[r][c+1]??'')===''&&!skip.has(r+','+(c+1)))cls.push('ov'); // seperti Sheets: teks meluber ke sel kosong di kanan
       html+=`<td${sp?` rowspan="${sp[0]}" colspan="${sp[1]}"`:''}${cls.length?` class="${cls.join(' ')}"`:''} style="${st.join(';')}">${v}</td>`}
@@ -315,7 +317,7 @@ function dasar(sheet,abaikan){const pj=PRJ[sheet]||F.pj,th=+(F.th||CB.th0);
 function saring(){const sheet=D.sheets[cur].name,th=+(F.th||CB.th0),pj=PRJ[sheet];
   const R=CB.rows.filter(r=>r.tahun===th&&(!pj||r.project===pj)&&(r.jenis==='Project'||r.jenis==='Biaya'));
   const uni=(f,c)=>[...new Set(R.filter(c||(()=>1)).map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'id',{numeric:true}));
-  const sel=(id,lab,opts,val,fmt)=>`<label>${lab}<select id="f_${id}"${val?' class="on"':''}><option value="">Semua</option>${opts.map(o=>`<option value="${esc(o)}"${String(o)===String(val)?' selected':''}>${esc(fmt?fmt(o):o)}</option>`).join('')}</select></label>`;
+  const sel=(id,lab,opts,val,fmt)=>`<label>${lab}<select id="f_${id}"${val?' class="on"':''}><option value="">Semua</option>${opts.map(o=>`<option value="${esc(o)}"${String(o)===String(val)?' selected':''}>${esc(DIV(fmt?fmt(o):o))}</option>`).join('')}</select></label>`;
   let h='<span class="k">FILTER</span>'+sel('th','Tahun',CB.ths,F.th||CB.th0).replace('<option value="">Semua</option>','');
   if(!pj)h+=sel('pj','Jenis project',uni(r=>r.project),F.pj);
   h+=sel('sd','Store Dev',uni(r=>r.sd),F.sd)+sel('rm','RM',uni(r=>r.rm,r=>!F.sd||r.sd===F.sd),F.rm)+sel('am','AM',uni(r=>r.am,r=>(!F.sd||r.sd===F.sd)&&(!F.rm||r.rm===F.rm)),F.am)
@@ -356,7 +358,7 @@ const bar=x=>`<div class="pb" title="${pct(x)}"><i style="width:${Math.min(100,M
 function analisis(sheet){if(!CB)return'<div class="kosong">Memuat data filter…</div>';
   const rows=dasar(sheet),P=rows.filter(r=>r.jenis==='Project'),B=rows.filter(r=>r.jenis==='Biaya'),K=ringkas2(P,B);
   const lbl=[F.pj&&!PRJ[sheet]?F.pj:'',F.sd&&'Store Dev '+F.sd,F.rm&&'RM '+F.rm,F.am&&'AM '+F.am,F.bl&&'Bulan '+BLN[F.bl-1]].filter(Boolean);
-  let h=`<div class="an"><div class="tag">Analisis <b>${esc(PRJ[sheet]||'semua project')}</b> · tahun <b>${esc(F.th||CB.th0)}</b>${lbl.length?' · '+lbl.map(x=>'<b>'+esc(x)+'</b>').join(' · '):''} · data CALC ${when(CB.at)}</div>`;
+  let h=`<div class="an"><div class="tag">Analisis <b>${esc(PRJ[sheet]||'semua project')}</b> · tahun <b>${esc(F.th||CB.th0)}</b>${lbl.length?' · '+lbl.map(x=>'<b>'+esc(DIV(x))+'</b>').join(' · '):''} · data CALC ${when(CB.at)}</div>`;
   if(!P.length&&!B.length)return h+'<div class="kosong">Tidak ada data untuk filter ini. Coba longgarkan filternya.</div></div>';
   h+=`<div class="kp"><div><small>Total budget project</small><b>${rp(K.bud)}</b><em>${bil(K.titik)} titik</em></div><div><small>Total biaya project</small><b>${rp(K.bi)}</b><em>${K.bud?pct(K.bi/K.bud):'-'} dari budget</em></div>
     <div><small>Sisa budget</small><b>${rp(K.sisa)}</b><em>${K.sisa<0?'butuh subsidi':'bisa dialihkan'}</em></div><div class="hi"><small>% penyelesaian</small><b>${pct(K.pct)}</b><em>${bil(K.close)} close dari ${bil(K.titik)}</em></div>

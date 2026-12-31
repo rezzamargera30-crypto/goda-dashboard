@@ -70,6 +70,12 @@
 
   <div id="noScope" class="empty" hidden>Akun kamu belum dihubungkan ke AM atau area mana pun. Minta admin (Capt atau Mba Intan) untuk mengatur area kamu.</div>
 
+  <section class="card" id="rm" data-sec="rm" hidden>
+    <div class="ch"><h2>Toko per AM · area kamu</h2><span class="pill t" id="rmPer"></span></div>
+    <div id="rmBody"></div>
+    <p class="lab" style="margin-top:10px;font-size:12px" id="rmNote"></p>
+  </section>
+
   <section class="card" id="lightbox" data-sec="lightbox" hidden>
     <div class="ch"><h2>Pemasangan kulit lightbox · area kamu</h2><span class="pill r" id="lbLate"></span></div>
     <div class="ctl"><label for="lbDate">Target selesai <input type="date" id="lbDate"></label></div>
@@ -86,7 +92,7 @@
   <section class="card" id="report" data-sec="report" hidden>
     <div class="ch"><h2>Report harian (PNG)</h2><span class="lab" id="repDate"></span></div>
     <div class="rep">
-      <figure><div class="pv"><img id="pvLb" alt="Pratinjau report lightbox"></div><figcaption><div><b>Dashboard Pemasangan Lightbox</b><span class="lab">AM di area kamu</span></div><button class="dl" type="button" data-rep="lb">Unduh PNG</button></figcaption></figure>
+      <figure hidden><div class="pv"><img id="pvLb" alt="Pratinjau report lightbox"></div><figcaption><div><b>Dashboard Pemasangan Lightbox</b><span class="lab">AM di area kamu</span></div><button class="dl" type="button" data-rep="lb">Unduh PNG</button></figcaption></figure>
       <figure><div class="pv"><img id="pvSd" alt="Pratinjau rekap sidak"></div><figcaption><div><b>Rekap Sidak Branding</b><span class="lab">AM di area kamu</span></div><button class="dl" type="button" data-rep="sd">Unduh PNG</button></figcaption></figure>
     </div>
   </section>
@@ -106,7 +112,7 @@ const p2=n=>String(n).padStart(2,'0');
 const AM=D.AM,SIDAK_AM=D.SIDAK,[DATA_DAY,DATA_MON,DATA_YEAR]=D.date||[1,1,2026];
 const dataDateLong=DATA_DAY+' '+bln[DATA_MON-1]+' '+DATA_YEAR,dataDateNum=p2(DATA_DAY)+'/'+p2(DATA_MON)+'/'+DATA_YEAR,
       dataDateCN=String(DATA_YEAR).slice(2)+'年'+p2(DATA_MON)+'月'+p2(DATA_DAY)+'日更新',fileDate=DATA_YEAR+'-'+p2(DATA_MON)+'-'+p2(DATA_DAY);
-const ROLES={rs:'Store Development',trainer:'Trainer',design:'3D Design'};
+const ROLES={rs:'Store Development',trainer:'Trainer HQ',design:'3D Design'};
 
 document.getElementById('whoName').textContent=D.user.name;
 document.getElementById('whoRole').textContent=D.user.roleLabel||ROLES[D.user.role]||D.user.role;
@@ -115,7 +121,8 @@ document.getElementById('foot').textContent='Data '+dataDateLong;
 document.getElementById('repDate').textContent='Data '+dataDateLong;
 
 const has=s=>D.sections.includes(s);
-const scoped=AM.length||SIDAK_AM.length;
+const RMS=(D.RMP&&D.RMP.stores)||[];
+const scoped=AM.length||SIDAK_AM.length||RMS.length;
 document.getElementById('noScope').hidden=!!scoped;
 document.querySelectorAll('[data-sec]').forEach(el=>el.hidden=!scoped||!has(el.dataset.sec));
 
@@ -130,10 +137,28 @@ document.getElementById('tk').innerHTML=kp.map(k=>`<div><b${k[2]?` style="color:
 /* typing line */
 const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam';
 const lines=[sal+', '+D.user.greet+'. Data area kamu sudah siap.'];
-if(AM.length)lines.push(`${T-S} toko di area kamu belum terpasang lightbox, ${R} sudah siap dipasang.`);
+if(has('lightbox')&&AM.length)lines.push(`${T-S} toko di area kamu belum terpasang lightbox, ${R} sudah siap dipasang.`);
 if(SIDAK_AM.length)lines.push(`${SA-SS} toko di area kamu belum disidak bulan ini.`);
 const el=document.getElementById('jtype');let li=0,ci=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){if(red){el.textContent=lines[0];return}const t=lines[li];el.textContent=t.slice(0,++ci);if(ci<t.length)setTimeout(tick,32);else setTimeout(()=>{li=(li+1)%lines.length;ci=0;tick()},3200)}tick();
+
+/* toko per AM (GODA-PRODUCTION): aktif = ada sell out · stuck = stok ada, belum sell out · pasif = stok kosong, belum sell out · tutup = store nonaktif */
+const RMX=(()=>{if(!RMS.length)return null;const st=r=>!r[9]?'t':r[6]>0?'a':r[7]>0?'s':'p';
+  const rows=RMS.map(r=>({c:r[0],n:r[1],rm:r[2],am:r[3],ar:r[4]&&r[4]!=='-'?r[4]:'Tanpa area',si:+r[5]||0,so:+r[6]||0,sk:+r[7]||0,s:st(r)}));
+  const agg=L=>{const o={toko:L.length,si:0,so:0,a:0,s:0,p:0,t:0};L.forEach(r=>{o.si+=r.si;o.so+=r.so;o[r.s]++});o.buka=o.toko-o.t;o.prod=o.buka?o.so/o.buka:0;return o;};
+  const by=k=>{const m=new Map();rows.forEach(r=>{if(!m.has(r[k]))m.set(r[k],[]);m.get(r[k]).push(r)});return [...m].map(([n,L])=>({n,L,...agg(L)}));};
+  return {rows,tot:agg(rows),am:by('am').sort((a,b)=>b.so-a.so),ar:by('ar').sort((a,b)=>b.so-a.so)};})();
+if(RMX){const SN={a:'Aktif',s:'Stuck',p:'Pasif',t:'Tutup'},SCL={a:'var(--neon)',s:'var(--amber)',p:'var(--dim)',t:'var(--red)'},f1=v=>v.toFixed(1).replace('.',','),tc=n=>/^[A-Z .']+$/.test(n)?title(n):n;
+  const head=x=>`<thead><tr><th>${x}</th><th>Toko</th><th>Sell in</th><th>Sell out</th><th>SO/toko</th><th>Aktif</th><th>Stuck</th><th>Pasif</th><th>Tutup</th></tr></thead>`;
+  const row=g=>`<tr><td>${esc(tc(g.n))}</td><td>${g.toko}</td><td>${g.si}</td><td>${g.so}</td><td>${f1(g.prod)}</td><td style="color:${SCL.a}">${g.a}</td><td style="color:${SCL.s}">${g.s}</td><td>${g.p}</td><td style="color:${SCL.t}">${g.t}</td></tr>`;
+  const t=RMX.tot,rmn=[...new Set(RMX.rows.map(r=>r.rm).filter(x=>x&&x!=='-'))].map(tc).join(', ');
+  document.getElementById('rmBody').innerHTML=`<p class="lab">RM: ${esc(rmn||'-')} · ${t.toko} toko · sell in ${t.si} · sell out ${t.so} · ${f1(t.prod)} unit/toko</p>
+   <div class="tscroll"><table class="sdk">${head('AM')}<tbody>${RMX.am.map(row).join('')}</tbody></table></div>
+   <div class="tscroll" style="margin-top:12px"><table class="sdk">${head('Area')}<tbody>${RMX.ar.map(row).join('')}</tbody></table></div>
+   <details style="margin-top:12px"><summary class="lab" style="cursor:pointer">Produktivitas per toko (${t.toko})</summary><div class="tscroll"><table class="sdk"><thead><tr><th>Toko</th><th>AM</th><th>Sell in</th><th>Sell out</th><th>Stok</th><th>Status</th></tr></thead><tbody>${[...RMX.rows].sort((a,b)=>b.so-a.so||b.sk-a.sk).map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(tc(r.am))}</td><td>${r.si}</td><td>${r.so}</td><td>${r.sk}</td><td style="color:${SCL[r.s]}">${SN[r.s]}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const [y,m,d]=(D.RMP.to||D.RMP.date).split('-').map(Number);document.getElementById('rmPer').textContent=(+(D.RMP.from||'').slice(8,10)||1)+'–'+d+' '+bln[m-1].slice(0,3)+' '+y;
+  document.getElementById('rmNote').textContent='Aktif = ada sell out · Stuck = stok ada, belum ada sell out · Pasif = stok kosong, belum ada sell out · Tutup = store nonaktif di GODA-PRODUCTION. Sumber: GODA-PRODUCTION.';
+  if(has('rm'))lines.splice(1,0,`${t.s} toko stuck dan ${t.p} toko pasif di area kamu bulan ini.`);}
 
 /* lightbox */
 const today=new Date();today.setHours(0,0,0,0);
