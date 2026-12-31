@@ -44,6 +44,57 @@ const brand = (html, a) => a.id === 'jarvis' ? html : html
   .replace('<small>J.A.R.V.I.S · ONLINE</small>', `<small>${esc(a.name)} · ONLINE · SUB-AGEN J.A.R.V.I.S</small>`)
   .replace('J.A.R.V.I.S online · Retail Management GODA', `${esc(a.name)} online · ${esc(a.role)} GODA`);
 
+// ---------- /widget: ringkasan kecil untuk jendela melayang di Mac ----------
+function widget(B) {
+  const f = n => Number(n || 0).toLocaleString('id-ID'), d1 = v => v.toFixed(1).replace('.', ',');
+  const tc = n => /^[A-Z .']+$/.test(n) ? n.toLowerCase().replace(/(^|[\s.'])\S/g, m => m.toUpperCase()) : n;
+  const L = B.LIVE || {}, sd = L.sidak || {}, tk = L.task || {};
+  const S = (B.RMP && B.RMP.stores) || [];
+  const st = r => !r[9] ? 't' : r[6] > 0 ? 'a' : r[7] > 0 ? 's' : 'p';
+  const c = { a: 0, s: 0, p: 0, t: 0 }; let si = 0, so = 0;
+  const rm = {};
+  for (const r of S) {
+    const k = st(r); c[k]++; si += +r[5] || 0; so += +r[6] || 0;
+    const n = r[2] && r[2] !== '-' ? r[2] : null;
+    if (n) { const x = rm[n] = rm[n] || { n, so: 0, s: 0, buka: 0 }; x.so += +r[6] || 0; if (k === 's') x.s++; if (k !== 't') x.buka++; }
+  }
+  const buka = S.length - c.t;
+  const rows = Object.values(rm).sort((a, b) => b.so - a.so).map(x =>
+    `<tr><td>${esc(tc(x.n))}</td><td>${f(x.so)}</td><td>${x.buka ? d1(x.so / x.buka) : '-'}</td><td class="s">${x.s}</td></tr>`).join('');
+  const per = B.RMP ? (() => { const [y, m, d] = (B.RMP.to || B.RMP.date).split('-'); return `1–${+d}/${+m}`; })() : '';
+  const upd = B.v && !String(B.v).startsWith('f:') ? new Date(B.v).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '';
+  const sp = sd.tot ? Math.round(sd.done / sd.tot * 100) : 0;
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.A.R.V.I.S widget</title><meta http-equiv="refresh" content="300">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:12.5px/1.4 -apple-system,"SF Pro Text",Manrope,sans-serif;color:#e8f6ff;-webkit-user-select:none;user-select:none}
+.w{margin:0;padding:12px 14px 12px;border-radius:16px;background:linear-gradient(180deg,#0a1a31ee,#040b16f2);border:1px solid #38d6ff55;box-shadow:0 0 22px #38d6ff22 inset}
+.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;-webkit-app-region:drag}
+.h b{font-family:Orbitron,"SF Pro Display",sans-serif;letter-spacing:.18em;font-size:12px;color:#38d6ff;text-shadow:0 0 8px #38d6ff88}
+.h span{color:#7d9ab8;font-size:11px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.g div{border:1px solid #38d6ff33;border-radius:10px;padding:6px 4px;text-align:center;background:#38d6ff08}
+.g b{display:block;font-size:17px;font-weight:500}.g small{color:#7d9ab8;font-size:10.5px}
+.a b{color:#3df07a}.s b{color:#f5c451}.p b{color:#9aa4b2}.t b{color:#ff6b6b}
+.k{display:flex;justify-content:space-between;gap:6px;margin:8px 0;padding:7px 9px;border:1px solid #38d6ff26;border-radius:10px;font-size:11.5px;color:#bfefff}
+.k b{color:#fff;font-weight:600}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #38d6ff40;border-radius:10px;overflow:hidden;font-size:11.5px}
+th{background:#38d6ff14;color:#9fdcf5;font-weight:500;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:5px 7px;text-align:right;border-bottom:1px solid #38d6ff55}
+td{padding:5px 7px;text-align:right;border-top:1px solid #38d6ff1a;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}td.s{color:#f5c451}
+th+th,td+td{border-left:1px solid #38d6ff1f}
+a.o{display:block;margin-top:9px;text-align:center;color:#38d6ff;font-size:11.5px;text-decoration:none;border:1px solid #38d6ff44;border-radius:9px;padding:5px}
+</style></head><body><div class="w">
+<div class="h"><b>J.A.R.V.I.S</b><span>${esc(per)}${upd ? ' · ' + esc(upd) : ''}</span></div>
+<div class="g"><div class="a"><b>${c.a}</b><small>Aktif</small></div><div class="s"><b>${c.s}</b><small>Stuck</small></div><div class="p"><b>${c.p}</b><small>Pasif</small></div><div class="t"><b>${c.t}</b><small>Tutup</small></div></div>
+<div class="k"><span>Sell in <b>${f(si)}</b></span><span>Sell out <b>${f(so)}</b></span><span><b>${buka ? d1(so / buka) : '-'}</b>/toko</span></div>
+<div class="k"><span>Sidak <b>${f(sd.done)}/${f(sd.tot)}</b> (${sp}%)</span><span>Task alert <b>${f(tk.alert)}</b></span></div>
+${rows ? `<table><thead><tr><th>RM</th><th>SO</th><th>SO/toko</th><th>Stuck</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+<a class="o" href="/" target="_blank" rel="noopener">Buka dashboard ↗</a>
+</div></body></html>`;
+}
+
 const go = (res, to) => { res.statusCode = 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'no-store'); res.end(); };
 
 module.exports = async (req, res) => {
@@ -53,6 +104,10 @@ module.exports = async (req, res) => {
 
   if (/[?&]u=bugle\b/.test(req.url || '')) {  // DAILY-BUGLE: berita kompetitor (semua yang login)
     return send(res, await require('../lib/bugle').halaman());
+  }
+  if (/[?&]u=widget\b/.test(req.url || '')) {  // jendela melayang Mac: ringkasan kecil (admin)
+    if (!isAdmin(user)) return go(res, '/');
+    return send(res, widget(await getBlocks()));
   }
   if (/[?&]u=828\b/.test(req.url || '')) {  // EARTH-828: Project Budget hingga Profit (admin)
     if (!isAdmin(user)) return go(res, '/');

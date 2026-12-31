@@ -50,6 +50,10 @@
       "destination": "/api/deck?v=tampil"
     },
     {
+      "source": "/widget",
+      "destination": "/api/page?u=widget"
+    },
+    {
       "source": "/earth-828",
       "destination": "/api/page?u=828"
     }
