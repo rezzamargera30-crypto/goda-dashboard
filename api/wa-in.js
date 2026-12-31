@@ -4,6 +4,9 @@
 // dan jawaban selalu dikirim ke WA_TO, jadi data tidak pernah keluar ke nomor lain.
 const { getBlocks } = require('../lib/live');
 const { kirim, pesan } = require('./wa');
+const store = require('../lib/store');
+// catatan diagnosa sementara: tanpa isi nomor lengkap, hanya 4 digit akhir
+const catat = info => store.sb('wa_in_log', { method: 'POST', body: [{ info }] }).catch(() => {});
 
 const bil = n => Math.round(+n || 0).toLocaleString('id-ID');
 const rp = n => 'Rp ' + bil(n);
@@ -121,18 +124,24 @@ async function jawab(cmd) {
 
 module.exports = async (req, res) => {
   const ok = () => { res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end('{"ok":true}'); };
+  const info = { m: req.method, ct: req.headers['content-type'] || '' };
   try {
-    if (req.method !== 'POST') return ok();                     // Fonnte kadang cek alamat dengan GET
+    if (req.method !== 'POST') { await catat(info); return ok(); }   // Fonnte kadang cek alamat dengan GET
     let b = req.body;
     if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = Object.fromEntries(new URLSearchParams(b)); } }
+    if (Buffer.isBuffer(b)) { const t = b.toString(); try { b = JSON.parse(t); } catch { b = Object.fromEntries(new URLSearchParams(t)); } }
     b = b || {};
     const msg = String(b.message || b.text || '');
-    if (!process.env.WA_TO || digits(b.sender) !== digits(process.env.WA_TO)) return ok();   // bukan nomor Capt: abaikan
-    if (!WAKE.test(msg)) return ok();                           // tidak diawali "jarvis": abaikan
+    const to = String(process.env.WA_TO || '').split(/[,;\s]+/).map(digits).filter(Boolean);
+    Object.assign(info, { keys: Object.keys(b).slice(0, 20), s4: digits(b.sender).slice(-4), to4: to.map(x => x.slice(-4)), head: msg.slice(0, 24) });
+    info.okSender = to.includes(digits(b.sender)); info.okWake = WAKE.test(msg);
+    if (!info.okSender || !info.okWake) { await catat(info); return ok(); }
     const text = await jawab(msg.replace(WAKE, ''));
     await kirim(text);
+    info.sent = true; await catat(info);
     return ok();
   } catch (e) {
+    info.err = e.message; await catat(info);
     console.error('wa-in', e.message);
     return ok();                                               // jangan sampai Fonnte mengulang terus
   }
