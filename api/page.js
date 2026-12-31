@@ -44,54 +44,55 @@ const brand = (html, a) => a.id === 'jarvis' ? html : html
   .replace('<small>J.A.R.V.I.S · ONLINE</small>', `<small>${esc(a.name)} · ONLINE · SUB-AGEN J.A.R.V.I.S</small>`)
   .replace('J.A.R.V.I.S online · Retail Management GODA', `${esc(a.name)} online · ${esc(a.role)} GODA`);
 
-// ---------- /widget: ringkasan kecil untuk jendela melayang di Mac ----------
+// ---------- /widget: tugas tim Terminal untuk jendela melayang di Mac ----------
 function widget(B) {
-  const f = n => Number(n || 0).toLocaleString('id-ID'), d1 = v => v.toFixed(1).replace('.', ',');
-  const tc = n => /^[A-Z .']+$/.test(n) ? n.toLowerCase().replace(/(^|[\s.'])\S/g, m => m.toUpperCase()) : n;
-  const L = B.LIVE || {}, sd = L.sidak || {}, tk = L.task || {};
-  const S = (B.RMP && B.RMP.stores) || [];
-  const st = r => !r[9] ? 't' : r[6] > 0 ? 'a' : r[7] > 0 ? 's' : 'p';
-  const c = { a: 0, s: 0, p: 0, t: 0 }; let si = 0, so = 0;
-  const rm = {};
-  for (const r of S) {
-    const k = st(r); c[k]++; si += +r[5] || 0; so += +r[6] || 0;
-    const n = r[2] && r[2] !== '-' ? r[2] : null;
-    if (n) { const x = rm[n] = rm[n] || { n, so: 0, s: 0, buka: 0 }; x.so += +r[6] || 0; if (k === 's') x.s++; if (k !== 't') x.buka++; }
-  }
-  const buka = S.length - c.t;
-  const rows = Object.values(rm).sort((a, b) => b.so - a.so).map(x =>
-    `<tr><td>${esc(tc(x.n))}</td><td>${f(x.so)}</td><td>${x.buka ? d1(x.so / x.buka) : '-'}</td><td class="s">${x.s}</td></tr>`).join('');
-  const per = B.RMP ? (() => { const [y, m, d] = (B.RMP.to || B.RMP.date).split('-'); return `1–${+d}/${+m}`; })() : '';
+  const f = n => Number(n || 0).toLocaleString('id-ID');
+  const L = B.LIVE || {}, sd = L.sidak || {}, tk = L.task || {}, P = B.PROD || {};
+  const nick = n => ({ 'Rezza Margera': 'Capt', 'Just Raka': 'Raka', 'Mufid H': 'Mufid' })[n] || String(n).split(' ')[0];
+    const open = (tk.open || []).slice(0, 8).map(r =>
+    `<li class="${r[4] ? 'late' : ''}"><span class="tt">${esc(r[0])}</span><span class="mt">${esc(nick(r[1]))} · ${esc(r[3] === 'In Progress' ? 'berjalan' : r[3] === 'To Do' ? 'to do' : 'review')} · ${esc(r[2])}${r[4] ? ' · lewat' : ''}</span></li>`).join('');
+  const aksi = sd.aksi != null ? +sd.aksi : (sd.aksiAM || []).reduce((t, r) => t + (+r[1] || 0), 0);
+  const tim = (tk.tim || []).slice().sort((a, b) => b[1] - a[1]);
+  const mx = Math.max(1, ...tim.map(r => r[1]));
+  const timH = tim.map(r => `<div class="pr"><span>${esc(nick(r[0]))}</span><i><b style="width:${Math.round(r[1] / mx * 100)}%"></b></i><em>${f(r[1])}</em></div>`).join('');
   const upd = B.v && !String(B.v).startsWith('f:') ? new Date(B.v).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '';
-  const sp = sd.tot ? Math.round(sd.done / sd.tot * 100) : 0;
+  const ap = [
+    aksi ? `<div><b>${f(aksi)}</b><small>hasil sidak<br>tunggu approve</small></div>` : '',
+    P.pending != null ? `<div><b>${f(P.pending)}</b><small>komisi<br>pending</small></div>` : '',
+    P.dok != null ? `<div><b>${f(P.dok)}</b><small>dokumentasi<br>pending</small></div>` : '',
+  ].join('');
   return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>J.A.R.V.I.S widget</title><meta http-equiv="refresh" content="300">
+<title>J.A.R.V.I.S · Tugas Terminal</title><meta http-equiv="refresh" content="300">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;background:transparent}
 body{font:12.5px/1.4 -apple-system,"SF Pro Text",Manrope,sans-serif;color:#e8f6ff;-webkit-user-select:none;user-select:none}
-.w{margin:0;padding:12px 14px 12px;border-radius:16px;background:linear-gradient(180deg,#0a1a31ee,#040b16f2);border:1px solid #38d6ff55;box-shadow:0 0 22px #38d6ff22 inset}
-.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;-webkit-app-region:drag}
+.w{padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#0a1a31ee,#040b16f2);border:1px solid #38d6ff55;box-shadow:0 0 22px #38d6ff22 inset}
+.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .h b{font-family:Orbitron,"SF Pro Display",sans-serif;letter-spacing:.18em;font-size:12px;color:#38d6ff;text-shadow:0 0 8px #38d6ff88}
 .h span{color:#7d9ab8;font-size:11px}
-.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-.g div{border:1px solid #38d6ff33;border-radius:10px;padding:6px 4px;text-align:center;background:#38d6ff08}
-.g b{display:block;font-size:17px;font-weight:500}.g small{color:#7d9ab8;font-size:10.5px}
-.a b{color:#3df07a}.s b{color:#f5c451}.p b{color:#9aa4b2}.t b{color:#ff6b6b}
-.k{display:flex;justify-content:space-between;gap:6px;margin:8px 0;padding:7px 9px;border:1px solid #38d6ff26;border-radius:10px;font-size:11.5px;color:#bfefff}
-.k b{color:#fff;font-weight:600}
-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #38d6ff40;border-radius:10px;overflow:hidden;font-size:11.5px}
-th{background:#38d6ff14;color:#9fdcf5;font-weight:500;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:5px 7px;text-align:right;border-bottom:1px solid #38d6ff55}
-td{padding:5px 7px;text-align:right;border-top:1px solid #38d6ff1a;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}td.s{color:#f5c451}
-th+th,td+td{border-left:1px solid #38d6ff1f}
-a.o{display:block;margin-top:9px;text-align:center;color:#38d6ff;font-size:11.5px;text-decoration:none;border:1px solid #38d6ff44;border-radius:9px;padding:5px}
+h3{margin:10px 0 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7fd3f0;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g div,.ap div{border:1px solid #38d6ff33;border-radius:10px;padding:6px 4px;text-align:center;background:#38d6ff08}
+.g b,.ap b{display:block;font-size:17px;font-weight:500}.g small,.ap small{color:#7d9ab8;font-size:10.5px;line-height:1.25;display:block}
+.al b{color:#ff6b6b}.jl b{color:#38d6ff}.td b{color:#f5c451}
+.ap{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px}.ap b{color:#f5c451}
+ul{list-style:none;margin:0;padding:0;border:1px solid #38d6ff40;border-radius:10px;overflow:hidden}
+li{padding:6px 9px;border-top:1px solid #38d6ff1f;display:flex;flex-direction:column;gap:1px}li:first-child{border-top:0}
+li .tt{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}li .mt{font-size:10.5px;color:#7d9ab8}
+li.late{box-shadow:inset 2px 0 0 #ff6b6b}li.late .mt{color:#ff9b9b}
+.none{color:#7d9ab8;font-size:11.5px;padding:6px 2px}
+.pr{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:7px;margin:3px 0;font-size:11.5px}
+.pr i{height:6px;border-radius:4px;background:#38d6ff14;overflow:hidden;border:1px solid #38d6ff26}.pr i b{display:block;height:100%;background:linear-gradient(90deg,#1b8fd8,#38d6ff);box-shadow:0 0 6px #38d6ff99}
+.pr em{font-style:normal;text-align:right;color:#bfefff;font-variant-numeric:tabular-nums}
+a.o{display:block;margin-top:10px;text-align:center;color:#38d6ff;font-size:11.5px;text-decoration:none;border:1px solid #38d6ff44;border-radius:9px;padding:5px}
 </style></head><body><div class="w">
-<div class="h"><b>J.A.R.V.I.S</b><span>${esc(per)}${upd ? ' · ' + esc(upd) : ''}</span></div>
-<div class="g"><div class="a"><b>${c.a}</b><small>Aktif</small></div><div class="s"><b>${c.s}</b><small>Stuck</small></div><div class="p"><b>${c.p}</b><small>Pasif</small></div><div class="t"><b>${c.t}</b><small>Tutup</small></div></div>
-<div class="k"><span>Sell in <b>${f(si)}</b></span><span>Sell out <b>${f(so)}</b></span><span><b>${buka ? d1(so / buka) : '-'}</b>/toko</span></div>
-<div class="k"><span>Sidak <b>${f(sd.done)}/${f(sd.tot)}</b> (${sp}%)</span><span>Task alert <b>${f(tk.alert)}</b></span></div>
-${rows ? `<table><thead><tr><th>RM</th><th>SO</th><th>SO/toko</th><th>Stuck</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
-<a class="o" href="/" target="_blank" rel="noopener">Buka dashboard ↗</a>
+<div class="h"><b>J.A.R.V.I.S</b><span>Tugas Terminal${upd ? ' · ' + esc(upd) : ''}</span></div>
+<div class="g"><div class="al"><b>${f(tk.alert)}</b><small>Deadline<br>alert</small></div><div class="td"><b>${f(tk.todo)}</b><small>To do</small></div><div class="jl"><b>${f(tk.jalan)}</b><small>Berjalan</small></div><div><b>${f(tk.review)}</b><small>Review</small></div></div>
+<h3>Belum selesai</h3>
+${open ? `<ul>${open}</ul>` : '<div class="none">Belum ada data daftar tugas, menunggu update laptop berikutnya.</div>'}
+${ap ? `<h3>Menunggu approval</h3><div class="ap">${ap}</div>` : ''}
+${timH ? `<h3>Poin tim bulan ini</h3>${timH}` : ''}
+<a class="o" href="https://godaworkdesk.com/tasks" target="_blank" rel="noopener">Buka GOKS ↗</a>
 </div></body></html>`;
 }
 
